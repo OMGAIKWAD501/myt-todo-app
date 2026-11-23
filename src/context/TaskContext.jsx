@@ -1,7 +1,7 @@
-import React, { createContext, useState, useCallback, useEffect } from 'react';
+import { useState, useCallback, useEffect } from 'react';
 import { formatDate } from '../utils/dateUtils';
-
-export const TaskContext = createContext();
+import { loadTasks, saveTasks } from '../utils/api';
+import { TaskContext } from './TaskContextValue';
 
 const STORAGE_KEY = 'tasks';
 const THEME_KEY = 'myTrackerDarkMode';
@@ -32,6 +32,7 @@ const isRangeCompleted = (rangeDates, completedDates) =>
   rangeDates.every((date) => completedDates.includes(date));
 
 export const TaskProvider = ({ children }) => {
+  const storageKey = STORAGE_KEY;
   const [tasks, setTasks] = useState([]);
   const [selectedDate, setSelectedDate] = useState(() => new Date());
   const [isDarkMode, setIsDarkMode] = useState(() => {
@@ -41,32 +42,48 @@ export const TaskProvider = ({ children }) => {
   const [isLoaded, setIsLoaded] = useState(false);
 
   useEffect(() => {
-    const savedTasks = localStorage.getItem(STORAGE_KEY);
-    if (savedTasks) {
+    const loadSavedTasks = async () => {
+      let localTasks = [];
+      const savedTasks = localStorage.getItem(storageKey);
+      if (savedTasks) {
+        try {
+          const parsed = JSON.parse(savedTasks);
+          if (Array.isArray(parsed)) localTasks = parsed;
+        } catch (error) {
+          console.error('Error loading local tasks:', error);
+        }
+      }
+
       try {
-        const parsed = JSON.parse(savedTasks);
-        if (Array.isArray(parsed) && parsed.length > 0) {
-          // Migrate old tasks that use boolean `completed` → completedDates[]
-          const migrated = parsed.map((t) => ({
-            ...t,
-            completedDates: t.completedDates ?? (t.completed ? [t.startDate] : []),
-          }));
-          setTasks(migrated);
-          setIsLoaded(true);
-          return;
+        const remoteTasks = await loadTasks();
+        const tasksToUse = remoteTasks ?? localTasks;
+        // Migrate old tasks that use boolean `completed` → completedDates[].
+        const migrated = tasksToUse.map((t) => ({
+          ...t,
+          completedDates: t.completedDates ?? (t.completed ? [t.startDate] : []),
+        }));
+        setTasks(migrated);
+        if (remoteTasks === null && localTasks.length > 0) {
+          await saveTasks(migrated);
         }
       } catch (error) {
-        console.error('Error loading tasks:', error);
+        console.error('MySQL API unavailable; using local tasks:', error);
+        setTasks(localTasks);
+      } finally {
+        setIsLoaded(true);
       }
-    }
+    };
 
-    setIsLoaded(true);
-  }, []);
+    loadSavedTasks();
+  }, [storageKey]);
 
   useEffect(() => {
     if (!isLoaded) return;
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
-  }, [tasks, isLoaded]);
+    localStorage.setItem(storageKey, JSON.stringify(tasks));
+    saveTasks(tasks).catch((error) => {
+      console.error('Error saving tasks to MySQL:', error);
+    });
+  }, [tasks, isLoaded, storageKey]);
 
   useEffect(() => {
     localStorage.setItem(THEME_KEY, String(isDarkMode));
@@ -209,8 +226,8 @@ export const TaskProvider = ({ children }) => {
 
   const clearAllTasks = useCallback(() => {
     setTasks([]);
-    localStorage.removeItem(STORAGE_KEY);
-  }, []);
+    localStorage.removeItem(storageKey);
+  }, [storageKey]);
 
   const getTasksForDate = useCallback(
     (dateString) => {

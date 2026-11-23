@@ -1,4 +1,3 @@
-import React from 'react';
 import { motion } from 'framer-motion';
 import {
   Calendar,
@@ -14,8 +13,7 @@ import {
 import { useTaskContext } from '../hooks/useTaskContext';
 
 const Sidebar = ({ activeView, onViewChange, onOpenSettings }) => {
-  const { isDarkMode, setIsDarkMode, getTodayProgress } = useTaskContext();
-  const { completed, total, percent } = getTodayProgress();
+  const { isDarkMode, setIsDarkMode } = useTaskContext();
 
   const navItems = [
     { id: 'calendar', label: 'Calendar', icon: Calendar },

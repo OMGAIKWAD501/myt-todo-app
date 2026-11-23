@@ -1,23 +1,52 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Plus, Trash2 } from 'lucide-react';
+import { loadList, saveList } from '../utils/api';
 
 const SimpleListView = ({ title, storageKey, placeholder }) => {
+  const localStorageKey = storageKey;
   const [items, setItems] = useState([]);
   const [input, setInput] = useState('');
+  const [isLoaded, setIsLoaded] = useState(false);
 
   useEffect(() => {
-    try {
-      const saved = localStorage.getItem(storageKey);
-      if (saved) setItems(JSON.parse(saved));
-    } catch {
-      setItems([]);
+    const loadSavedItems = async () => {
+      let localItems = [];
+      const saved = localStorage.getItem(localStorageKey);
+      if (saved) {
+        try {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed)) localItems = parsed;
+        } catch (error) {
+          console.error(`Error loading local ${localStorageKey}:`, error);
+        }
+      }
+
+      try {
+        const remoteItems = await loadList(storageKey);
+        const itemsToUse = remoteItems ?? localItems;
+        setItems(itemsToUse);
+        if (remoteItems === null && localItems.length > 0) {
+          await saveList(storageKey, localItems);
+        }
+      } catch (error) {
+        console.error(`MySQL API unavailable; using local ${localStorageKey}:`, error);
+        setItems(localItems);
+      } finally {
+        setIsLoaded(true);
+      }
     }
-  }, [storageKey]);
+
+    loadSavedItems();
+  }, [storageKey, localStorageKey]);
 
   useEffect(() => {
-    localStorage.setItem(storageKey, JSON.stringify(items));
-  }, [items, storageKey]);
+    if (!isLoaded) return;
+    localStorage.setItem(localStorageKey, JSON.stringify(items));
+    saveList(storageKey, items).catch((error) => {
+      console.error(`Error saving ${storageKey} to MySQL:`, error);
+    });
+  }, [items, localStorageKey, storageKey, isLoaded]);
 
   const addItem = (e) => {
     e.preventDefault();

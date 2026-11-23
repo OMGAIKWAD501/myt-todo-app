@@ -1,16 +1,45 @@
-# React + Vite
+# My Tracker
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Run locally
 
-Currently, two official plugins are available:
+1. Create a MySQL database or copy `.env.example` to `.env` and set
+   `CREATE_DATABASE=true` for a MySQL user allowed to create databases.
+2. Set `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, and `DB_NAME` in `.env`.
+3. Start the API and frontend in separate terminals:
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+   ```bash
+   npm run server
+   npm run dev
+   ```
 
-## React Compiler
+The API creates the `app_state` table automatically. Vite proxies API requests
+to `http://localhost:3001`.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Deploy on Railway
 
-## Expanding the ESLint configuration
+Deploy this repository as a Railway service and add a Railway MySQL service.
+The Railway configuration builds the frontend and runs the Express server,
+which serves both the app and API.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Configure these app-service variables using Railway's MySQL service references:
+
+```text
+NODE_ENV=production
+DB_HOST=${{MySQL.MYSQLHOST}}
+DB_PORT=${{MySQL.MYSQLPORT}}
+DB_USER=${{MySQL.MYSQLUSER}}
+DB_PASSWORD=${{MySQL.MYSQLPASSWORD}}
+DB_NAME=${{MySQL.MYSQLDATABASE}}
+```
+
+Replace `MySQL` in the references with the exact Railway MySQL service name.
+Do not set `CREATE_DATABASE` in production; Railway provisions the database.
+The database user must be allowed to create tables. Enable Railway database
+backups before relying on the service for important data.
+
+## Access and data
+
+This is a single shared data store with no login. Anyone who can reach the
+deployed URL or API can view, add, edit, or delete its tasks, habits, notes,
+and goals. Do not use a public deployment for private data unless you restrict
+access at the hosting/network layer or add authentication.

@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>C-CAT Complete Notes 2026 | All Tier 1 Topics</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#07090f; --bg2:#0d1120; --bg3:#111827;
+  --card:rgba(255,255,255,0.04); --card2:rgba(255,255,255,0.06);
+  --border:rgba(255,255,255,0.08); --border2:rgba(255,255,255,0.14);
+  --text:#eef2ff; --muted:#8892a4; --faint:#3a4255;
+  --indigo:#6366f1; --violet:#8b5cf6; --cyan:#06b6d4;
+  --green:#10b981; --amber:#f59e0b; --rose:#f43f5e; --orange:#f97316; --blue:#3b82f6;
+  --code-bg:rgba(0,0,0,0.35);
+}
+html{scroll-behavior:smooth;font-size:15px}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.65;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 70% 50% at 10% 5%,rgba(99,102,241,.09) 0%,transparent 60%),radial-gradient(ellipse 60% 45% at 90% 90%,rgba(139,92,246,.07) 0%,transparent 60%);pointer-events:none;z-index:0}
+
+/* ── SIDEBAR ── */
+.layout{display:flex;min-height:100vh;position:relative;z-index:1}
+.sidebar{width:260px;flex-shrink:0;background:rgba(7,9,15,.96);border-right:1px solid var(--border);position:sticky;top:0;height:100vh;overflow-y:auto;padding:16px 0 40px}
+.sidebar::-webkit-scrollbar{width:4px} .sidebar::-webkit-scrollbar-thumb{background:var(--faint);border-radius:4px}
+.brand{padding:16px 18px 12px;border-bottom:1px solid var(--border);margin-bottom:10px}
+.brand-title{font-size:.95rem;font-weight:800;color:var(--text)}
+.brand-sub{font-size:.72rem;color:var(--muted);margin-top:3px}
+.nav-group{margin-bottom:4px}
+.nav-group-label{font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--faint);padding:8px 18px 4px}
+.nav-link{display:flex;align-items:center;gap:8px;padding:7px 18px;font-size:.8rem;font-weight:500;color:var(--muted);text-decoration:none;border-radius:0;transition:all .2s;cursor:pointer;border-left:2px solid transparent}
+.nav-link:hover{color:var(--text);background:rgba(255,255,255,.04);border-left-color:rgba(255,255,255,.2)}
+.nav-link.active{color:#a5b4fc;background:rgba(99,102,241,.1);border-left-color:var(--indigo)}
+.nav-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+
+/* ── MAIN ── */
+.main{flex:1;padding:0 28px 80px;max-width:900px}
+.main::-webkit-scrollbar{width:6px}
+
+/* ── SECTION ── */
+.section{margin-bottom:12px}
+.section-header{display:flex;align-items:center;gap:12px;padding:22px 0 16px;border-bottom:1px solid var(--border);margin-bottom:20px;cursor:pointer;user-select:none}
+.section-icon{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+.section-title-wrap{}
+.section-title{font-size:1.25rem;font-weight:800;color:var(--text)}
+.section-badge{font-size:.7rem;font-weight:700;padding:2px 10px;border-radius:5px;margin-top:3px;display:inline-block}
+.chevron{margin-left:auto;color:var(--muted);font-size:.9rem;transition:transform .25s}
+.chevron.open{transform:rotate(180deg)}
+.section-body{display:block}
+.section-body.collapsed{display:none}
+
+/* ── TOPIC ── */
+.topic{background:var(--card);border:1px solid var(--border);border-radius:16px;margin-bottom:14px;overflow:hidden;transition:border-color .2s}
+.topic:hover{border-color:var(--border2)}
+.topic-header{display:flex;align-items:center;gap:10px;padding:14px 18px;cursor:pointer;user-select:none}
+.topic-title{font-size:.9rem;font-weight:700;color:var(--text);flex:1}
+.topic-tag{font-size:.65rem;font-weight:700;padding:2px 8px;border-radius:5px;text-transform:uppercase;letter-spacing:.4px}
+.topic-chevron{color:var(--muted);font-size:.8rem;transition:transform .25s;flex-shrink:0}
+.topic-chevron.open{transform:rotate(180deg)}
+.topic-body{padding:0 18px 18px;display:none}
+.topic-body.open{display:block}
+
+/* ── NOTE BLOCKS ── */
+.note-block{font-size:.86rem;line-height:1.75;color:#c7d2fe;margin-bottom:12px}
+.note-block p{margin-bottom:8px}
+.note-block ul,.note-block ol{padding-left:20px;margin-bottom:8px}
+.note-block li{margin-bottom:4px}
+.note-block strong{color:var(--text)}
+.note-block em{color:var(--amber);font-style:normal}
+
+/* ── KEY POINT ── */
+.kp{display:flex;gap:10px;align-items:flex-start;padding:10px 14px;background:rgba(99,102,241,.08);border:1px solid rgba(99,102,241,.2);border-radius:10px;margin-bottom:8px;font-size:.84rem;color:#c7d2fe}
+.kp-icon{flex-shrink:0;font-size:.9rem;margin-top:1px}
+.kp.green{background:rgba(16,185,129,.08);border-color:rgba(16,185,129,.2);color:#a7f3d0}
+.kp.amber{background:rgba(245,158,11,.08);border-color:rgba(245,158,11,.2);color:#fde68a}
+.kp.rose{background:rgba(244,63,94,.08);border-color:rgba(244,63,94,.2);color:#fca5a5}
+.kp.cyan{background:rgba(6,182,212,.08);border-color:rgba(6,182,212,.2);color:#a5f3fc}
+
+/* ── CODE ── */
+pre{background:var(--code-bg);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:14px 16px;margin:10px 0;overflow-x:auto;font-family:'JetBrains Mono',monospace;font-size:.78rem;line-height:1.7;color:#c7d2fe}
+code{font-family:'JetBrains Mono',monospace;font-size:.82em;background:rgba(0,0,0,.3);padding:1px 5px;border-radius:4px;color:#a5b4fc}
+.kw{color:#f472b6} .ty{color:#67e8f9} .fn{color:#a5b4fc} .cm{color:#4b5563;font-style:italic} .st{color:#86efac} .nm{color:#fde68a}
+
+/* ── TABLE ── */
+.tbl{width:100%;border-collapse:collapse;margin:10px 0 14px;font-size:.82rem}
+.tbl th{background:rgba(99,102,241,.15);color:#a5b4fc;font-weight:700;padding:9px 12px;text-align:left;border-bottom:1px solid rgba(99,102,241,.2)}
+.tbl td{padding:8px 12px;border-bottom:1px solid var(--border);color:#c7d2fe;vertical-align:top}
+.tbl tr:hover td{background:rgba(255,255,255,.03)}
+.tbl tr:last-child td{border-bottom:none}
+
+/* ── FORMULA BOX ── */
+.formula{background:rgba(139,92,246,.1);border:1px solid rgba(139,92,246,.25);border-radius:10px;padding:12px 16px;margin:8px 0;font-family:'JetBrains Mono',monospace;font-size:.82rem;color:#c4b5fd;text-align:center}
+
+/* ── GRID 2 ── */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:8px 0}
+.mini-card{background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:12px 14px;font-size:.8rem}
+.mini-card strong{display:block;color:var(--text);margin-bottom:4px;font-size:.82rem}
+.mini-card span{color:var(--muted)}
+
+/* ── DIVIDER ── */
+.div{height:1px;background:linear-gradient(90deg,transparent,rgba(99,102,241,.3),transparent);margin:14px 0}
+
+/* ── COLORS ── */
+.c-indigo{color:#a5b4fc} .c-cyan{color:#67e8f9} .c-green{color:#6ee7b7} .c-amber{color:#fde68a} .c-rose{color:#fca5a5} .c-violet{color:#c4b5fd}
+.bg-indigo{background:rgba(99,102,241,.12);border:1px solid rgba(99,102,241,.2)}
+.bg-cyan{background:rgba(6,182,212,.12);border:1px solid rgba(6,182,212,.2)}
+.bg-green{background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.2)}
+.bg-amber{background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.2)}
+.bg-violet{background:rgba(139,92,246,.12);border:1px solid rgba(139,92,246,.2)}
+
+/* ── TOP BAR (mobile) ── */
+.topbar{display:none;position:sticky;top:0;z-index:100;background:rgba(7,9,15,.96);border-bottom:1px solid var(--border);padding:12px 16px;align-items:center;justify-content:space-between}
+.menu-btn{background:none;border:1px solid var(--border);border-radius:8px;padding:6px 10px;color:var(--text);cursor:pointer;font-size:.8rem}
+
+@media(max-width:768px){
+  .sidebar{display:none;position:fixed;z-index:200;top:0;left:0;height:100vh;width:240px}
+  .sidebar.show{display:block}
+  .topbar{display:flex}
+  .main{padding:16px 16px 80px}
+}
+</style>
+</head>
+<body>
+
+<div class="layout">
+
+<!-- ── SIDEBAR ── -->
+<nav class="sidebar" id="sidebar">
+  <div class="brand">
+    <div class="brand-title">📚 C-CAT Notes 2026</div>
+    <div class="brand-sub">Tier 1 Complete Study Guide</div>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-label">Section B — Technical</div>
+    <a class="nav-link" onclick="goto('c-lang')"><span class="nav-dot" style="background:#6366f1"></span>C Language</a>
+    <a class="nav-link" onclick="goto('ds')"><span class="nav-dot" style="background:#8b5cf6"></span>Data Structures</a>
+    <a class="nav-link" onclick="goto('oop')"><span class="nav-dot" style="background:#06b6d4"></span>OOP — C++</a>
+    <a class="nav-link" onclick="goto('os')"><span class="nav-dot" style="background:#f59e0b"></span>Operating Systems</a>
+    <a class="nav-link" onclick="goto('net')"><span class="nav-dot" style="background:#f97316"></span>Networking</a>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-label">Section A — Aptitude</div>
+    <a class="nav-link" onclick="goto('quant')"><span class="nav-dot" style="background:#10b981"></span>Quantitative Aptitude</a>
+    <a class="nav-link" onclick="goto('reasoning')"><span class="nav-dot" style="background:#f43f5e"></span>Reasoning</a>
+    <a class="nav-link" onclick="goto('english')"><span class="nav-dot" style="background:#3b82f6"></span>English</a>
+    <a class="nav-link" onclick="goto('bigdata')"><span class="nav-dot" style="background:#06b6d4"></span>Big Data & AI</a>
+  </div>
+  <div class="nav-group" style="margin-top:16px;padding:0 12px">
+    <a href="ccat-study-plan.html" style="display:block;text-align:center;padding:8px;background:rgba(99,102,241,.15);border:1px solid rgba(99,102,241,.3);border-radius:10px;color:#a5b4fc;font-size:.78rem;font-weight:700;text-decoration:none;margin-bottom:6px">📅 Study Plan</a>
+    <a href="ccat-pyq.html" style="display:block;text-align:center;padding:8px;background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.3);border-radius:10px;color:#6ee7b7;font-size:.78rem;font-weight:700;text-decoration:none">📋 PYQ Practice</a>
+  </div>
+</nav>
+
+<!-- ── MAIN ── -->
+<main class="main">
+
+<!-- topbar mobile -->
+<div class="topbar">
+  <div style="font-size:.9rem;font-weight:700">📚 C-CAT Notes</div>
+  <button class="menu-btn" onclick="document.getElementById('sidebar').classList.toggle('show')">☰ Menu</button>
+</div>
+
+<!-- ═══════════════ C LANGUAGE ═══════════════ -->
+<div class="section" id="c-lang">
+  <div class="section-header" onclick="toggleSection(this)">
+    <div class="section-icon" style="background:rgba(99,102,241,.2)">⚙️</div>
+    <div class="section-title-wrap">
+      <div class="section-title">C Language</div>
+      <span class="section-badge" style="background:rgba(99,102,241,.2);color:#a5b4fc">15 Questions · Highest Weight</span>
+    </div>
+    <span class="chevron open">▼</span>
+  </div>
+  <div class="section-body">
+
+    <!-- POINTERS -->
+    <div class="topic">
+      <div class="topic-header" onclick="toggleTopic(this)">
+        <span style="font-size:1rem">🔴</span>
+        <span class="topic-title">Pointers</span>
+        <span class="topic-tag" style="background:rgba(244,63,94,.15);color:#fca5a5">Must Know</span>
+        <span class="topic-chevron open">▾</span>
+      </div>
+      <div class="topic-body open">
+        <div class="note-block">
+          <p>A <strong>pointer</strong> stores the memory address of another variable.</p>
+        </div>
+        <pre><span class="ty">int</span> a = <span class="nm">10</span>;
+<span class="ty">int</span> *p = &amp;a;   <span class="cm">// p holds address of a</span>
+<span class="fn">printf</span>(<span class="st">"%d"</span>, *p);  <span class="cm">// *p → dereference → prints 10</span>
+<span class="fn">printf</span>(<span class="st">"%p"</span>, p);   <span class="cm">// prints address</span></pre>
+        <table class="tbl">
+          <tr><th>Operator</th><th>Meaning</th><th>Example</th></tr>
+          <tr><td><code>&amp;</code></td><td>Address-of</td><td><code>&amp;a</code> → address of a</td></tr>
+          <tr><td><code>*</code></td><td>Dereference</td><td><code>*p</code> → value at address p</td></tr>
+          <tr><td><code>p++</code></td><td>Move to next element</td><td>Moves by sizeof(type) bytes</td></tr>
+        </table>
+        <div class="kp"><span class="kp-icon">⚡</span><span><strong>Pointer Arithmetic:</strong> <code>p+1</code> adds sizeof(type) bytes, NOT 1 byte. For int*, adds 4 bytes.</span></div>
+        <div class="kp amber"><span class="kp-icon">⚠️</span><span><strong>NULL pointer:</strong> Pointer that points to nothing. Always initialize pointers to NULL or a valid address.</span></div>
+        <pre><span class="cm">// Pointer to array</span>
+<span class="ty">int</span> arr[] = {<span class="nm">1</span>,<span class="nm">2</span>,<span class="nm">3</span>};
+<span class="ty">int</span> *p = arr;    <span class="cm">// p = &amp;arr[0]</span>
+*(p+<span class="nm">1</span>) == arr[<span class="nm">1</span>]; <span class="cm">// TRUE — both are 2</span></pre>
+      </div>
+    </div>
+
+    <!-- ARRAYS & STRINGS -->
+    <div class="topic">
+      <div class="topic-header" onclick="toggleTopic(this)">
+        <span>🔴</span><span class="topic-title">Arrays &amp; Strings</span>
+        <span class="topic-tag" style="background:rgba(244,63,94,.15);color:#fca5a5">Must Know</span>
+        <span class="topic-chevron">▾</span>
+      </div>
+      <div class="topic-body">
+        <div class="g2">
+          <div class="mini-card"><strong>1D Array</strong><span><code>int a[5] = {1,2,3,4,5};</code><br/>Index: 0 to n-1</span></div>
+          <div class="mini-card"><strong>2D Array</strong><span><code>int a[3][4];</code><br/>Row × Column</span></div>
+        </div>
+        <div class="kp"><span class="kp-icon">📌</span><span><strong>Array name = base address.</strong> <code>arr == &amp;arr[0]</code></span></div>
+        <div class="note-block"><p><strong>String Functions (string.h):</strong></p></div>
+        <table class="tbl">
+          <tr><th>Function</th><th>Purpose</th></tr>
+          <tr><td><code>strlen(s)</code></td><td>Length of string (excludes '\0')</td></tr>
+          <tr><td><code>strcpy(d,s)</code></td><td>Copy s to d</td></tr>
+          <tr><td><code>strcat(d,s)</code></td><td>Append s to d</td></tr>
+          <tr><td><code>strcmp(s1,s2)</code></td><td>0 if equal, &lt;0 if s1&lt;s2, &gt;0 if s1&gt;s2</td></tr>
+          <tr><td><code>strrev(s)</code></td><td>Reverse string</td></tr>
+        </table>
+        <div class="kp amber"><span class="kp-icon">⚠️</span><span>String ends with null character <code>'\0'</code>. "Hello" needs char[6].</span></div>
+      </div>
+    </div>
+
+    <!-- FUNCTIONS & RECURSION -->
+    <div class="topic">
+      <div class="topic-header" onclick="toggleTopic(this)">
+        <span>🔴</span><span class="topic-title">Functions &amp; Recursion</span>
+        <span class="topic-tag" style="background:rgba(244,63,94,.15);color:#fca5a5">Must Know</span>
+        <span class="topic-chevron">▾</span>
+      </div>
+      <div class="topic-body">
+        <div class="g2">
+          <div class="mini-card"><strong>Call by Value</strong><span>Copy passed. Original unchanged.</span></div>
+          <div class="mini-card"><strong>Call by Reference</strong><span>Address passed. Original changes via pointer.</span></div>
+        </div>
+        <pre><span class="cm">// Recursion example — Fibonacci</span>
+<span class="ty">int</span> <span class="fn">fib</span>(<span class="ty">int</span> n) {
+    <span class="kw">if</span> (n &lt;= <span class="nm">1</span>) <span class="kw">return</span> n;
+    <span class="kw">return</span> <span class="fn">fib</span>(n-<span class="nm">1</span>) + <span class="fn">fib</span>(n-<span class="nm">2</span>);
+}</pre>
+        <div class="kp"><span class="kp-icon">⚡</span><span>Every recursive function needs a <strong>base case</strong> to stop infinite recursion.</span></div>
+        <div class="note-block"><p><strong>Key facts:</strong> n! = n×(n-1)! | fib(0)=0, fib(1)=1 | Stack used for recursion (LIFO)</p></div>
+      </div>
+    </div>
+
+    <!-- OPERATOR PRECEDENCE -->
+    <div class="topic">
+      <div class="topic-header" onclick="toggleTopic(this)">
+        <span>🔴</span><span class="topic-title">Operator Precedence &amp; Associativity</span>
+        <span class="topic-tag" style="background:rgba(244,63,94,.15);color:#fca5a5">Must Know</span>
+        <span class="topic-chevron">▾</span>
+      </div>
+      <div class="topic-body">
+        <table class="tbl">
+          <tr><th>Priority</th><th>Operators</th><th>Associativity</th></tr>
+          <tr><td>1 (Highest)</td><td><code>() [] -> .</code></td><td>Left → Right</td></tr>
+          <tr><td>2</td><td><code>++ -- ! ~ * &amp; (unary)</code></td><td>Right → Left</td></tr>
+          <tr><td>3</td><td><code>* / %</code></td><td>Left → Right</td></tr>
+          <tr><td>4</td><td><code>+ -</code></td><td>Left → Right</td></tr>
+          <tr><td>5</td><td><code>&lt;&lt; &gt;&gt;</code></td><td>Left → Right</td></tr>
+          <tr><td>6</td><td><code>&lt; &lt;= &gt; &gt;=</code></td><td>Left → Right</td></tr>
+          <tr><td>7</td><td><code>== !=</code></td><td>Left → Right</td></tr>
+          <tr><td>8–10</td><td><code>&amp; ^ |</code></td><td>Left → Right</td></tr>
+          <tr><td>11–12</td><td><code>&amp;&amp; ||</code></td><td>Left → Right</td></tr>
+          <tr><td>13</td><td><code>?:</code></td><td>Right → Left</td></tr>
+          <tr><td>14</td><td><code>= += -= *= /=</code></td><td>Right → Left</td></tr>
+          <tr><td>15 (Lowest)</td><td><code>,</code></td><td>Left → Right</td></tr>
+        </table>
+        <div class="kp amber"><span class="kp-icon">🔑</span><span><code>a++ + ++b</code> → post-increment a (uses old value), pre-increment b (uses new value), then add.</span></div>
+      </div>
+    </div>
+
+    <!-- STRUCT vs UNION -->
+    <div class="topic">
+      <div class="topic-header" onclick="toggleTopic(this)">
+        <span>🔴</span><span class="topic-title">Structures vs Unions</span>
+        <span class="topic-tag" style="background:rgba(244,63,94,.15);color:#fca5a5">Must Know</span>
+        <span class="topic-chevron">▾</span>
+      </div>
+      <div class="topic-body">
+        <table class="tbl">
+          <tr><th>Feature</th><th>struct</th><th>union</th></tr>
+          <tr><td>Memory</td><td>Sum of all member sizes</td><td>Size of <strong>largest</strong> member</td></tr>
+          <tr><td>Members</td><td>All members exist simultaneously</td><td>Only one member active at a time</td></tr>
+          <tr><td>Use case</td><td>Store multiple different data</td><td>Save memory when only one used</td></tr>
+        </table>
+        <pre><span class="kw">struct</span> S { <span class="ty">int</span> a; <span class="ty">char</span> b; <span class="ty">double</span> c; };
+<span class="cm">// sizeof(S) = 4 + 1 + 8 = 13 (+ padding = 16)</span>
+
+<span class="kw">union</span> U { <span class="ty">int</span> a; <span class="ty">char</span> b; <span class="ty">double</span> c; };
+<span class="cm">// sizeof(U) = 8 (size of largest: double)</span></pre>
+      </div>
+    </div>
+
+    <!-- STORAGE CLASSES -->
+    <div class="topic">
+      <div class="topic-header" onclick="toggleTopic(this)">
+        <span>⭐</span><span class="topic-title">Storage Classes</span>
+        <span class="topic-tag" style="background:rgba(99,102,241,.15);color:#a5b4fc">High Priority</span>
+        <span class="topic-chevron">▾</span>
+      </div>
+      <div class="topic-body">
+        <table class="tbl">
+          <tr><th>Class</th><th>Keyword</th><th>Scope</th><th>Lifetime</th><th>Default Value</th></tr>
+          <tr><td>Automatic</td><td><code>auto</code></td><td>Block</td><td>Block</td><td>Garbage</td></tr>
+          <tr><td>Register</td><td><code>register</code></td><td>Block</td><td>Block</td><td>Garbage</td></tr>
+          <tr><td>Static</td><td><code>static</code></td><td>Block/File</td><td>Program</td><td>Zero</td></tr>
+          <tr><td>External</td><td><code>extern</code></td><td>Global</td><td>Program</td><td>Zero</td></tr>
+        </table>
+        <div class="kp"><span class="kp-icon">⚡</span><span><strong>static local var</strong> retains value between function calls. Initialized only once.</span></div>
+      </div>
+    </div>
+
+    <!-- DYNAMIC MEMORY -->
+    <div class="topic">
+      <div class="topic-header" onclick="toggleTopic(this)">
+        <span>⭐</span><span class="topic-title">Dynamic Memory Allocation</span>
+        <span class="topic-tag" style="background:rgba(99,102,241,.15);color:#a5b4fc">High Priority</span>
+        <span class="topic-chevron">▾</span>
+      </div>
+      <div class="topic-body">
+        <table class="tbl">
+          <tr><th>Function</th><th>Purpose</th><th>Initializes?</th></tr>
+          <tr><td><code>malloc(size)</code></td><td>Allocate bytes</td><td>No (garbage)</td></tr>
+          <tr><td><code>calloc(n, size)</code></td><td>Allocate n×size bytes</td><td>Yes (zero)</td></tr>
+          <tr><td><code>realloc(ptr, size)</code></td><td>Resize allocation</td><td>Preserves old data</td></tr>
+          <tr><td><code>free(ptr)</code></td><td>Release memory</td><td>—</td></tr>
+        </table>
+        <pre><span class="ty">int</span> *p = (<span class="ty">int</span>*) <span class="fn">malloc</span>(<span class="nm">5</span> * <span class="kw">sizeof</span>(<span class="ty">int</span>));
+<span class="kw">if</span> (p == NULL) { <span class="cm">/* allocation failed */</span> }
+<span class="fn">free</span>(p);  <span class="cm">// always free!</span></pre>
+        <div class="kp rose"><span class="kp-icon">🚨</span><span>malloc returns <strong>NULL</strong> on failure. Always check. Always call <strong>free()</strong> to avoid memory leaks.</span></div>
+      </div>
+    </div>
+
+    <!-- PREPROCESSOR -->
+    <div class="topic">
+      <div class="topic-header" onclick="toggleTopic(this)">
+        <span>⭐</span><span class="topic-title">Preprocessor Directives</span>
+        <span class="topic-tag" style="background:rgba(99,102,241,.15);color:#a5b4fc">High Priority</span>
+        <span class="topic-chevron">▾</span>
+      </div>
+      <div class="topic-body">
+        <table class="tbl">
+          <tr><th>Directive</th><th>Purpose</th><th>Example</th></tr>
+          <tr><td><code>#include</code></td><td>Include header file</td><td><code>#include &lt;stdio.h&gt;</code></td></tr>
+          <tr><td><code>#define</code></td><td>Macro/constant</td><td><code>#define PI 3.14</code></td></tr>
+          <tr><td><code>#ifdef/#ifndef</code></td><td>Conditional compilation</td><td><code>#ifdef DEBUG</code></td></tr>
+          <tr><td><code>#undef</code></td><td>Undefine macro</td><td><code>#undef PI</code></td></tr>
+          <tr><td><code>#pragma</code></td><td>Compiler-specific instruction</td><td><code>#pragma once</code></td></tr>
+        </table>
+        <div class="kp"><span class="kp-icon">📌</span><span>Macros are text-replaced by preprocessor <strong>before</strong> compilation. No type checking. Use <code>const</code> or <code>inline</code> for safer alternatives.</span></div>
+      </div>
+    </div>
+
+  </div>
+</div><!-- /C Language -->
+
+
+<!-- ═══════════════ DATA STRUCTURES ═══════════════ -->
+<div class="section" id="ds">
+  <div class="section-header" onclick="toggleSection(this)">
+    <div class="section-icon" style="background:rgba(139,92,246,.2)">🌲</div>
+    <div class="section-title-wrap">
+      <div class="section-title">Data Structures</div>
+      <span class="section-badge" style="background:rgba(139,92,246,.2);color:#c4b5fd">8 Questions</span>
+    </div>
+    <span class="chevron open">▼</span>
+  </div>
+  <div class="section-body">
+
+    <!-- TIME COMPLEXITY -->
+    <div class="topic">
+      <div class="topic-header" onclick="toggleTopic(this)">
+        <span>🔴</span><span class="topic-title">Time Complexity (Big O)</span>
+        <span class="topic-tag" style="background:rgba(244,63,94,.15);color:#fca5a5">Must Know</span>
+        <span class="topic-chevron open">▾</span>
+      </div>
+      <div class="topic-body open">
+        <table class="tbl">
+          <tr><th>Notation</th><th>Name</th><th>Example</th></tr>
+          <tr><td><code>O(1)</code></td><td>Constant</td><td>Array access, push/pop stack</td></tr>
+          <tr><td><code>O(log n)</code></td><td>Logarithmic</td><td>Binary search, BST operations</td></tr>
+          <tr><td><code>O(n)</code></td><td>Linear</td><td>Linear search, array traversal</td></tr>
+          <tr><td><code>O(n log n)</code></td><td>Log-linear</td><td>Merge sort, Heap sort</td></tr>
+          <tr><td><code>O(n²)</code></td><td>Quadratic</td><td>Bubble/Selection/Insertion sort</td></tr>
+          <tr><td><code>O(2ⁿ)</code></td><td>Exponential</td><td>Recursive Fibonacci</td></tr>
+        </table>
+        <div class="kp"><span class="kp-icon">📊</span><span>Order: O(1) &lt; O(log n) &lt; O(n) &lt; O(n log n) &lt; O(n²) &lt; O(2ⁿ)</span></div>
+        <div class="kp amber"><span class="kp-icon">💡</span><span>C-CAT loves asking: "What is the time complexity of ____ sort in worst/average/best case?"</span></div>
+      </div>
+    </div>
+
+    <!-- SORTING -->
+    <div class="topic">
+      <div class="topic-header" onclick="toggleTopic(this)">
+        <span>🔴</span><span class="topic-title">Sorting Algorithms</span>
+        <span class="topic-tag" style="background:rgba(244,63,94,.15);color:#fca5a5">Must Know</span>
+        <span class="topic-chevron">▾</span>
+      </div>
+      <div class="topic-body">
+        <table class="tbl">
+          <tr><th>Algorithm</th><th>Best</th><th>Average</th><th>Worst</th><th>Space</th><th>Stable?</th></tr>
+          <tr><td><strong>Bubble Sort</strong></td><td>O(n)</td><td>O(n²)</td><td>O(n²)</td><td>O(1)</td><td>✅ Yes</td></tr>
+          <tr><td><strong>Selection Sort</strong></td><td>O(n²)</td><td>O(n²)</td><td>O(n²)</td><td>O(1)</td><td>❌ No</td></tr>
+          <tr><td><strong>Insertion Sort</strong></td><td>O(n)</td><td>O(n²)</td><td>O(n²)</td><td>O(1)</td><td>✅ Yes</td></tr>
+          <tr><td><strong>Merge Sort</strong></td><td>O(n log n)</td><td>O(n log n)</td><td>O(n log n)</td><td>O(n)</td><td>✅ Yes</td></tr>
+          <tr><td><strong>Quick Sort</strong></td><td>O(n log n)</td><td>O(n log n)</td><td>O(n²)</td><td>O(log n)</td><td>❌ No</td></tr>
+          <tr><td><strong>Heap Sort</strong></td><td>O(n log n)</td><td>O(n log n)</td><td>O(n log n)</td><td>O(1)</td><td>❌ No</td></tr>
+        </table>
+        <div class="kp rose"><span class="kp-icon">🔑</span><span>QuickSort worst case = O(n²) when pivot is always smallest/largest (already sorted). Average = O(n log n).</span></div>
+        <div class="kp green"><span class="kp-icon">✅</span><span>Merge Sort = only sort that is always O(n log n) but needs O(n) extra space.</span></div>
+      </div>
+    </div>
+
+    <!-- STACK & QUEUE -->
+    <div class="topic">
+      <div class="topic-header" onclick="toggleTopic(this)">
+        <span>🔴</span><span class="topic-title">Stack &amp; Queue</span>
+        <span class="topic-tag" style="background:rgba(244,63,94,.15);color:#fca5a5">Must Know</span>
+        <span class="topic-chevron">▾</span>
+      </div>
+      <div class="topic-body">
+        <div class="g2">
+          <div class="mini-card bg-indigo"><strong>Stack (LIFO)</strong><span>Last In First Out<br/><code>push()</code> / <code>pop()</code><br/>Uses: Function calls, Undo, Brackets<br/>Operations: O(1)</span></div>
+          <div class="mini-card bg-cyan"><strong>Queue (FIFO)</strong><span>First In First Out<br/><code>enqueue()</code> / <code>dequeue()</code><br/>Uses: Printing, BFS, Scheduling<br/>Operations: O(1)</span></div>
+        </div>
+        <div class="div"></div>
+        <div class="note-block"><strong>Types of Queue:</strong></div>
+        <table class="tbl">
+          <tr><th>Type</th><th>Description</th></tr>
+          <tr><td>Circular Queue</td><td>Last position connects to first — no wasted space</td></tr>
+          <tr><td>Priority Queue</td><td>Elements served by priority, not arrival order</td></tr>
+          <tr><td>Deque</td><td>Double-ended queue — insert/delete from both ends</td></tr>
+        </table>
+        <div class="kp"><span class="kp-icon">📌</span><span>Stack Applications: <strong>Infix→Postfix, Balanced Brackets, Function Call Stack, Backtracking</strong></span></div>
+      </div>
+    </div>
+
+    <!-- BINARY SEARCH -->
+    <div class="topic">
+      <div class="topic-header" onclick="toggleTopic(this)">
+        <span>🔴</span><span class="topic-title">Searching Algorithms</span>
+        <span class="topic-tag" style="background:rgba(244,63,94,.15);color:#fca5a5">Must Know</span>
+        <span class="topic-chevron">▾</span>
+      </div>
+      <div class="topic-body">
+        <div class="g2">
+          <div class="mini-card"><strong>Linear Search</strong><span>O(n) · Works on unsorted arrays</span></div>
+          <div class="mini-card"><strong>Binary Search</strong><span>O(log n) · Requires sorted array</span></div>
+        </div>
+        <pre><span class="cm">// Binary Search Logic</span>
+low = 0; high = n-1;
+<span class="kw">while</span> (low &lt;= high) {
+    mid = (low + high) / <span class="nm">2</span>;
+    <span class="kw">if</span> (arr[mid] == target) <span class="kw">return</span> mid;
+    <span class="kw">else if</span> (arr[mid] &lt; target) low = mid + <span class="nm">1</span>;
+    <span class="kw">else</span> high = mid - <span class="nm">1</span>;
+}</pre>
+      </div>
+    </div>
+
+    <!-- LINKED LIST -->
+    <div class="topic">
+      <div class="topic-header" onclick="toggleTopic(this)">
+        <span>⭐</span><span class="topic-title">Linked Lists</span>
+        <span class="topic-tag" style="background:rgba(99,102,241,.15);color:#a5b4fc">High Priority</span>
+        <span class="topic-chevron">▾</span>
+      </div>
+      <div class="topic-body">
+        <table class="tbl">
+          <tr><th>Type</th><th>Description</th></tr>
+          <tr><td>Singly</td><td>Each node has data + next pointer</td></tr>
+          <tr><td>Doubly</td><td>Each node has data + prev + next pointer</td></tr>
+          <tr><td>Circular</td><td>Last node points back to first node</td></tr>
+        </table>
+        <div class="g2">
+          <div class="mini-card"><strong>Insert at head</strong><span>O(1)</span></div>
+          <div class="mini-card"><strong>Search/Delete</strong><span>O(n)</span></div>
+        </div>
+        <div class="kp amber"><span class="kp-icon">💡</span><span>Array vs LL: Arrays have <strong>O(1)</strong> random access but fixed size. LL has <strong>O(n)</strong> access but dynamic size.</span></div>
+      </div>
+    </div>
+
+    <!-- TREES -->
+    <div class="topic">
+      <div class="topic-header" onclick="toggleTopic(this)">
+        <span>⭐</span><span class="topic-title">Tree Traversals &amp; BST</span>
+        <span class="topic-tag" style="background:rgba(99,102,241,.15);color:#a5b4fc">High Priority</span>
+        <span class="topic-chevron">▾</span>
+      </div>
+      <div class="topic-body">
+        <table class="tbl">
+          <tr><th>Traversal</th><th>Order</th><th>Use Case</th></tr>
+          <tr><td><strong>Inorder</strong></td><td>Left → Root → Right</td><td>Sorted output from BST ✅</td></tr>
+          <tr><td><strong>Preorder</strong></td><td>Root → Left → Right</td><td>Copy tree, Prefix expression</td></tr>
+          <tr><td><strong>Postorder</strong></td><td>Left → Right → Root</td><td>Delete tree, Postfix expression</td></tr>
+          <tr><td><strong>Level order</strong></td><td>BFS using Queue</td><td>Level-by-level printing</td></tr>
+        </table>
+        <div class="kp green"><span class="kp-icon">✅</span><span><strong>BST Property:</strong> Left child &lt; Root &lt; Right child. Search = O(log n) avg, O(n) worst (skewed tree).</span></div>
+        <div class="kp amber"><span class="kp-icon">💡</span><span><strong>AVL Tree</strong> = Self-balancing BST. Balance Factor = |height(left) - height(right)| ≤ 1.</span></div>
+      </div>
+    </div>
+
+  </div>
+</div><!-- /DS -->
+
+
+<!-- ═══════════════ OOP ═══════════════ -->
+<div class="section" id="oop">
+  <div class="section-header" onclick="toggleSection(this)">
+    <div class="section-icon" style="background:rgba(6,182,212,.2)">🧩</div>
+    <div class="section-title-wrap">
+      <div class="section-title">OOP — C++</div>
+      <span class="section-badge" style="background:rgba(6,182,212,.2);color:#67e8f9">10 Questions</span>
+    </div>
+    <span class="chevron open">▼</span>
+  </div>
+  <div class="section-body">
+
+    <!-- 4 PILLARS -->
+    <div class="topic">
+      <div class="topic-header" onclick="toggleTopic(this)">
+        <span>🔴</span><span class="topic-title">4 Pillars of OOP</span>
+        <span class="topic-tag" style="background:rgba(244,63,94,.15);color:#fca5a5">Must Know</span>
+        <span class="topic-chevron open">▾</span>
+      </div>
+      <div class="topic-body open">
+        <div class="g2">
+          <div class="mini-card bg-cyan"><strong>Encapsulation</strong><span>Wrapping data + methods. Use private members + public getters/setters.</span></div>
+          <div class="mini-card bg-indigo"><strong>Abstraction</strong><span>Hiding complexity, showing only essentials. Abstract classes / interfaces.</span></div>
+          <div class="mini-card bg-violet"><strong>Inheritance</strong><span>Child class inherits parent's properties. Code reuse. <code>class B : public A</code></span></div>
+          <div class="mini-card bg-green"><strong>Polymorphism</strong><span>Same function, different behavior. Compile-time (overloading) vs Runtime (overriding).</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- INHERITANCE -->
+    <div class="topic">
+      <div class="topic-header" onclick="toggleTopic(this)">
+        <span>🔴</span><span class="topic-title">Inheritance</span>
+        <span class="topic-tag" style="background:rgba(244,63,94,.15);color:#fca5a5">Must Know</span>
+        <span class="topic-chevron">▾</span>
+      </div>
+      <div class="topic-body">
+        <table class="tbl">
+          <tr><th>Type</th><th>Syntax</th><th>Description</th></tr>
+          <tr><td>Single</td><td><code>class B : public A</code></td><td>B inherits from A</td></tr>
+          <tr><td>Multiple</td><td><code>class C : public A, public B</code></td><td>C inherits from A and B</td></tr>
+          <tr><td>Multilevel</td><td>A→B→C</td><td>Chain of inheritance</td></tr>
+          <tr><td>Hierarchical</td><td>A→B, A→C</td><td>Multiple classes from one base</td></tr>
+          <tr><td>Hybrid</td><td>Mix of above</td><td>Can cause Diamond Problem</td></tr>
+        </table>
+        <div class="kp rose"><span class="kp-icon">⚠️</span><span><strong>Diamond Problem:</strong> Ambiguity in multiple inheritance. Solved by <code>virtual</code> base class.</span></div>
+        <div class="kp"><span class="kp-icon">📌</span><span>Constructor call order: <strong>Base → Derived</strong>. Destructor order: <strong>Derived → Base</strong> (reverse).</span></div>
+      </div>
+    </div>
+
+    <!-- POLYMORPHISM -->
+    <div class="topic">
+      <div class="topic-header" onclick="toggleTopic(this)">
+        <span>🔴</span><span class="topic-title">Polymorphism</span>
+        <span class="topic-tag" style="background:rgba(244,63,94,.15);color:#fca5a5">Must Know</span>
+        <span class="topic-chevron">▾</span>
+      </div>
+      <div class="topic-body">
+        <div class="g2">
+          <div class="mini-card"><strong>Compile-time (Static)</strong><span>Function Overloading, Operator Overloading. Resolved at <em>compile time</em>.</span></div>
+          <div class="mini-card"><strong>Runtime (Dynamic)</strong><span>Virtual Functions, Function Overriding. Resolved at <em>runtime</em> via vtable.</span></div>
+        </div>
+        <pre><span class="cm">// Runtime Polymorphism</span>
+<span class="kw">class</span> <span class="ty">Base</span> {
+<span class="kw">public</span>:
+    <span class="kw">virtual</span> <span class="ty">void</span> <span class="fn">show</span>() { <span class="fn">cout</span> &lt;&lt; <span class="st">"Base"</span>; }
+};
+<span class="kw">class</span> <span class="ty">Derived</span> : <span class="kw">public</span> <span class="ty">Base</span> {
+<span class="kw">public</span>:
+    <span class="ty">void</span> <span class="fn">show</span>() <span class="kw">override</span> { <span class="fn">cout</span> &lt;&lt; <span class="st">"Derived"</span>; }
+};
+<span class="ty">Base</span> *b = <span class="kw">new</span> <span class="ty">Derived</span>();
+b-&gt;<span class="fn">show</span>(); <span class="cm">// prints "Derived" — dynamic dispatch</span></pre>
+        <div class="kp"><span class="kp-icon">🔑</span><span>Pure virtual: <code>virtual void show() = 0;</code> → makes class <strong>abstract</strong> (cannot instantiate).</span></div>
+      </div>
+    </div>
+
+    <!-- CONSTRUCTORS -->
+    <div class="topic">
+      <div class="topic-header" onclick="toggleTopic(this)">
+        <span>🔴</span><span class="topic-title">Constructors &amp; Destructors</span>
+        <span class="topic-tag" style="background:rgba(244,63,94,.15);color:#fca5a5">Must Know</span>
+        <span class="topic-chevron">▾</span>
+      </div>
+      <div class="topic-body">
+        <table class="tbl">
+          <tr><th>Type</th><th>Description</th></tr>
+          <tr><td>Default Constructor</td><td>No parameters. Compiler generates if not defined.</td></tr>
+          <tr><td>Parameterized Constructor</td><td>Takes arguments to initialize object</td></tr>
+          <tr><td>Copy Constructor</td><td><code>ClassName(const ClassName &amp;obj)</code> — copies another object</td></tr>
+          <tr><td>Destructor</td><td><code>~ClassName()</code> — called when object is destroyed</td></tr>
+        </table>
+        <div class="kp"><span class="kp-icon">📌</span><span>Destructor is called in <strong>reverse order</strong> of constructor call. Must be <code>virtual</code> in base class for proper cleanup.</span></div>
+      </div>
+    </div>
+
+    <!-- FRIEND -->
+    <div class="topic">
+      <div class="topic-header" onclick="toggleTopic(this)">
+        <span>⭐</span><span class="topic-title">Friend Functions &amp; Templates</span>
+        <span class="topic-tag" style="background:rgba(99,102,241,.15);color:#a5b4fc">High Priority</span>
+        <span class="topic-chevron">▾</span>
+      </div>
+      <div class="topic-body">
+        <pre><span class="cm">// Friend Function — access private members</span>
+<span class="kw">class</span> <span class="ty">Box</span> {
+    <span class="kw">private</span>: <span class="ty">int</span> width;
+    <span class="kw">public</span>:
+        <span class="kw">friend</span> <span class="ty">int</span> <span class="fn">getWidth</span>(<span class="ty">Box</span> b);
+};
+<span class="ty">int</span> <span class="fn">getWidth</span>(<span class="ty">Box</span> b) { <span class="kw">return</span> b.width; }
+
+<span class="cm">// Template — generic function</span>
+<span class="kw">template</span>&lt;<span class="kw">typename</span> <span class="ty">T</span>&gt;
+<span class="ty">T</span> <span class="fn">add</span>(<span class="ty">T</span> a, <span class="ty">T</span> b) { <span class="kw">return</span> a + b; }</pre>
+        <div class="kp amber"><span class="kp-icon">📌</span><span>Friend function is NOT a member of the class but can access its private/protected members.</span></div>
+      </div>
+    </div>
+
+  </div>
+</div><!-- /OOP -->
+
+
+<!-- ═══════════════ OS ═══════════════ -->
+<div class="section" id="os">
+  <div class="section-header" onclick="toggleSection(this)">
+    <div class="section-icon" style="background:rgba(245,158,11,.2)">🖥️</div>
+    <div class="section-title-wrap">
+      <div class="section-title">Operating Systems</div>
+      <span class="section-badge" style="background:rgba(245,158,11,.2);color:#fde68a">OS Core Concepts</span>
+    </div>
+    <span class="chevron open">▼</span>
+  </div>
+  <div class="section-body">
+
+    <!-- PROCESS SCHEDULING -->
+    <div class="topic">
+      <div class="topic-header" onclick="toggleTopic(this)">
+        <span>🔴</span><span class="topic-title">Process Scheduling</span>
+        <span class="topic-tag" style="background:rgba(244,63,94,.15);color:#fca5a5">Must Know</span>
+        <span class="topic-chevron open">▾</span>
+      </div>
+      <div class="topic-body open">
+        <table class="tbl">
+          <tr><th>Algorithm</th><th>Type</th><th>Starvation?</th><th>Key Point</th></tr>
+          <tr><td><strong>FCFS</strong></td><td>Non-preemptive</td><td>❌ No</td><td>First Come First Served. Convoy effect.</td></tr>
+          <tr><td><strong>SJF</strong></td><td>Non-preemptive</td><td>✅ Yes</td><td>Shortest Job First. Optimal avg wait time.</td></tr>
+          <tr><td><strong>SRTF</strong></td><td>Preemptive</td><td>✅ Yes</td><td>Shortest Remaining Time First (preemptive SJF).</td></tr>
+          <tr><td><strong>Round Robin</strong></td><td>Preemptive</td><td>❌ No</td><td>Time quantum. Fair. Used in time-sharing.</td></tr>
+          <tr><td><strong>Priority</strong></td><td>Both</td><td>✅ Yes</td><td>Solved by Aging (increase priority over time).</td></tr>
+          <tr><td><strong>Multilevel Queue</strong></td><td>Preemptive</td><td>✅ Yes</td><td>Separate queues for different priority groups.</td></tr>
+        </table>
+        <div class="kp amber"><span class="kp-icon">📌</span><span>Key terms: <strong>Turnaround Time</strong> = Completion − Arrival. <strong>Waiting Time</strong> = Turnaround − Burst. <strong>Response Time</strong> = First CPU − Arrival.</span></div>
+      </div>
+    </div>
+
+    <!-- DEADLOCKS -->
+    <div class="topic">
+      <div class="topic-header" onclick="toggleTopic(this)">
+        <span>🔴</span><span class="topic-title">Deadlocks</span>
+        <span class="topic-tag" style="background:rgba(244,63,94,.15);color:#fca5a5">Must Know</span>
+        <span class="topic-chevron">▾</span>
+      </div>
+      <div class="topic-body">
+        <div class="kp rose"><span class="kp-icon">🔑</span><span><strong>Coffman's 4 Conditions (ALL must hold for deadlock):</strong><br/>1. Mutual Exclusion &nbsp;2. Hold &amp; Wait &nbsp;3. No Preemption &nbsp;4. Circular Wait</span></div>
+        <table class="tbl">
+          <tr><th>Strategy</th><th>Method</th></tr>
+          <tr><td><strong>Prevention</strong></td><td>Eliminate at least one of Coffman's conditions</td></tr>
+          <tr><td><strong>Avoidance</strong></td><td>Banker's Algorithm — always stay in safe state</td></tr>
+          <tr><td><strong>Detection</strong></td><td>Allow deadlock, detect via RAG, then recover</td></tr>
+          <tr><td><strong>Ignorance</strong></td><td>Ostrich Algorithm (used in most OS)</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- PAGING -->
+    <div class="topic">
+      <div class="topic-header" onclick="toggleTopic(this)">
+        <span>🔴</span><span class="topic-title">Paging &amp; Segmentation</span>
+        <span class="topic-tag" style="background:rgba(244,63,94,.15);color:#fca5a5">Must Know</span>
+        <span class="topic-chevron">▾</span>
+      </div>
+      <div class="topic-body">
+        <div class="g2">
+          <div class="mini-card bg-violet"><strong>Paging</strong><span>Fixed-size pages. No external fragmentation. Logical = Page# + Offset. Page Table maps to Frame#.</span></div>
+          <div class="mini-card bg-amber"><strong>Segmentation</strong><span>Variable-size segments. No internal fragmentation. Logical = Segment# + Offset.</span></div>
+        </div>
+        <div class="div"></div>
+        <div class="note-block"><strong>Page Replacement Algorithms:</strong></div>
+        <table class="tbl">
+          <tr><th>Algorithm</th><th>Replaces</th><th>Belady's Anomaly?</th></tr>
+          <tr><td>FIFO</td><td>Oldest page</td><td>✅ Yes (more frames → more faults)</td></tr>
+          <tr><td>LRU</td><td>Least Recently Used</td><td>❌ No</td></tr>
+          <tr><td>Optimal</td><td>Won't be used for longest time</td><td>❌ No (theoretical best)</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- PROCESS STATES -->
+    <div class="topic">
+      <div class="topic-header" onclick="toggleTopic(this)">
+        <span>⭐</span><span class="topic-title">Process States &amp; Threads</span>
+        <span class="topic-tag" style="background:rgba(99,102,241,.15);color:#a5b4fc">High Priority</span>
+        <span class="topic-chevron">▾</span>
+      </div>
+      <div class="topic-body">
+        <div class="kp"><span class="kp-icon">🔄</span><span>Process States: <strong>New → Ready → Running → Waiting → Terminated</strong></span></div>
+        <table class="tbl">
+          <tr><th></th><th>Process</th><th>Thread</th></tr>
+          <tr><td>Memory</td><td>Separate address space</td><td>Shared address space</td></tr>
+          <tr><td>Creation</td><td>Heavy (fork)</td><td>Lightweight</td></tr>
+          <tr><td>Communication</td><td>IPC needed</td><td>Direct (shared memory)</td></tr>
+          <tr><td>Crash effect</td><td>Isolated</td><td>Crashes whole process</td></tr>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</div><!-- /OS -->
+
+
+<!-- ═══════════════ NETWORKING ═══════════════ -->
+<div class="section" id="net">
+  <div class="section-header" onclick="toggleSection(this)">
+    <div class="section-icon" style="background:rgba(249,115,22,.2)">🌐</div>
+    <div class="section-title-wrap">
+      <div class="section-title">Networking</div>
+      <span class="section-badge" style="background:rgba(249,115,22,.2);color:#fdba74">OSI · TCP · Protocols</span>
+    </div>
+    <span class="chevron open">▼</span>
+  </div>
+  <div class="section-body">
+
+    <!-- OSI MODEL -->
+    <div class="topic">
+      <div class="topic-header" onclick="toggleTopic(this)">
+        <span>🔴</span><span class="topic-title">OSI 7 Layers</span>
+        <span class="topic-tag" style="background:rgba(244,63,94,.15);color:#fca5a5">Must Know</span>
+        <span class="topic-chevron open">▾</span>
+      </div>
+      <div class="topic-body open">
+        <div class="kp amber"><span class="kp-icon">🧠</span><span>Mnemonic: <strong>"Please Do Not Throw Sausage Pizza Away"</strong> (Physical, Data Link, Network, Transport, Session, Presentation, Application)</span></div>
+        <table class="tbl">
+          <tr><th>Layer</th><th>Name</th><th>Function</th><th>Protocol/Device</th></tr>
+          <tr><td>7</td><td><strong>Application</strong></td><td>User interface, network services</td><td>HTTP, FTP, SMTP, DNS</td></tr>
+          <tr><td>6</td><td><strong>Presentation</strong></td><td>Data format, encryption, compression</td><td>SSL/TLS, JPEG, MPEG</td></tr>
+          <tr><td>5</td><td><strong>Session</strong></td><td>Establish/manage/terminate sessions</td><td>NetBIOS, RPC</td></tr>
+          <tr><td>4</td><td><strong>Transport</strong></td><td>End-to-end delivery, error recovery</td><td>TCP, UDP</td></tr>
+          <tr><td>3</td><td><strong>Network</strong></td><td>Routing, logical addressing</td><td>IP, ICMP, Router</td></tr>
+          <tr><td>2</td><td><strong>Data Link</strong></td><td>Framing, MAC address, error detection</td><td>Ethernet, Switch, MAC</td></tr>
+          <tr><td>1</td><td><strong>Physical</strong></td><td>Bits transmission, hardware</td><td>Hub, Cable, NIC</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- TCP vs UDP -->
+    <div class="topic">
+      <div class="topic-header" onclick="toggleTopic(this)">
+        <span>🔴</span><span class="topic-title">TCP vs UDP</span>
+        <span class="topic-tag" style="background:rgba(244,63,94,.15);color:#fca5a5">Must Know</span>
+        <span class="topic-chevron">▾</span>
+      </div>
+      <div class="topic-body">
+        <table class="tbl">
+          <tr><th>Feature</th><th>TCP</th><th>UDP</th></tr>
+          <tr><td>Connection</td><td>Connection-oriented (3-way handshake)</td><td>Connectionless</td></tr>
+          <tr><td>Reliability</td><td>Reliable (ACK, retransmit)</td><td>Unreliable (no ACK)</td></tr>
+          <tr><td>Speed</td><td>Slower</td><td>Faster</td></tr>
+          <tr><td>Order</td><td>In-order delivery</td><td>No ordering</td></tr>
+          <tr><td>Use cases</td><td>HTTP, FTP, Email, SSH</td><td>DNS, Video, Gaming, VoIP</td></tr>
+          <tr><td>Header size</td><td>20 bytes</td><td>8 bytes</td></tr>
+        </table>
+        <div class="kp"><span class="kp-icon">🤝</span><span>TCP 3-way handshake: <strong>SYN → SYN-ACK → ACK</strong></span></div>
+      </div>
+    </div>
+
+    <!-- PORTS -->
+    <div class="topic">
+      <div class="topic-header" onclick="toggleTopic(this)">
+        <span>⭐</span><span class="topic-title">Protocols &amp; Port Numbers</span>
+        <span class="topic-tag" style="background:rgba(99,102,241,.15);color:#a5b4fc">High Priority</span>
+        <span class="topic-chevron">▾</span>
+      </div>
+      <div class="topic-body">
+        <div class="g3">
+          <div class="mini-card"><strong>HTTP</strong><span>Port 80</span></div>
+          <div class="mini-card"><strong>HTTPS</strong><span>Port 443</span></div>
+          <div class="mini-card"><strong>FTP</strong><span>Port 21 (ctrl) / 20 (data)</span></div>
+          <div class="mini-card"><strong>SSH</strong><span>Port 22</span></div>
+          <div class="mini-card"><strong>SMTP</strong><span>Port 25</span></div>
+          <div class="mini-card"><strong>DNS</strong><span>Port 53 (UDP)</span></div>
+          <div class="mini-card"><strong>Telnet</strong><span>Port 23</span></div>
+          <div class="mini-card"><strong>POP3</strong><span>Port 110</span></div>
+          <div class="mini-card"><strong>IMAP</strong><span>Port 143</span></div>
+        </div>
+        <div class="kp amber"><span class="kp-icon">💡</span><span>IP Addressing: IPv4 = 32-bit (4 octets). IPv6 = 128-bit. Classes: A (1-126), B (128-191), C (192-223).</span></div>
+      </div>
+    </div>
+
+  </div>
+</div><!-- /Networking -->
+
+
+<!-- ═══════════════ QUANT ═══════════════ -->
+<div class="section" id="quant">
+  <div class="section-header" onclick="toggleSection(this)">
+    <div class="section-icon" style="background:rgba(16,185,129,.2)">🧮</div>
+    <div class="section-title-wrap">
+      <div class="section-title">Quantitative Aptitude</div>
+      <span class="section-badge" style="background:rgba(16,185,129,.2);color:#6ee7b7">Section A — Key Formulas</span>
+    </div>
+    <span class="chevron open">▼</span>
+  </div>
+  <div class="section-body">
+
+    <div class="topic">
+      <div class="topic-header" onclick="toggleTopic(this)">
+        <span>🔴</span><span class="topic-title">All Key Formulas — Quick Reference</span>
+        <span class="topic-tag" style="background:rgba(244,63,94,.15);color:#fca5a5">Must Know</span>
+        <span class="topic-chevron open">▾</span>
+      </div>
+      <div class="topic-body open">
+        <div class="note-block"><strong class="c-green">💰 Profit &amp; Loss</strong></div>
+        <div class="formula">Profit% = (Profit / CP) × 100 &nbsp;|&nbsp; SP = CP × (1 + P%/100) &nbsp;|&nbsp; CP = SP / (1 + P%/100)</div>
+
+        <div class="note-block" style="margin-top:12px"><strong class="c-cyan">⏱️ Time &amp; Work</strong></div>
+        <div class="formula">If A does work in a days → A's 1 day work = 1/a<br/>Combined: 1/a + 1/b = 1/T → T = ab/(a+b)</div>
+
+        <div class="note-block" style="margin-top:12px"><strong class="c-amber">🚗 Time &amp; Distance</strong></div>
+        <div class="formula">Speed = Distance / Time &nbsp;|&nbsp; km/h → m/s: multiply by 5/18<br/>Relative Speed (same dir) = |S1 - S2| &nbsp;|&nbsp; (opposite) = S1 + S2</div>
+
+        <div class="note-block" style="margin-top:12px"><strong class="c-violet">🎲 Probability &amp; P&amp;C</strong></div>
+        <div class="formula">P(E) = n(E)/n(S) &nbsp;|&nbsp; P(A∪B) = P(A)+P(B)-P(A∩B)<br/>nPr = n!/(n-r)! &nbsp;|&nbsp; nCr = n!/[r!(n-r)!]</div>
+
+        <div class="note-block" style="margin-top:12px"><strong class="c-rose">📊 Number Series Patterns</strong></div>
+        <table class="tbl">
+          <tr><th>Pattern</th><th>Example</th></tr>
+          <tr><td>Arithmetic (+d)</td><td>2, 5, 8, 11 (d=3)</td></tr>
+          <tr><td>Geometric (×r)</td><td>2, 6, 18, 54 (r=3)</td></tr>
+          <tr><td>Squares</td><td>1, 4, 9, 16, 25</td></tr>
+          <tr><td>n(n+1)</td><td>2, 6, 12, 20, 30</td></tr>
+          <tr><td>Fibonacci</td><td>1, 1, 2, 3, 5, 8, 13</td></tr>
+          <tr><td>Prime</td><td>2, 3, 5, 7, 11, 13, 17</td></tr>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</div><!-- /Quant -->
+
+
+<!-- ═══════════════ REASONING ═══════════════ -->
+<div class="section" id="reasoning">
+  <div class="section-header" onclick="toggleSection(this)">
+    <div class="section-icon" style="background:rgba(244,63,94,.2)">🧠</div>
+    <div class="section-title-wrap">
+      <div class="section-title">Reasoning</div>
+      <span class="section-badge" style="background:rgba(244,63,94,.2);color:#fca5a5">Coding-Decoding · Series · Relations</span>
+    </div>
+    <span class="chevron open">▼</span>
+  </div>
+  <div class="section-body">
+    <div class="topic">
+      <div class="topic-header" onclick="toggleTopic(this)">
+        <span>🔴</span><span class="topic-title">Coding-Decoding &amp; Series</span>
+        <span class="topic-tag" style="background:rgba(244,63,94,.15);color:#fca5a5">Must Know</span>
+        <span class="topic-chevron open">▾</span>
+      </div>
+      <div class="topic-body open">
+        <div class="kp"><span class="kp-icon">🔤</span><span><strong>Alphabet Position:</strong> A=1, B=2 ... Z=26. Reverse: A=26, B=25 ... Z=1</span></div>
+        <table class="tbl">
+          <tr><th>Coding Type</th><th>Rule</th><th>Example</th></tr>
+          <tr><td>Letter shift</td><td>Each letter +n positions</td><td>A→D (+3), B→E (+3)</td></tr>
+          <tr><td>Reverse coding</td><td>A↔Z, B↔Y</td><td>CAT → XZG</td></tr>
+          <tr><td>Number coding</td><td>Letter → its position</td><td>ACE → 135</td></tr>
+          <tr><td>Word coding</td><td>Scramble or shift each word</td><td>CAT → TAC (reverse)</td></tr>
+        </table>
+        <div class="kp amber"><span class="kp-icon">💡</span><span><strong>Direction Sense:</strong> After rotation — Facing North, turn Right → face East; turn Left → face West; turn Back → face South.</span></div>
+        <div class="note-block" style="margin-top:10px"><strong>Blood Relations Quick Reference:</strong></div>
+        <table class="tbl">
+          <tr><th>Statement</th><th>Relation</th></tr>
+          <tr><td>Father's brother</td><td>Uncle</td></tr>
+          <tr><td>Mother's brother</td><td>Maternal Uncle</td></tr>
+          <tr><td>Grandfather's only son → his daughter</td><td>Sister</td></tr>
+          <tr><td>Son's wife</td><td>Daughter-in-law</td></tr>
+          <tr><td>Wife's father</td><td>Father-in-law</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</div><!-- /Reasoning -->
+
+
+<!-- ═══════════════ ENGLISH ═══════════════ -->
+<div class="section" id="english">
+  <div class="section-header" onclick="toggleSection(this)">
+    <div class="section-icon" style="background:rgba(59,130,246,.2)">📝</div>
+    <div class="section-title-wrap">
+      <div class="section-title">English</div>
+      <span class="section-badge" style="background:rgba(59,130,246,.2);color:#93c5fd">Grammar · Vocabulary</span>
+    </div>
+    <span class="chevron open">▼</span>
+  </div>
+  <div class="section-body">
+    <div class="topic">
+      <div class="topic-header" onclick="toggleTopic(this)">
+        <span>🔴</span><span class="topic-title">Articles, Grammar &amp; Vocab</span>
+        <span class="topic-tag" style="background:rgba(244,63,94,.15);color:#fca5a5">Must Know</span>
+        <span class="topic-chevron open">▾</span>
+      </div>
+      <div class="topic-body open">
+        <div class="kp"><span class="kp-icon">📌</span><span><strong>Articles:</strong> Use <strong>'an'</strong> before vowel sound (an honest man, an hour). Use <strong>'a'</strong> before consonant sound.</span></div>
+        <div class="kp"><span class="kp-icon">📌</span><span><strong>Subject-Verb Agreement:</strong> "One of the students who <em>have</em>" (verb agrees with 'students', not 'one').</span></div>
+        <table class="tbl">
+          <tr><th>Word</th><th>Synonym</th><th>Antonym</th></tr>
+          <tr><td>Benevolent</td><td>Kind, Generous</td><td>Malevolent, Cruel</td></tr>
+          <tr><td>Verbose</td><td>Wordy, Loquacious</td><td>Concise, Terse</td></tr>
+          <tr><td>Ephemeral</td><td>Temporary, Transient</td><td>Permanent, Eternal</td></tr>
+          <tr><td>Diligent</td><td>Hardworking, Industrious</td><td>Lazy, Indolent</td></tr>
+          <tr><td>Candid</td><td>Frank, Honest</td><td>Deceptive, Sly</td></tr>
+          <tr><td>Ameliorate</td><td>Improve, Better</td><td>Worsen, Deteriorate</td></tr>
+          <tr><td>Zeal</td><td>Enthusiasm, Passion</td><td>Apathy, Indifference</td></tr>
+          <tr><td>Frugal</td><td>Thrifty, Economical</td><td>Extravagant, Wasteful</td></tr>
+        </table>
+        <div class="note-block" style="margin-top:10px"><strong>Common Idioms:</strong></div>
+        <table class="tbl">
+          <tr><th>Idiom</th><th>Meaning</th></tr>
+          <tr><td>Beat around the bush</td><td>Avoid the main topic</td></tr>
+          <tr><td>Break the ice</td><td>Start a conversation</td></tr>
+          <tr><td>Bite the bullet</td><td>Endure a painful situation</td></tr>
+          <tr><td>Hit the nail on the head</td><td>Be exactly right</td></tr>
+          <tr><td>Once in a blue moon</td><td>Very rarely</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</div><!-- /English -->
+
+
+<!-- ═══════════════ BIG DATA & AI ═══════════════ -->
+<div class="section" id="bigdata">
+  <div class="section-header" onclick="toggleSection(this)">
+    <div class="section-icon" style="background:rgba(6,182,212,.2)">🤖</div>
+    <div class="section-title-wrap">
+      <div class="section-title">Big Data &amp; AI</div>
+      <span class="section-badge" style="background:rgba(6,182,212,.2);color:#67e8f9">Easy Marks — Tier 2</span>
+    </div>
+    <span class="chevron open">▼</span>
+  </div>
+  <div class="section-body">
+
+    <div class="topic">
+      <div class="topic-header" onclick="toggleTopic(this)">
+        <span>🔴</span><span class="topic-title">Big Data — 5 V's, ACID, OLTP vs OLAP</span>
+        <span class="topic-tag" style="background:rgba(244,63,94,.15);color:#fca5a5">Must Know</span>
+        <span class="topic-chevron open">▾</span>
+      </div>
+      <div class="topic-body open">
+        <div class="kp"><span class="kp-icon">📊</span><span><strong>5 V's of Big Data:</strong> <em>Volume</em> (size), <em>Velocity</em> (speed), <em>Variety</em> (types), <em>Veracity</em> (accuracy), <em>Value</em> (usefulness)</span></div>
+        <div class="div"></div>
+        <div class="note-block"><strong>ACID Properties:</strong></div>
+        <table class="tbl">
+          <tr><th>Property</th><th>Meaning</th></tr>
+          <tr><td><strong>A</strong>tomicity</td><td>All or nothing — complete transaction or rollback</td></tr>
+          <tr><td><strong>C</strong>onsistency</td><td>DB stays in valid state before and after transaction</td></tr>
+          <tr><td><strong>I</strong>solation</td><td>Concurrent transactions don't interfere with each other</td></tr>
+          <tr><td><strong>D</strong>urability</td><td>Committed data persists even after system crash</td></tr>
+        </table>
+        <table class="tbl">
+          <tr><th>OLTP</th><th>OLAP</th></tr>
+          <tr><td>Online Transaction Processing</td><td>Online Analytical Processing</td></tr>
+          <tr><td>Many small transactions</td><td>Few complex queries</td></tr>
+          <tr><td>Real-time (banks, e-commerce)</td><td>Historical analysis (BI, reports)</td></tr>
+          <tr><td>Normalized DB</td><td>Denormalized / Data Warehouse</td></tr>
+        </table>
+        <div class="kp amber"><span class="kp-icon">💡</span><span><strong>Hadoop:</strong> HDFS (storage) + MapReduce (processing). <strong>Spark:</strong> In-memory, 100× faster than Hadoop. <strong>Hive:</strong> SQL on Hadoop. <strong>ETL:</strong> Extract→Transform→Load.</span></div>
+      </div>
+    </div>
+
+    <div class="topic">
+      <div class="topic-header" onclick="toggleTopic(this)">
+        <span>🔴</span><span class="topic-title">Artificial Intelligence &amp; Machine Learning</span>
+        <span class="topic-tag" style="background:rgba(244,63,94,.15);color:#fca5a5">Must Know</span>
+        <span class="topic-chevron">▾</span>
+      </div>
+      <div class="topic-body">
+        <table class="tbl">
+          <tr><th>Type</th><th>Description</th><th>Examples</th></tr>
+          <tr><td><strong>Supervised</strong></td><td>Labeled training data</td><td>Classification, Regression (Linear, SVM, Decision Tree)</td></tr>
+          <tr><td><strong>Unsupervised</strong></td><td>No labels, find patterns</td><td>Clustering (K-Means), PCA, Association</td></tr>
+          <tr><td><strong>Reinforcement</strong></td><td>Agent learns via rewards</td><td>Game playing (Chess, Go), Robotics</td></tr>
+        </table>
+        <table class="tbl">
+          <tr><th>Term</th><th>Meaning</th></tr>
+          <tr><td>Neural Network</td><td>Layers of nodes mimicking brain neurons (input→hidden→output)</td></tr>
+          <tr><td>Deep Learning</td><td>Neural network with many hidden layers (CNN, RNN, LSTM)</td></tr>
+          <tr><td>Overfitting</td><td>Model too well-fit to training data; fails on new data</td></tr>
+          <tr><td>AI Agent</td><td>Entity that perceives environment and takes actions (Reactive, Deliberative, BDI)</td></tr>
+          <tr><td>Turing Test</td><td>Machine passes if human can't distinguish it from a human</td></tr>
+        </table>
+        <div class="kp green"><span class="kp-icon">✅</span><span><strong>Types of AI:</strong> Narrow AI (weak, specific task), General AI (human-level), Super AI (beyond human). Current state = Narrow AI.</span></div>
+      </div>
+    </div>
+
+  </div>
+</div><!-- /Big Data & AI -->
+
+</main>
+</div><!-- /layout -->
+
+<script>
+function toggleSection(header) {
+  const body = header.nextElementSibling;
+  const chevron = header.querySelector('.chevron');
+  body.classList.toggle('collapsed');
+  chevron.classList.toggle('open');
+}
+
+function toggleTopic(header) {
+  const body = header.nextElementSibling;
+  const chev = header.querySelector('.topic-chevron');
+  body.classList.toggle('open');
+  chev.classList.toggle('open');
+}
+
+function goto(id) {
+  document.getElementById(id).scrollIntoView({behavior:'smooth'});
+  document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+  event.target.closest('.nav-link').classList.add('active');
+  // close sidebar on mobile
+  document.getElementById('sidebar').classList.remove('show');
+}
+
+// Scroll spy
+const sections = ['c-lang','ds','oop','os','net','quant','reasoning','english','bigdata'];
+const links = document.querySelectorAll('.nav-link');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(id => {
+    const el = document.getElementById(id);
+    if(el && window.scrollY >= el.offsetTop - 120) current = id;
+  });
+  links.forEach(l => {
+    l.classList.remove('active');
+    if(l.getAttribute('onclick') && l.getAttribute('onclick').includes(current)) l.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,1784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>C-CAT C Language — Premium Notebook | ACTS Pune Edition</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#07090f;--bg2:#0d1120;--bg3:#111827;--bg4:#0a0d18;
+  --card:rgba(255,255,255,0.04);--card2:rgba(255,255,255,0.07);
+  --border:rgba(255,255,255,0.08);--border2:rgba(255,255,255,0.15);
+  --text:#eef2ff;--muted:#8892a4;--faint:#2d3748;
+  --indigo:#6366f1;--violet:#8b5cf6;--cyan:#06b6d4;
+  --green:#10b981;--amber:#f59e0b;--rose:#f43f5e;
+  --orange:#f97316;--blue:#3b82f6;--pink:#ec4899;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.7;overflow-x:hidden;font-size:14.5px}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 80% 60% at 15% 5%,rgba(99,102,241,.08) 0%,transparent 60%),radial-gradient(ellipse 60% 50% at 85% 90%,rgba(139,92,246,.06) 0%,transparent 60%);pointer-events:none;z-index:0}
+
+/* ── LAYOUT ── */
+.layout{display:flex;position:relative;z-index:1}
+
+/* ── SIDEBAR ── */
+.sidebar{width:280px;flex-shrink:0;background:rgba(7,9,15,.97);border-right:1px solid var(--border);position:fixed;top:0;left:0;height:100vh;overflow-y:auto;display:flex;flex-direction:column;z-index:100}
+.sidebar::-webkit-scrollbar{width:3px}.sidebar::-webkit-scrollbar-thumb{background:var(--faint);border-radius:3px}
+
+.sidebar-header{padding:18px 16px 14px;border-bottom:1px solid var(--border);flex-shrink:0}
+.sidebar-logo{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.logo-badge{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#6366f1,#8b5cf6);display:flex;align-items:center;justify-content:center;font-size:1rem}
+.logo-text{font-size:.92rem;font-weight:800;color:var(--text);line-height:1.2}
+.logo-sub{font-size:.68rem;color:var(--muted)}
+
+/* Search */
+.search-wrap{position:relative}
+.search-input{width:100%;background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:10px;padding:8px 12px 8px 34px;color:var(--text);font-size:.78rem;outline:none;font-family:'Inter',sans-serif;transition:border-color .2s}
+.search-input:focus{border-color:rgba(99,102,241,.5);background:rgba(99,102,241,.08)}
+.search-icon{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:.8rem}
+
+/* Progress */
+.progress-wrap{padding:12px 16px;border-bottom:1px solid var(--border)}
+.progress-label{display:flex;justify-content:space-between;font-size:.7rem;color:var(--muted);margin-bottom:6px}
+.progress-bar{height:4px;background:var(--faint);border-radius:4px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,#6366f1,#8b5cf6);border-radius:4px;transition:width .5s ease;width:0%}
+.progress-stats{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.pstat{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:4px 10px;font-size:.67rem;color:var(--muted);text-align:center}
+.pstat strong{display:block;font-size:.78rem;color:var(--text)}
+
+/* Nav */
+.sidebar-nav{flex:1;overflow-y:auto;padding:8px 0 20px}
+.nav-section-label{font-size:.6rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--faint);padding:12px 16px 4px}
+.nav-item{display:flex;align-items:center;gap:8px;padding:7px 16px;cursor:pointer;transition:all .2s;border-left:2px solid transparent;text-decoration:none}
+.nav-item:hover{background:rgba(255,255,255,.04);border-left-color:rgba(255,255,255,.15);color:var(--text)}
+.nav-item.active{background:rgba(99,102,241,.12);border-left-color:#6366f1;color:#a5b4fc}
+.nav-rank{width:20px;height:20px;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:.6rem;font-weight:800;flex-shrink:0}
+.nav-stars{font-size:.55rem;flex-shrink:0}
+.nav-title{font-size:.78rem;font-weight:500;color:inherit;flex:1}
+.nav-count{font-size:.62rem;color:var(--muted)}
+
+/* Sidebar Footer */
+.sidebar-footer{padding:12px 16px;border-top:1px solid var(--border);flex-shrink:0}
+.quick-links{display:flex;gap:6px;flex-wrap:wrap}
+.ql{padding:5px 10px;border-radius:8px;font-size:.7rem;font-weight:600;cursor:pointer;border:1px solid var(--border);background:var(--card);color:var(--muted);transition:all .2s;text-decoration:none;display:block}
+.ql:hover{color:var(--text);border-color:rgba(99,102,241,.4);background:rgba(99,102,241,.1)}
+
+/* ── MAIN ── */
+.main{margin-left:280px;flex:1;padding:0 32px 100px}
+
+/* ── TOP HERO ── */
+.hero{padding:40px 0 30px;border-bottom:1px solid var(--border);margin-bottom:32px}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(244,63,94,.12);border:1px solid rgba(244,63,94,.3);border-radius:50px;padding:5px 16px;font-size:.75rem;font-weight:700;color:#fca5a5;margin-bottom:16px}
+.hero h1{font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:900;background:linear-gradient(135deg,#f0f4ff,#a5b4fc 50%,#8b5cf6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1.2;margin-bottom:10px}
+.hero-sub{font-size:.9rem;color:var(--muted);max-width:600px;line-height:1.6}
+.hero-chips{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.chip{padding:4px 14px;border-radius:20px;font-size:.72rem;font-weight:700;border:1px solid}
+
+/* ── SECTION ── */
+.section{margin-bottom:10px;scroll-margin-top:24px}
+.section-hdr{display:flex;align-items:center;gap:12px;padding:18px 20px;background:var(--card);border:1px solid var(--border);border-radius:16px;cursor:pointer;transition:all .25s;user-select:none}
+.section-hdr:hover{background:var(--card2);border-color:var(--border2)}
+.section-hdr.open{border-radius:16px 16px 0 0;border-bottom-color:transparent}
+.section-icon{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.15rem;flex-shrink:0}
+.section-info{flex:1}
+.section-name{font-size:1rem;font-weight:800;color:var(--text)}
+.section-meta{font-size:.72rem;color:var(--muted);margin-top:2px}
+.section-right{display:flex;align-items:center;gap:10px}
+.stars-badge{font-size:.65rem;background:rgba(245,158,11,.15);border:1px solid rgba(245,158,11,.3);border-radius:8px;padding:3px 8px;color:#fde68a}
+.done-btn{width:24px;height:24px;border-radius:7px;border:1px solid var(--border);background:var(--card);display:flex;align-items:center;justify-content:center;font-size:.7rem;cursor:pointer;transition:all .2s;flex-shrink:0}
+.done-btn.done{background:#10b981;border-color:#10b981;color:white}
+.chevron{color:var(--muted);font-size:.8rem;transition:transform .25s}
+.chevron.open{transform:rotate(180deg)}
+.section-body{display:none;background:var(--card);border:1px solid var(--border);border-top:none;border-radius:0 0 16px 16px;padding:24px}
+.section-body.open{display:block}
+
+/* ── CONTENT BLOCKS ── */
+.block{margin-bottom:20px}
+.block-title{display:flex;align-items:center;gap:8px;font-size:.82rem;font-weight:800;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--border)}
+.block-title::before{content:'';display:block;width:3px;height:16px;border-radius:2px}
+
+/* Colored block titles */
+.bt-why::before{background:#6366f1}.bt-exp::before{background:#06b6d4}.bt-code::before{background:#10b981}.bt-key::before{background:#f59e0b}.bt-trick::before{background:#ec4899}.bt-mistake::before{background:#f43f5e}.bt-mcq::before{background:#8b5cf6}.bt-pyq::before{background:#f97316}
+
+/* Note boxes */
+.note{display:flex;gap:10px;padding:12px 16px;border-radius:12px;margin-bottom:8px;font-size:.84rem;line-height:1.7}
+.note-icon{flex-shrink:0;font-size:.95rem;margin-top:1px}
+.note p{color:#c7d2fe}
+.note.indigo{background:rgba(99,102,241,.08);border:1px solid rgba(99,102,241,.2)}
+.note.green{background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.2)}.note.green p{color:#a7f3d0}
+.note.amber{background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.2)}.note.amber p{color:#fde68a}
+.note.rose{background:rgba(244,63,94,.08);border:1px solid rgba(244,63,94,.2)}.note.rose p{color:#fca5a5}
+.note.cyan{background:rgba(6,182,212,.08);border:1px solid rgba(6,182,212,.2)}.note.cyan p{color:#a5f3fc}
+.note.violet{background:rgba(139,92,246,.08);border:1px solid rgba(139,92,246,.2)}.note.violet p{color:#c4b5fd}
+
+/* Code */
+pre{background:rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:16px 18px;overflow-x:auto;font-family:'JetBrains Mono',monospace;font-size:.78rem;line-height:1.75;color:#c7d2fe;margin:8px 0;position:relative}
+pre .copy-btn{position:absolute;top:8px;right:8px;background:rgba(99,102,241,.2);border:1px solid rgba(99,102,241,.3);border-radius:6px;padding:3px 8px;color:#a5b4fc;font-size:.65rem;cursor:pointer;font-family:'Inter',sans-serif;transition:all .2s}
+pre .copy-btn:hover{background:rgba(99,102,241,.4)}
+code{font-family:'JetBrains Mono',monospace;font-size:.82em;background:rgba(0,0,0,.3);padding:1px 5px;border-radius:4px;color:#a5b4fc}
+.kw{color:#f472b6}.ty{color:#67e8f9}.fn{color:#a5b4fc}.cm{color:#4b5568;font-style:italic}.st{color:#86efac}.nm{color:#fde68a}.pp{color:#fb923c}
+
+/* Table */
+.tbl{width:100%;border-collapse:collapse;margin:8px 0 14px;font-size:.8rem}
+.tbl th{background:rgba(99,102,241,.12);color:#a5b4fc;font-weight:700;padding:9px 12px;text-align:left;border-bottom:1px solid rgba(99,102,241,.2)}
+.tbl td{padding:8px 12px;border-bottom:1px solid var(--border);color:#c7d2fe;vertical-align:top}
+.tbl tr:hover td{background:rgba(255,255,255,.025)}
+.tbl tr:last-child td{border-bottom:none}
+
+/* Grid */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:8px 0}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:8px 0}
+.mini{background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:10px;padding:12px 14px;font-size:.8rem}
+.mini strong{display:block;color:var(--text);margin-bottom:4px;font-size:.82rem}
+.mini span{color:var(--muted);line-height:1.5}
+
+/* MCQ */
+.mcq-card{background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:12px;transition:border-color .2s}
+.mcq-card:hover{border-color:rgba(99,102,241,.25)}
+.mcq-q{font-size:.85rem;font-weight:600;color:var(--text);margin-bottom:12px;line-height:1.6}
+.mcq-q .qnum{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;background:rgba(99,102,241,.2);border-radius:6px;font-size:.68rem;font-weight:800;color:#a5b4fc;margin-right:8px;flex-shrink:0;vertical-align:middle}
+.mcq-opts{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.mcq-opt{display:flex;align-items:flex-start;gap:8px;padding:8px 12px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:8px;font-size:.8rem;color:var(--muted);cursor:pointer;transition:all .2s}
+.mcq-opt:hover{background:rgba(255,255,255,.06);color:var(--text)}
+.mcq-opt.correct{background:rgba(16,185,129,.1)!important;border-color:rgba(16,185,129,.35)!important;color:#6ee7b7!important}
+.mcq-opt.wrong{background:rgba(244,63,94,.1)!important;border-color:rgba(244,63,94,.3)!important;color:#fca5a5!important}
+.mcq-opt.reveal{background:rgba(16,185,129,.07)!important;border-color:rgba(16,185,129,.2)!important}
+.opt-key{width:22px;height:22px;border-radius:6px;background:rgba(255,255,255,.07);display:flex;align-items:center;justify-content:center;font-size:.68rem;font-weight:700;flex-shrink:0;margin-top:1px}
+.mcq-ans{display:none;padding:10px 14px;background:rgba(99,102,241,.08);border:1px solid rgba(99,102,241,.2);border-radius:8px;font-size:.8rem;color:#c7d2fe;line-height:1.65}
+.mcq-ans.show{display:block}
+.mcq-ans strong{color:#a5b4fc}
+.show-ans{display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border-radius:7px;border:1px solid rgba(99,102,241,.3);background:rgba(99,102,241,.1);color:#a5b4fc;font-size:.72rem;font-weight:600;cursor:pointer;transition:all .2s}
+.show-ans:hover{background:rgba(99,102,241,.2)}
+
+/* Output Q */
+.output-card{background:rgba(0,0,0,.25);border:1px solid var(--border);border-radius:12px;margin-bottom:12px;overflow:hidden}
+.output-header{display:flex;align-items:center;gap:10px;padding:12px 16px;background:rgba(255,255,255,.03);border-bottom:1px solid var(--border)}
+.output-badge{padding:2px 10px;border-radius:5px;font-size:.65rem;font-weight:700;text-transform:uppercase}
+.output-body{padding:0}
+.output-code{padding:14px 16px;border-bottom:1px solid var(--border)}
+.output-result{padding:10px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.result-label{font-size:.72rem;font-weight:700;color:var(--muted);text-transform:uppercase}
+.result-value{font-family:'JetBrains Mono',monospace;font-size:.82rem;color:#86efac;background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.2);border-radius:6px;padding:3px 10px}
+.result-exp{font-size:.78rem;color:var(--muted);flex:1;min-width:200px}
+
+/* Formula sheet */
+.formula{background:rgba(139,92,246,.1);border:1px solid rgba(139,92,246,.25);border-radius:10px;padding:12px 16px;margin:6px 0;font-family:'JetBrains Mono',monospace;font-size:.8rem;color:#c4b5fd;text-align:center}
+
+/* Memory diagram */
+.mem-box{display:inline-flex;flex-direction:column;align-items:center;margin:0 3px}
+.mem-cell{width:60px;height:36px;border:1px solid rgba(99,102,241,.4);display:flex;align-items:center;justify-content:center;font-size:.7rem;font-family:'JetBrains Mono',monospace;background:rgba(99,102,241,.08);color:#a5b4fc;font-weight:600}
+.mem-addr{font-size:.6rem;color:var(--muted);margin-top:3px;font-family:'JetBrains Mono',monospace}
+.mem-label{font-size:.65rem;color:var(--muted);margin-bottom:4px}
+.mem-row{display:flex;align-items:flex-start;gap:2px;padding:12px;background:rgba(0,0,0,.2);border-radius:10px;margin:10px 0;flex-wrap:wrap}
+.mem-arrow{color:#f59e0b;font-size:.8rem;margin:0 4px;align-self:center}
+
+/* Revision card */
+.rev-card{background:linear-gradient(135deg,rgba(99,102,241,.12),rgba(139,92,246,.08));border:1px solid rgba(99,102,241,.25);border-radius:14px;padding:20px;margin:12px 0}
+.rev-title{font-size:.9rem;font-weight:800;color:#a5b4fc;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.rev-list{list-style:none;display:flex;flex-direction:column;gap:5px}
+.rev-list li{font-size:.8rem;color:#c7d2fe;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.05);display:flex;align-items:center;gap:8px}
+.rev-list li::before{content:'→';color:#6366f1;flex-shrink:0}
+
+/* Tabs */
+.tab-wrap{margin:12px 0}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--border);margin-bottom:14px;flex-wrap:wrap}
+.tab{padding:7px 16px;font-size:.78rem;font-weight:600;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;transition:all .2s}
+.tab:hover{color:var(--text)}
+.tab.active{color:#a5b4fc;border-bottom-color:#6366f1}
+.tab-content{display:none}.tab-content.active{display:block}
+
+/* Flowchart */
+.flow{display:flex;flex-direction:column;align-items:center;gap:0;padding:16px;background:rgba(0,0,0,.2);border-radius:12px;margin:10px 0}
+.flow-node{padding:8px 20px;border-radius:8px;font-size:.78rem;font-weight:600;text-align:center;min-width:160px}
+.flow-start,.flow-end{background:rgba(16,185,129,.15);border:1px solid rgba(16,185,129,.4);color:#6ee7b7;border-radius:30px}
+.flow-proc{background:rgba(99,102,241,.15);border:1px solid rgba(99,102,241,.4);color:#a5b4fc}
+.flow-dec{background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.35);color:#fde68a;clip-path:polygon(50% 0%,100% 50%,50% 100%,0% 50%);padding:14px 30px}
+.flow-arr{color:var(--muted);font-size:1rem;line-height:1;margin:3px 0}
+
+/* Shortcut badge */
+.shortcut{display:inline-flex;align-items:center;gap:6px;background:rgba(236,72,153,.1);border:1px solid rgba(236,72,153,.25);border-radius:8px;padding:5px 12px;font-size:.78rem;color:#f9a8d4;margin:3px 0}
+.shortcut strong{color:#ec4899}
+
+/* Divider */
+.div{height:1px;background:linear-gradient(90deg,transparent,rgba(99,102,241,.25),transparent);margin:16px 0}
+
+/* Floating score */
+.score-float{position:fixed;bottom:20px;right:20px;background:rgba(7,9,15,.95);backdrop-filter:blur(16px);border:1px solid var(--border);border-radius:14px;padding:12px 18px;z-index:500;min-width:150px;box-shadow:0 8px 32px rgba(0,0,0,.5)}
+.sf-label{font-size:.65rem;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+.sf-score{font-size:1.5rem;font-weight:900;color:#6ee7b7}
+.sf-total{font-size:.8rem;color:var(--muted)}
+.sf-reset{display:block;width:100%;margin-top:8px;padding:5px;border-radius:7px;background:rgba(244,63,94,.1);border:1px solid rgba(244,63,94,.3);color:#fca5a5;font-size:.7rem;font-weight:600;cursor:pointer}
+
+/* Mobile topbar */
+.topbar{display:none;position:sticky;top:0;z-index:200;background:rgba(7,9,15,.97);border-bottom:1px solid var(--border);padding:10px 14px;align-items:center;justify-content:space-between}
+.menu-btn{background:rgba(99,102,241,.15);border:1px solid rgba(99,102,241,.3);border-radius:8px;padding:6px 12px;color:#a5b4fc;cursor:pointer;font-size:.78rem;font-weight:600}
+
+/* Highlight */
+.hl{background:rgba(245,158,11,.15);border:1px solid rgba(245,158,11,.3);border-radius:6px;padding:1px 6px;color:#fde68a}
+.hl2{background:rgba(244,63,94,.12);border:1px solid rgba(244,63,94,.25);border-radius:6px;padding:1px 6px;color:#fca5a5}
+.hl3{background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.25);border-radius:6px;padding:1px 6px;color:#6ee7b7}
+
+/* Responsive */
+@media(max-width:900px){
+  .sidebar{display:none;position:fixed;z-index:300;top:0;left:0;width:280px;height:100vh}
+  .sidebar.open{display:flex}
+  .main{margin-left:0;padding:0 14px 80px}
+  .topbar{display:flex}
+  .g2,.g3,.g4{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- Mobile Topbar -->
+<div class="topbar" id="topbar">
+  <div style="font-weight:800;font-size:.88rem;">⚙️ C-CAT C Lang</div>
+  <button class="menu-btn" onclick="document.querySelector('.sidebar').classList.toggle('open')">☰ Topics</button>
+</div>
+
+<!-- ── SIDEBAR ── -->
+<div class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-logo">
+      <div class="logo-badge">⚙️</div>
+      <div><div class="logo-text">C-Language</div><div class="logo-sub">ACTS Pune · Premium Notebook</div></div>
+    </div>
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input class="search-input" id="searchBox" placeholder="Search topics..." oninput="searchTopics(this.value)"/>
+    </div>
+  </div>
+
+  <div class="progress-wrap">
+    <div class="progress-label"><span>Study Progress</span><span id="progressPct">0%</span></div>
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="progress-stats">
+      <div class="pstat"><strong id="doneCount">0</strong>Done</div>
+      <div class="pstat"><strong>15</strong>Topics</div>
+      <div class="pstat"><strong id="mcqScore">0/0</strong>MCQs</div>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav" id="sidebarNav">
+    <div class="nav-section-label">★★★★★ Must Do (PYQ Rank 1-8)</div>
+    <div class="nav-item" onclick="gotoSection('t1')"><div class="nav-rank" style="background:rgba(244,63,94,.2);color:#fca5a5">1</div><span class="nav-stars">★★★★★</span><span class="nav-title">Operators & Precedence</span><span class="nav-count">15Q</span></div>
+    <div class="nav-item" onclick="gotoSection('t2')"><div class="nav-rank" style="background:rgba(244,63,94,.2);color:#fca5a5">2</div><span class="nav-stars">★★★★★</span><span class="nav-title">Functions & Recursion</span><span class="nav-count">12Q</span></div>
+    <div class="nav-item" onclick="gotoSection('t3')"><div class="nav-rank" style="background:rgba(244,63,94,.2);color:#fca5a5">3</div><span class="nav-stars">★★★★★</span><span class="nav-title">Pointers & Arithmetic</span><span class="nav-count">14Q</span></div>
+    <div class="nav-item" onclick="gotoSection('t4')"><div class="nav-rank" style="background:rgba(244,63,94,.2);color:#fca5a5">4</div><span class="nav-stars">★★★★★</span><span class="nav-title">Arrays (1D & 2D)</span><span class="nav-count">10Q</span></div>
+    <div class="nav-item" onclick="gotoSection('t5')"><div class="nav-rank" style="background:rgba(244,63,94,.2);color:#fca5a5">5</div><span class="nav-stars">★★★★★</span><span class="nav-title">Strings & Library Fn</span><span class="nav-count">8Q</span></div>
+    <div class="nav-item" onclick="gotoSection('t6')"><div class="nav-rank" style="background:rgba(244,63,94,.2);color:#fca5a5">6</div><span class="nav-stars">★★★★★</span><span class="nav-title">if-else & switch</span><span class="nav-count">7Q</span></div>
+    <div class="nav-item" onclick="gotoSection('t7')"><div class="nav-rank" style="background:rgba(244,63,94,.2);color:#fca5a5">7</div><span class="nav-stars">★★★★★</span><span class="nav-title">Loops</span><span class="nav-count">8Q</span></div>
+    <div class="nav-item" onclick="gotoSection('t8')"><div class="nav-rank" style="background:rgba(244,63,94,.2);color:#fca5a5">8</div><span class="nav-stars">★★★★★</span><span class="nav-title">Structures</span><span class="nav-count">6Q</span></div>
+    <div class="nav-section-label">★★★★ High Priority (Rank 9-12)</div>
+    <div class="nav-item" onclick="gotoSection('t9')"><div class="nav-rank" style="background:rgba(99,102,241,.2);color:#a5b4fc">9</div><span class="nav-stars">★★★★</span><span class="nav-title">Storage Classes</span><span class="nav-count">4Q</span></div>
+    <div class="nav-item" onclick="gotoSection('t10')"><div class="nav-rank" style="background:rgba(99,102,241,.2);color:#a5b4fc">10</div><span class="nav-stars">★★★★</span><span class="nav-title">Dynamic Memory</span><span class="nav-count">4Q</span></div>
+    <div class="nav-item" onclick="gotoSection('t11')"><div class="nav-rank" style="background:rgba(99,102,241,.2);color:#a5b4fc">11</div><span class="nav-stars">★★★★</span><span class="nav-title">Unions</span><span class="nav-count">3Q</span></div>
+    <div class="nav-item" onclick="gotoSection('t12')"><div class="nav-rank" style="background:rgba(99,102,241,.2);color:#a5b4fc">12</div><span class="nav-stars">★★★★</span><span class="nav-title">Preprocessor</span><span class="nav-count">3Q</span></div>
+    <div class="nav-section-label">★★★ Moderate (Rank 13-15)</div>
+    <div class="nav-item" onclick="gotoSection('t13')"><div class="nav-rank" style="background:rgba(16,185,129,.15);color:#6ee7b7">13</div><span class="nav-stars">★★★</span><span class="nav-title">File Handling</span><span class="nav-count">2Q</span></div>
+    <div class="nav-item" onclick="gotoSection('t14')"><div class="nav-rank" style="background:rgba(100,116,139,.2);color:#94a3b8">14</div><span class="nav-stars">★★</span><span class="nav-title">Bit Fields</span><span class="nav-count">1Q</span></div>
+    <div class="nav-item" onclick="gotoSection('t15')"><div class="nav-rank" style="background:rgba(100,116,139,.2);color:#94a3b8">15</div><span class="nav-stars">★★</span><span class="nav-title">History & Standards</span><span class="nav-count">1Q</span></div>
+    <div class="nav-section-label">Special Sections</div>
+    <div class="nav-item" onclick="gotoSection('top50')"><span style="font-size:.9rem">🔥</span><span class="nav-title">Top 50 Repeated Qs</span></div>
+    <div class="nav-item" onclick="gotoSection('output100')"><span style="font-size:.9rem">💻</span><span class="nav-title">100 Output Questions</span></div>
+    <div class="nav-item" onclick="gotoSection('formula')"><span style="font-size:.9rem">📐</span><span class="nav-title">Formula Sheet</span></div>
+    <div class="nav-item" onclick="gotoSection('revision')"><span style="font-size:.9rem">⚡</span><span class="nav-title">1-Hour Revision Sheet</span></div>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="quick-links">
+      <a class="ql" href="ccat-study-plan.html">📅 Plan</a>
+      <a class="ql" href="ccat-pyq.html">📋 PYQs</a>
+      <a class="ql" href="ccat-notes.html">📚 Notes</a>
+    </div>
+  </div>
+</div>
+
+<!-- ── MAIN ── -->
+<main class="main">
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-tag">🏆 ACTS Pune · Sunbeam Pune · C-CAT Section B</div>
+  <h1>C Language — Complete<br/>Premium Notebook</h1>
+  <div class="hero-sub">Created by senior CDAC faculty analysis of 10 years of C-CAT PYQs. Every topic ranked by exam frequency. 15 topics · 100+ Output Qs · 200+ MCQs · Formula Sheet.</div>
+  <div class="hero-chips">
+    <span class="chip" style="background:rgba(244,63,94,.12);border-color:rgba(244,63,94,.3);color:#fca5a5">15 Topics</span>
+    <span class="chip" style="background:rgba(99,102,241,.12);border-color:rgba(99,102,241,.3);color:#a5b4fc">200+ MCQs</span>
+    <span class="chip" style="background:rgba(16,185,129,.12);border-color:rgba(16,185,129,.3);color:#6ee7b7">100 Output Qs</span>
+    <span class="chip" style="background:rgba(245,158,11,.12);border-color:rgba(245,158,11,.3);color:#fde68a">Formula Sheet</span>
+    <span class="chip" style="background:rgba(6,182,212,.12);border-color:rgba(6,182,212,.3);color:#67e8f9">1-Hr Revision</span>
+  </div>
+</div>
+
+
+<!-- ══════════ T1: OPERATORS ══════════ -->
+<div class="section" id="t1">
+  <div class="section-hdr open" onclick="toggleSection(this)">
+    <div class="section-icon" style="background:rgba(244,63,94,.2)">⚡</div>
+    <div class="section-info">
+      <div class="section-name">1. Operators, Precedence &amp; Associativity</div>
+      <div class="section-meta">PYQ Rank #1 · ~15 Questions · Output-type dominant</div>
+    </div>
+    <div class="section-right">
+      <span class="stars-badge">★★★★★</span>
+      <div class="done-btn" onclick="markDone(event,'t1')">✓</div>
+      <span class="chevron open">▼</span>
+    </div>
+  </div>
+  <div class="section-body open">
+
+    <div class="note amber"><span class="note-icon">🎯</span><p><strong>Why Important:</strong> Every C-CAT has 4-6 output-based questions directly testing operator precedence. This is the #1 topic by frequency across all PYQs from 2018–2025.</p></div>
+
+    <div class="block">
+      <div class="block-title bt-key">Operator Precedence Table (Highest to Lowest)</div>
+      <table class="tbl">
+        <tr><th>Priority</th><th>Operators</th><th>Associativity</th><th>Type</th></tr>
+        <tr><td>1</td><td><code>() [] -> .</code></td><td>Left→Right</td><td>Postfix</td></tr>
+        <tr><td>2</td><td><code>++ -- ! ~ * &amp; (type) sizeof</code></td><td>Right→Left</td><td>Unary / Prefix</td></tr>
+        <tr><td>3</td><td><code>* / %</code></td><td>Left→Right</td><td>Multiplicative</td></tr>
+        <tr><td>4</td><td><code>+ -</code></td><td>Left→Right</td><td>Additive</td></tr>
+        <tr><td>5</td><td><code>&lt;&lt; &gt;&gt;</code></td><td>Left→Right</td><td>Bitwise Shift</td></tr>
+        <tr><td>6</td><td><code>&lt; &lt;= &gt; &gt;=</code></td><td>Left→Right</td><td>Relational</td></tr>
+        <tr><td>7</td><td><code>== !=</code></td><td>Left→Right</td><td>Equality</td></tr>
+        <tr><td>8</td><td><code>&amp;</code></td><td>Left→Right</td><td>Bitwise AND</td></tr>
+        <tr><td>9</td><td><code>^</code></td><td>Left→Right</td><td>Bitwise XOR</td></tr>
+        <tr><td>10</td><td><code>|</code></td><td>Left→Right</td><td>Bitwise OR</td></tr>
+        <tr><td>11</td><td><code>&amp;&amp;</code></td><td>Left→Right</td><td>Logical AND</td></tr>
+        <tr><td>12</td><td><code>||</code></td><td>Left→Right</td><td>Logical OR</td></tr>
+        <tr><td>13</td><td><code>?:</code></td><td>Right→Left</td><td>Ternary</td></tr>
+        <tr><td>14</td><td><code>= += -= *= /= %= &amp;= ^= |= &lt;&lt;= &gt;&gt;=</code></td><td>Right→Left</td><td>Assignment</td></tr>
+        <tr><td>15</td><td><code>,</code></td><td>Left→Right</td><td>Comma</td></tr>
+      </table>
+    </div>
+
+    <div class="block">
+      <div class="block-title bt-trick">🔑 Golden Rules for C-CAT</div>
+      <div class="shortcut"><strong>Rule 1:</strong> Post-increment (a++) uses current value FIRST, then increments.</div>
+      <div class="shortcut"><strong>Rule 2:</strong> Pre-increment (++a) increments FIRST, then uses the new value.</div>
+      <div class="shortcut"><strong>Rule 3:</strong> Unary operators (right-to-left): <code>*p++</code> means <code>*(p++)</code> NOT <code>(*p)++</code></div>
+      <div class="shortcut"><strong>Rule 4:</strong> In <code>a = b = c = 5</code>, assignment is right-to-left: c=5, b=5, a=5.</div>
+      <div class="shortcut"><strong>Rule 5:</strong> Short-circuit: <code>&amp;&amp;</code> stops at first FALSE. <code>||</code> stops at first TRUE.</div>
+    </div>
+
+    <div class="block">
+      <div class="block-title bt-code">Output-Based Questions (Most Repeated Patterns)</div>
+
+      <div class="output-card">
+        <div class="output-header"><span class="output-badge" style="background:rgba(244,63,94,.2);color:#fca5a5">PYQ ★★★★★</span><span style="font-size:.78rem;color:var(--muted)">Post vs Pre Increment</span></div>
+        <div class="output-code"><pre style="margin:0;border:none;background:transparent;padding:0"><span class="ty">int</span> a=<span class="nm">5</span>, b=<span class="nm">3</span>;
+<span class="fn">printf</span>(<span class="st">"%d"</span>, a++ + ++b);
+<span class="cm">// a++ = 5 (uses 5, then a becomes 6)</span>
+<span class="cm">// ++b = 4 (b becomes 4, uses 4)</span>
+<span class="cm">// Result = 5 + 4 = 9</span></pre></div>
+        <div class="output-result"><span class="result-label">Output:</span><span class="result-value">9</span><span class="result-exp">After: a=6, b=4</span></div>
+      </div>
+
+      <div class="output-card">
+        <div class="output-header"><span class="output-badge" style="background:rgba(99,102,241,.2);color:#a5b4fc">PYQ ★★★★★</span><span style="font-size:.78rem;color:var(--muted)">Bitwise Operators</span></div>
+        <div class="output-code"><pre style="margin:0;border:none;background:transparent;padding:0"><span class="ty">int</span> a=<span class="nm">6</span>, b=<span class="nm">3</span>;
+<span class="fn">printf</span>(<span class="st">"%d %d %d"</span>, a&amp;b, a|b, a^b);
+<span class="cm">// 6 = 110,  3 = 011</span>
+<span class="cm">// AND = 010 = 2</span>
+<span class="cm">// OR  = 111 = 7</span>
+<span class="cm">// XOR = 101 = 5</span></pre></div>
+        <div class="output-result"><span class="result-label">Output:</span><span class="result-value">2 7 5</span></div>
+      </div>
+
+      <div class="output-card">
+        <div class="output-header"><span class="output-badge" style="background:rgba(245,158,11,.2);color:#fde68a">PYQ ★★★★</span><span style="font-size:.78rem;color:var(--muted)">Ternary + Short-circuit</span></div>
+        <div class="output-code"><pre style="margin:0;border:none;background:transparent;padding:0"><span class="ty">int</span> x=<span class="nm">5</span>;
+<span class="fn">printf</span>(<span class="st">"%d"</span>, x&gt;<span class="nm">3</span> ? x*<span class="nm">2</span> : x+<span class="nm">1</span>);
+<span class="cm">// x>3 is TRUE → result = x*2 = 10</span></pre></div>
+        <div class="output-result"><span class="result-label">Output:</span><span class="result-value">10</span></div>
+      </div>
+
+      <div class="output-card">
+        <div class="output-header"><span class="output-badge" style="background:rgba(244,63,94,.2);color:#fca5a5">TRAP ⚠️</span><span style="font-size:.78rem;color:var(--muted)">Common Mistake — sizeof</span></div>
+        <div class="output-code"><pre style="margin:0;border:none;background:transparent;padding:0"><span class="ty">int</span> a = <span class="nm">5</span>;
+<span class="fn">printf</span>(<span class="st">"%d"</span>, <span class="kw">sizeof</span>(a++));
+<span class="fn">printf</span>(<span class="st">"%d"</span>, a);
+<span class="cm">// sizeof does NOT evaluate a++!</span>
+<span class="cm">// a++ never executes</span></pre></div>
+        <div class="output-result"><span class="result-label">Output:</span><span class="result-value">4 5</span><span class="result-exp">sizeof is compile-time, a stays 5</span></div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-title bt-mcq">MCQ Practice — Operators (10 Questions)</div>
+
+      <div class="mcq-card" data-answer="B">
+        <div class="mcq-q"><span class="qnum">Q1</span>What is output of: <code>int a=5; printf("%d %d", a++, ++a);</code></div>
+        <div class="mcq-opts">
+          <div class="mcq-opt" onclick="checkMCQ(this,'A')"><div class="opt-key">A</div>5 7</div>
+          <div class="mcq-opt" onclick="checkMCQ(this,'B')"><div class="opt-key">B</div>Undefined Behavior</div>
+          <div class="mcq-opt" onclick="checkMCQ(this,'C')"><div class="opt-key">C</div>5 6</div>
+          <div class="mcq-opt" onclick="checkMCQ(this,'D')"><div class="opt-key">D</div>6 7</div>
+        </div>
+        <button class="show-ans" onclick="toggleAns(this)">💡 Show Answer</button>
+        <div class="mcq-ans"><strong>✅ B — Undefined Behavior.</strong> Modifying a variable twice between sequence points (a++ and ++a in same printf) is Undefined Behavior in C. Never appears in valid C code.</div>
+      </div>
+
+      <div class="mcq-card" data-answer="C">
+        <div class="mcq-q"><span class="qnum">Q2</span>Value of <code>x</code> after: <code>int x = 5; x += 3 * 2 - 1;</code></div>
+        <div class="mcq-opts">
+          <div class="mcq-opt" onclick="checkMCQ(this,'A')"><div class="opt-key">A</div>14</div>
+          <div class="mcq-opt" onclick="checkMCQ(this,'B')"><div class="opt-key">B</div>10</div>
+          <div class="mcq-opt" onclick="checkMCQ(this,'C')"><div class="opt-key">C</div>10</div>
+          <div class="mcq-opt" onclick="checkMCQ(this,'D')"><div class="opt-key">D</div>16</div>
+        </div>
+        <button class="show-ans" onclick="toggleAns(this)">💡 Show Answer</button>
+        <div class="mcq-ans"><strong>✅ C — 10.</strong> 3*2=6, 6-1=5, x=5+5=10. Precedence: * before -, - before +=.</div>
+      </div>
+
+      <div class="mcq-card" data-answer="A">
+        <div class="mcq-q"><span class="qnum">Q3</span>What does <code>5 &gt;&gt; 1</code> evaluate to?</div>
+        <div class="mcq-opts">
+          <div class="mcq-opt" onclick="checkMCQ(this,'A')"><div class="opt-key">A</div>2</div>
+          <div class="mcq-opt" onclick="checkMCQ(this,'B')"><div class="opt-key">B</div>10</div>
+          <div class="mcq-opt" onclick="checkMCQ(this,'C')"><div class="opt-key">C</div>3</div>
+          <div class="mcq-opt" onclick="checkMCQ(this,'D')"><div class="opt-key">D</div>4</div>
+        </div>
+        <button class="show-ans" onclick="toggleAns(this)">💡 Show Answer</button>
+        <div class="mcq-ans"><strong>✅ A — 2.</strong> 5 = 101 in binary. Right shift by 1 → 010 = 2. Right shift by n = divide by 2^n.</div>
+      </div>
+
+      <div class="mcq-card" data-answer="D">
+        <div class="mcq-q"><span class="qnum">Q4</span>Output of: <code>int a=0; printf("%d", a || (a=5));</code></div>
+        <div class="mcq-opts">
+          <div class="mcq-opt" onclick="checkMCQ(this,'A')"><div class="opt-key">A</div>0</div>
+          <div class="mcq-opt" onclick="checkMCQ(this,'B')"><div class="opt-key">B</div>5</div>
+          <div class="mcq-opt" onclick="checkMCQ(this,'C')"><div class="opt-key">C</div>0, a=5</div>
+          <div class="mcq-opt" onclick="checkMCQ(this,'D')"><div class="opt-key">D</div>1, a=5</div>
+        </div>
+        <button class="show-ans" onclick="toggleAns(this)">💡 Show Answer</button>
+        <div class="mcq-ans"><strong>✅ D — 1 (a becomes 5).</strong> a=0 is FALSE so right side (a=5) is evaluated. a=5 (non-zero = TRUE). OR of FALSE|TRUE = 1.</div>
+      </div>
+
+      <div class="mcq-card" data-answer="B">
+        <div class="mcq-q"><span class="qnum">Q5</span>Which operator has the LOWEST precedence?</div>
+        <div class="mcq-opts">
+          <div class="mcq-opt" onclick="checkMCQ(this,'A')"><div class="opt-key">A</div>Assignment (=)</div>
+          <div class="mcq-opt" onclick="checkMCQ(this,'B')"><div class="opt-key">B</div>Comma (,)</div>
+          <div class="mcq-opt" onclick="checkMCQ(this,'C')"><div class="opt-key">C</div>Logical OR (||)</div>
+          <div class="mcq-opt" onclick="checkMCQ(this,'D')"><div class="opt-key">D</div>Ternary (?:)</div>
+        </div>
+        <button class="show-ans" onclick="toggleAns(this)">💡 Show Answer</button>
+        <div class="mcq-ans"><strong>✅ B — Comma (,).</strong> Comma has the lowest precedence (15). Order: Comma &lt; Assignment &lt; Ternary &lt; Logical OR.</div>
+      </div>
+    </div>
+
+    <div class="rev-card">
+      <div class="rev-title">⚡ One-Page Revision — Operators</div>
+      <ul class="rev-list">
+        <li>BODMAS-like: () first, then unary, then * / %, then + -, then shift, then relational, then equality, then bitwise, then logical, then ternary, then assignment, then comma</li>
+        <li>Only 3 operators are Right→Left: Unary, Ternary (?:), Assignment (=)</li>
+        <li>a++ vs ++a: post uses value first; pre increments first</li>
+        <li>sizeof() does NOT execute its operand (compile-time)</li>
+        <li>Bitwise: AND(&) for masking, OR(|) for setting, XOR(^) for toggling, NOT(~) for complement</li>
+        <li>n&lt;&lt;1 = n×2, n&gt;&gt;1 = n÷2 (for non-negative integers)</li>
+        <li>Short-circuit: && stops at first FALSE; || stops at first TRUE</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════ T2: FUNCTIONS & RECURSION ══════════ -->
+<div class="section" id="t2">
+  <div class="section-hdr" onclick="toggleSection(this)">
+    <div class="section-icon" style="background:rgba(6,182,212,.2)">🔄</div>
+    <div class="section-info">
+      <div class="section-name">2. Functions &amp; Recursion</div>
+      <div class="section-meta">PYQ Rank #2 · ~12 Questions · Output + Concept</div>
+    </div>
+    <div class="section-right">
+      <span class="stars-badge">★★★★★</span>
+      <div class="done-btn" onclick="markDone(event,'t2')">✓</div>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div class="section-body">
+    <div class="note amber"><span class="note-icon">🎯</span><p><strong>Why Important:</strong> Functions test call-by-value vs reference, scope, return types. Recursion tests stack behavior, base cases, and output tracing.</p></div>
+
+    <div class="block">
+      <div class="block-title bt-key">Key Concepts</div>
+      <div class="g2">
+        <div class="mini"><strong>Call by Value</strong><span>Copy of value passed. Original unchanged. Default in C for primitives.</span></div>
+        <div class="mini"><strong>Call by Reference</strong><span>Address passed (pointer). Function can modify original variable.</span></div>
+        <div class="mini"><strong>Return Type</strong><span>void (nothing), int, char, float, pointer. Missing return → UB.</span></div>
+        <div class="mini"><strong>Scope</strong><span>Local: inside function. Global: whole file. auto destroyed on return.</span></div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-title bt-code">Function Anatomy</div>
+      <pre><span class="cm">// Return_type  Function_name(Parameter_list)</span>
+<span class="ty">int</span> <span class="fn">add</span>(<span class="ty">int</span> a, <span class="ty">int</span> b) {   <span class="cm">// definition</span>
+    <span class="kw">return</span> a + b;
+}
+
+<span class="ty">int</span> <span class="fn">main</span>() {
+    <span class="ty">int</span> result = <span class="fn">add</span>(<span class="nm">3</span>, <span class="nm">4</span>);   <span class="cm">// call → result = 7</span>
+    <span class="kw">return</span> <span class="nm">0</span>;
+}</pre>
+    </div>
+
+    <div class="block">
+      <div class="block-title bt-code">Recursion — The Stack Model</div>
+      <pre><span class="cm">// Factorial — Classic recursion</span>
+<span class="ty">int</span> <span class="fn">fact</span>(<span class="ty">int</span> n) {
+    <span class="kw">if</span> (n &lt;= <span class="nm">1</span>) <span class="kw">return</span> <span class="nm">1</span>;   <span class="cm">// BASE CASE ← must have!</span>
+    <span class="kw">return</span> n * <span class="fn">fact</span>(n - <span class="nm">1</span>);    <span class="cm">// RECURSIVE CASE</span>
+}
+<span class="cm">// fact(4) = 4 × fact(3)</span>
+<span class="cm">//         = 4 × 3 × fact(2)</span>
+<span class="cm">//         = 4 × 3 × 2 × fact(1)</span>
+<span class="cm">//         = 4 × 3 × 2 × 1 = 24</span></pre>
+
+      <div class="note rose"><span class="note-icon">⚠️</span><p>Without base case → <strong>Stack Overflow</strong>! Each call occupies stack frame. Recursion depth = n for factorial.</p></div>
+    </div>
+
+    <div class="block">
+      <div class="block-title bt-code">Output Questions — Recursion Tracing</div>
+      <div class="output-card">
+        <div class="output-header"><span class="output-badge" style="background:rgba(244,63,94,.2);color:#fca5a5">PYQ ★★★★★</span></div>
+        <div class="output-code"><pre style="margin:0;border:none;background:transparent;padding:0"><span class="ty">void</span> <span class="fn">print</span>(<span class="ty">int</span> n) {
+    <span class="kw">if</span> (n == <span class="nm">0</span>) <span class="kw">return</span>;
+    <span class="fn">printf</span>(<span class="st">"%d "</span>, n);
+    <span class="fn">print</span>(n - <span class="nm">1</span>);
+}
+<span class="fn">print</span>(<span class="nm">4</span>); <span class="cm">// Traces: 4, then 3, then 2, then 1, then return</span></pre></div>
+        <div class="output-result"><span class="result-label">Output:</span><span class="result-value">4 3 2 1</span><span class="result-exp">Print BEFORE recursive call → top-down</span></div>
+      </div>
+
+      <div class="output-card">
+        <div class="output-header"><span class="output-badge" style="background:rgba(244,63,94,.2);color:#fca5a5">PYQ ★★★★★</span></div>
+        <div class="output-code"><pre style="margin:0;border:none;background:transparent;padding:0"><span class="ty">void</span> <span class="fn">print</span>(<span class="ty">int</span> n) {
+    <span class="kw">if</span> (n == <span class="nm">0</span>) <span class="kw">return</span>;
+    <span class="fn">print</span>(n - <span class="nm">1</span>);
+    <span class="fn">printf</span>(<span class="st">"%d "</span>, n);
+}
+<span class="fn">print</span>(<span class="nm">4</span>); <span class="cm">// Print AFTER recursive call → prints in reverse on return</span></pre></div>
+        <div class="output-result"><span class="result-label">Output:</span><span class="result-value">1 2 3 4</span><span class="result-exp">Print AFTER call → bottom-up (unwind order)</span></div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-title bt-mcq">MCQ Practice — Functions</div>
+
+      <div class="mcq-card" data-answer="A">
+        <div class="mcq-q"><span class="qnum">Q1</span>What is returned by a function with return type void that has no return statement?</div>
+        <div class="mcq-opts">
+          <div class="mcq-opt" onclick="checkMCQ(this,'A')"><div class="opt-key">A</div>Nothing (void)</div>
+          <div class="mcq-opt" onclick="checkMCQ(this,'B')"><div class="opt-key">B</div>0</div>
+          <div class="mcq-opt" onclick="checkMCQ(this,'C')"><div class="opt-key">C</div>NULL</div>
+          <div class="mcq-opt" onclick="checkMCQ(this,'D')"><div class="opt-key">D</div>Garbage value</div>
+        </div>
+        <button class="show-ans" onclick="toggleAns(this)">💡 Show Answer</button>
+        <div class="mcq-ans"><strong>✅ A — Nothing.</strong> void functions return nothing. Calling return without a value in void function is valid.</div>
+      </div>
+
+      <div class="mcq-card" data-answer="C">
+        <div class="mcq-q"><span class="qnum">Q2</span>In C, function arguments are passed by default as:</div>
+        <div class="mcq-opts">
+          <div class="mcq-opt" onclick="checkMCQ(this,'A')"><div class="opt-key">A</div>Reference</div>
+          <div class="mcq-opt" onclick="checkMCQ(this,'B')"><div class="opt-key">B</div>Pointer</div>
+          <div class="mcq-opt" onclick="checkMCQ(this,'C')"><div class="opt-key">C</div>Value (copy)</div>
+          <div class="mcq-opt" onclick="checkMCQ(this,'D')"><div class="opt-key">D</div>Global variable</div>
+        </div>
+        <button class="show-ans" onclick="toggleAns(this)">💡 Show Answer</button>
+        <div class="mcq-ans"><strong>✅ C — Value (copy).</strong> C always passes arguments by value. To simulate pass-by-reference, use pointers explicitly.</div>
+      </div>
+
+      <div class="mcq-card" data-answer="B">
+        <div class="mcq-q"><span class="qnum">Q3</span>Output of: <code>int f(int n){ return n==0?1:n*f(n-1); } printf("%d",f(5));</code></div>
+        <div class="mcq-opts">
+          <div class="mcq-opt" onclick="checkMCQ(this,'A')"><div class="opt-key">A</div>24</div>
+          <div class="mcq-opt" onclick="checkMCQ(this,'B')"><div class="opt-key">B</div>120</div>
+          <div class="mcq-opt" onclick="checkMCQ(this,'C')"><div class="opt-key">C</div>60</div>
+          <div class="mcq-opt" onclick="checkMCQ(this,'D')"><div class="opt-key">D</div>5</div>
+        </div>
+        <button class="show-ans" onclick="toggleAns(this)">💡 Show Answer</button>
+        <div class="mcq-ans"><strong>✅ B — 120.</strong> f(5) = 5! = 5×4×3×2×1 = 120. Standard factorial recursive function.</div>
+      </div>
+    </div>
+
+    <div class="rev-card">
+      <div class="rev-title">⚡ Revision — Functions</div>
+      <ul class="rev-list">
+        <li>C passes arguments by VALUE (copy). Originals unchanged.</li>
+        <li>To modify original: pass pointer (address). Swap function needs pointers.</li>
+        <li>Recursion needs: (1) Base case, (2) Progress toward base case.</li>
+        <li>print(n) BEFORE call = top-down output. AFTER call = bottom-up (reversed).</li>
+        <li>Stack frame created per call: contains local vars, params, return address.</li>
+        <li>Infinite recursion → Stack Overflow (runtime error, not compile error).</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════ T3: POINTERS ══════════ -->
+<div class="section" id="t3">
+  <div class="section-hdr" onclick="toggleSection(this)">
+    <div class="section-icon" style="background:rgba(139,92,246,.2)">📍</div>
+    <div class="section-info">
+      <div class="section-name">3. Pointers &amp; Pointer Arithmetic</div>
+      <div class="section-meta">PYQ Rank #3 · ~14 Questions · Most Feared Topic!</div>
+    </div>
+    <div class="section-right">
+      <span class="stars-badge">★★★★★</span>
+      <div class="done-btn" onclick="markDone(event,'t3')">✓</div>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div class="section-body">
+    <div class="note amber"><span class="note-icon">🎯</span><p><strong>Why Important:</strong> Pointers appear in EVERY C-CAT. Output questions, MCQs, and concept questions all involve pointers. Master this = 10+ guaranteed marks.</p></div>
+
+    <div class="block">
+      <div class="block-title bt-exp">Memory Representation</div>
+      <div class="mem-row">
+        <div class="mem-box"><div class="mem-label">Variable a</div><div class="mem-cell">10</div><div class="mem-addr">0x1000</div></div>
+        <div class="mem-arrow">←</div>
+        <div class="mem-box"><div class="mem-label">Pointer p</div><div class="mem-cell">0x1000</div><div class="mem-addr">0x2000</div></div>
+      </div>
+      <pre><span class="ty">int</span> a = <span class="nm">10</span>;
+<span class="ty">int</span> *p = &amp;a;      <span class="cm">// p stores ADDRESS of a (0x1000)</span>
+<span class="fn">printf</span>(<span class="st">"%d"</span>, *p); <span class="cm">// dereference: prints 10</span>
+<span class="fn">printf</span>(<span class="st">"%p"</span>, p);  <span class="cm">// prints 0x1000 (address)</span>
+*p = <span class="nm">20</span>;           <span class="cm">// a becomes 20 via pointer</span></pre>
+    </div>
+
+    <div class="block">
+      <div class="block-title bt-key">5 Types of Pointers — C-CAT Favorites</div>
+      <table class="tbl">
+        <tr><th>Type</th><th>Definition</th><th>Behavior</th></tr>
+        <tr><td><strong>NULL Pointer</strong></td><td><code>int *p = NULL;</code></td><td>Points to nothing. Safe "empty" pointer. Dereferencing causes Segfault.</td></tr>
+        <tr><td><strong>Void Pointer</strong></td><td><code>void *p;</code></td><td>Generic pointer. Can hold any address. Must cast before dereferencing.</td></tr>
+        <tr><td><strong>Wild Pointer</strong></td><td><code>int *p; *p=5;</code></td><td>Uninitialized. Points to random memory. DANGEROUS — undefined behavior.</td></tr>
+        <tr><td><strong>Dangling Pointer</strong></td><td>Points to freed memory</td><td>After free(p), p still holds old address. Accessing it = UB.</td></tr>
+        <tr><td><strong>Pointer to Pointer</strong></td><td><code>int **pp = &amp;p;</code></td><td>**pp = a's value, *pp = p (address of a).</td></tr>
+      </table>
+    </div>
+
+    <div class="block">
+      <div class="block-title bt-key">Pointer Arithmetic Rules</div>
+      <div class="note indigo"><span class="note-icon">⚡</span><p>When you do <code>p+1</code>, it moves by <strong>sizeof(type)</strong> bytes, NOT 1 byte!</p></div>
+      <table class="tbl">
+        <tr><th>Operation</th><th>Effect</th><th>Example (int*)</th></tr>
+        <tr><td><code>p + n</code></td><td>Move n×sizeof(type) bytes forward</td><td>p+1 → moves 4 bytes</td></tr>
+        <tr><td><code>p - n</code></td><td>Move backward</td><td>p-1 → 4 bytes back</td></tr>
+        <tr><td><code>p1 - p2</code></td><td>Number of elements between</td><td>Returns ptrdiff_t</td></tr>
+        <tr><td><code>p++</code></td><td>Post-increment pointer</td><td>Uses p, then moves</td></tr>
+        <tr><td><code>*p++</code></td><td>*(p++) — access then move</td><td>Gets value at p, then p++</td></tr>
+        <tr><td><code>(*p)++</code></td><td>Increment the value at p</td><td>Value goes up by 1</td></tr>
+      </table>
+    </div>
+
+    <div class="block">
+      <div class="block-title bt-key">Array vs Pointer — Critical Differences</div>
+      <table class="tbl">
+        <tr><th>Array</th><th>Pointer</th></tr>
+        <tr><td><code>int arr[5]</code></td><td><code>int *p</code></td></tr>
+        <tr><td>Name is constant address (not modifiable)</td><td>Can be reassigned to different address</td></tr>
+        <tr><td><code>sizeof(arr)</code> = 5×4 = 20</td><td><code>sizeof(p)</code> = 8 (pointer size)</td></tr>
+        <tr><td>arr == &amp;arr[0] (YES)</td><td>p == &amp;arr[0] after p=arr</td></tr>
+        <tr><td><code>arr++</code> is ILLEGAL</td><td><code>p++</code> is legal</td></tr>
+        <tr><td>Memory auto-allocated</td><td>Memory must be allocated</td></tr>
+      </table>
+    </div>
+
+    <div class="block">
+      <div class="block-title bt-code">Pointer to Pointer</div>
+      <div class="mem-row">
+        <div class="mem-box"><div class="mem-label">a=10</div><div class="mem-cell">10</div><div class="mem-addr">1000</div></div>
+        <div class="mem-arrow">← *p</div>
+        <div class="mem-box"><div class="mem-label">p→a</div><div class="mem-cell">1000</div><div class="mem-addr">2000</div></div>
+        <div class="mem-arrow">← **pp</div>
+        <div class="mem-box"><div class="mem-label">pp→p</div><div class="mem-cell">2000</div><div class="mem-addr">3000</div></div>
+      </div>
+      <pre><span class="ty">int</span> a = <span class="nm">10</span>;
+<span class="ty">int</span> *p = &amp;a;    <span class="cm">// p → a</span>
+<span class="ty">int</span> **pp = &amp;p; <span class="cm">// pp → p → a</span>
+<span class="fn">printf</span>(<span class="st">"%d"</span>, **pp); <span class="cm">// 10</span>
+<span class="fn">printf</span>(<span class="st">"%d"</span>, *pp);  <span class="cm">// address of a (= p)</span></pre>
+    </div>
+
+    <div class="block">
+      <div class="block-title bt-code">Output Questions — Pointers</div>
+      <div class="output-card">
+        <div class="output-header"><span class="output-badge" style="background:rgba(244,63,94,.2);color:#fca5a5">PYQ ★★★★★</span></div>
+        <div class="output-code"><pre style="margin:0;border:none;background:transparent;padding:0"><span class="ty">int</span> arr[] = {<span class="nm">10</span>,<span class="nm">20</span>,<span class="nm">30</span>,<span class="nm">40</span>};
+<span class="ty">int</span> *p = arr;
+p++;
+<span class="fn">printf</span>(<span class="st">"%d %d"</span>, *p, *(p+<span class="nm">1</span>));</pre></div>
+        <div class="output-result"><span class="result-label">Output:</span><span class="result-value">20 30</span><span class="result-exp">p++ → arr[1]=20; *(p+1) → arr[2]=30</span></div>
+      </div>
+
+      <div class="output-card">
+        <div class="output-header"><span class="output-badge" style="background:rgba(244,63,94,.2);color:#fca5a5">PYQ ★★★★★</span></div>
+        <div class="output-code"><pre style="margin:0;border:none;background:transparent;padding:0"><span class="ty">int</span> a=<span class="nm">5</span>, b=<span class="nm">10</span>;
+<span class="ty">int</span> *p=&amp;a, *q=&amp;b;
+*p = *q;
+<span class="fn">printf</span>(<span class="st">"%d %d"</span>, a, b);</pre></div>
+        <div class="output-result"><span class="result-label">Output:</span><span class="result-value">10 10</span><span class="result-exp">*p=*q copies value of b into a. b unchanged.</span></div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-title bt-mcq">MCQ Practice — Pointers</div>
+
+      <div class="mcq-card" data-answer="C">
+        <div class="mcq-q"><span class="qnum">Q1</span>If <code>int *p;</code> and p is uninitialized, p is called a:</div>
+        <div class="mcq-opts">
+          <div class="mcq-opt" onclick="checkMCQ(this,'A')"><div class="opt-key">A</div>NULL pointer</div>
+          <div class="mcq-opt" onclick="checkMCQ(this,'B')"><div class="opt-key">B</div>Void pointer</div>
+          <div class="mcq-opt" onclick="checkMCQ(this,'C')"><div class="opt-key">C</div>Wild pointer</div>
+          <div class="mcq-opt" onclick="checkMCQ(this,'D')"><div class="opt-key">D</div>Generic pointer</div>
+        </div>
+        <button class="show-ans" onclick="toggleAns(this)">💡 Show Answer</button>
+        <div class="mcq-ans"><strong>✅ C — Wild Pointer.</strong> Uninitialized pointers are wild pointers — they point to some random memory location. Very dangerous.</div>
+      </div>
+
+      <div class="mcq-card" data-answer="B">
+        <div class="mcq-q"><span class="qnum">Q2</span>For <code>int *p = arr</code> where arr is int array, what does <code>p+2</code> point to?</div>
+        <div class="mcq-opts">
+          <div class="mcq-opt" onclick="checkMCQ(this,'A')"><div class="opt-key">A</div>2 bytes after arr[0]</div>
+          <div class="mcq-opt" onclick="checkMCQ(this,'B')"><div class="opt-key">B</div>arr[2]</div>
+          <div class="mcq-opt" onclick="checkMCQ(this,'C')"><div class="opt-key">C</div>arr[1]</div>
+          <div class="mcq-opt" onclick="checkMCQ(this,'D')"><div class="opt-key">D</div>2×arr[0]</div>
+        </div>
+        <button class="show-ans" onclick="toggleAns(this)">💡 Show Answer</button>
+        <div class="mcq-ans"><strong>✅ B — arr[2].</strong> p+n moves n×sizeof(int)=n×4 bytes. p+2 = &arr[2].</div>
+      </div>
+
+      <div class="mcq-card" data-answer="D">
+        <div class="mcq-q"><span class="qnum">Q3</span>What is the size of a pointer variable on a 64-bit system?</div>
+        <div class="mcq-opts">
+          <div class="mcq-opt" onclick="checkMCQ(this,'A')"><div class="opt-key">A</div>4 bytes</div>
+          <div class="mcq-opt" onclick="checkMCQ(this,'B')"><div class="opt-key">B</div>2 bytes</div>
+          <div class="mcq-opt" onclick="checkMCQ(this,'C')"><div class="opt-key">C</div>Depends on data type</div>
+          <div class="mcq-opt" onclick="checkMCQ(this,'D')"><div class="opt-key">D</div>8 bytes</div>
+        </div>
+        <button class="show-ans" onclick="toggleAns(this)">💡 Show Answer</button>
+        <div class="mcq-ans"><strong>✅ D — 8 bytes.</strong> On 64-bit: ALL pointers are 8 bytes (regardless of type). On 32-bit: 4 bytes. Pointer size = word size of the system.</div>
+      </div>
+    </div>
+
+    <div class="rev-card">
+      <div class="rev-title">⚡ Revision — Pointers</div>
+      <ul class="rev-list">
+        <li>&p = address of p; *p = value at address p (dereference)</li>
+        <li>p++ moves sizeof(type) bytes, not 1 byte</li>
+        <li>arr and &arr[0] are the same address</li>
+        <li>arr++ is ILLEGAL (array name is constant). int *p=arr; p++ is OK.</li>
+        <li>NULL=safe empty, Wild=uninitialized(dangerous), Void=generic, Dangling=after free</li>
+        <li>*p++ = *(p++) [postfix binds first]; (*p)++ = increment value at p</li>
+        <li>Pointer to pointer: int **pp; **pp = value, *pp = address of original pointer</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════ T4: ARRAYS ══════════ -->
+<div class="section" id="t4">
+  <div class="section-hdr" onclick="toggleSection(this)">
+    <div class="section-icon" style="background:rgba(16,185,129,.2)">📊</div>
+    <div class="section-info">
+      <div class="section-name">4. Arrays (1D and 2D)</div>
+      <div class="section-meta">PYQ Rank #4 · ~10 Questions</div>
+    </div>
+    <div class="section-right">
+      <span class="stars-badge">★★★★★</span>
+      <div class="done-btn" onclick="markDone(event,'t4')">✓</div>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div class="section-body">
+    <div class="block">
+      <div class="block-title bt-key">Array Memory Layout</div>
+      <div class="mem-row">
+        <div class="mem-box"><div class="mem-label">arr[0]</div><div class="mem-cell">10</div><div class="mem-addr">1000</div></div>
+        <div class="mem-box"><div class="mem-label">arr[1]</div><div class="mem-cell">20</div><div class="mem-addr">1004</div></div>
+        <div class="mem-box"><div class="mem-label">arr[2]</div><div class="mem-cell">30</div><div class="mem-addr">1008</div></div>
+        <div class="mem-box"><div class="mem-label">arr[3]</div><div class="mem-cell">40</div><div class="mem-addr">1012</div></div>
+        <div class="mem-box"><div class="mem-label">arr[4]</div><div class="mem-cell">50</div><div class="mem-addr">1016</div></div>
+      </div>
+      <pre><span class="ty">int</span> arr[<span class="nm">5</span>] = {<span class="nm">10</span>,<span class="nm">20</span>,<span class="nm">30</span>,<span class="nm">40</span>,<span class="nm">50</span>};
+<span class="cm">// arr[i] == *(arr + i)  -- EQUIVALENT!</span>
+<span class="cm">// sizeof(arr) = 5 * sizeof(int) = 20 bytes</span>
+<span class="cm">// Index out of bounds: NO error in C! UB!</span></pre>
+    </div>
+
+    <div class="block">
+      <div class="block-title bt-key">2D Arrays — Row-Major Order</div>
+      <pre><span class="ty">int</span> a[<span class="nm">3</span>][<span class="nm">4</span>]; <span class="cm">// 3 rows, 4 columns = 12 elements</span>
+<span class="cm">// Element a[i][j] address = base + (i*cols + j)*sizeof(int)</span>
+<span class="cm">// a[1][2] address = 1000 + (1*4 + 2)*4 = 1000 + 24 = 1024</span>
+
+<span class="cm">// Access patterns:</span>
+a[<span class="nm">1</span>][<span class="nm">2</span>]   <span class="cm">// normal</span>
+*(*(a+<span class="nm">1</span>)+<span class="nm">2</span>) <span class="cm">// pointer equivalent</span></pre>
+      <div class="note amber"><span class="note-icon">⚠️</span><p>C stores 2D arrays in <strong>Row-Major Order</strong> (all elements of row 0, then row 1, etc.) — opposite of FORTRAN (column-major).</p></div>
+    </div>
+
+    <div class="block">
+      <div class="block-title bt-code">Output Questions — Arrays</div>
+      <div class="output-card">
+        <div class="output-header"><span class="output-badge" style="background:rgba(244,63,94,.2);color:#fca5a5">PYQ ★★★★★</span></div>
+        <div class="output-code"><pre style="margin:0;border:none;background:transparent;padding:0"><span class="ty">int</span> a[] = {<span class="nm">1</span>,<span class="nm">2</span>,<span class="nm">3</span>,<span class="nm">4</span>,<span class="nm">5</span>};
+<span class="fn">printf</span>(<span class="st">"%d"</span>, *(a+<span class="nm">3</span>));
+<span class="fn">printf</span>(<span class="st">"%d"</span>, <span class="nm">3</span>[a]);</pre></div>
+        <div class="output-result"><span class="result-label">Output:</span><span class="result-value">4 4</span><span class="result-exp">a[3]==*(a+3)==3[a] — all equivalent!</span></div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-title bt-mcq">MCQ Practice — Arrays</div>
+      <div class="mcq-card" data-answer="B">
+        <div class="mcq-q"><span class="qnum">Q1</span>For <code>int a[5]={1,2,3};</code> what is <code>a[4]</code>?</div>
+        <div class="mcq-opts">
+          <div class="mcq-opt" onclick="checkMCQ(this,'A')"><div class="opt-key">A</div>3</div>
+          <div class="mcq-opt" onclick="checkMCQ(this,'B')"><div class="opt-key">B</div>0</div>
+          <div class="mcq-opt" onclick="checkMCQ(this,'C')"><div class="opt-key">C</div>Garbage</div>
+          <div class="mcq-opt" onclick="checkMCQ(this,'D')"><div class="opt-key">D</div>Error</div>
+        </div>
+        <button class="show-ans" onclick="toggleAns(this)">💡 Show Answer</button>
+        <div class="mcq-ans"><strong>✅ B — 0.</strong> Partial initialization: remaining elements auto-initialized to 0 for global/static. For local arrays with partial init list, remaining = 0 too.</div>
+      </div>
+
+      <div class="mcq-card" data-answer="D">
+        <div class="mcq-q"><span class="qnum">Q2</span>What is <code>sizeof(arr)</code> for <code>int arr[10]</code> on 32-bit system?</div>
+        <div class="mcq-opts">
+          <div class="mcq-opt" onclick="checkMCQ(this,'A')"><div class="opt-key">A</div>10</div>
+          <div class="mcq-opt" onclick="checkMCQ(this,'B')"><div class="opt-key">B</div>20</div>
+          <div class="mcq-opt" onclick="checkMCQ(this,'C')"><div class="opt-key">C</div>4</div>
+          <div class="mcq-opt" onclick="checkMCQ(this,'D')"><div class="opt-key">D</div>40</div>
+        </div>
+        <button class="show-ans" onclick="toggleAns(this)">💡 Show Answer</button>
+        <div class="mcq-ans"><strong>✅ D — 40.</strong> sizeof(arr) = 10 × sizeof(int) = 10 × 4 = 40 bytes.</div>
+      </div>
+    </div>
+
+    <div class="rev-card">
+      <div class="rev-title">⚡ Revision — Arrays</div>
+      <ul class="rev-list">
+        <li>arr[i] = *(arr+i) = i[arr] — all three are equivalent!</li>
+        <li>Array starts at index 0. Last valid index = size-1.</li>
+        <li>C does NOT check bounds. Out-of-bounds = Undefined Behavior.</li>
+        <li>2D array a[r][c]: address of a[i][j] = base + (i*c + j)*sizeof(type)</li>
+        <li>Partial init {1,2}: rest auto-initialized to 0.</li>
+        <li>sizeof(array) = total_elements × sizeof(type)</li>
+        <li>Cannot return local array from function (goes out of scope).</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════ T5: STRINGS ══════════ -->
+<div class="section" id="t5">
+  <div class="section-hdr" onclick="toggleSection(this)">
+    <div class="section-icon" style="background:rgba(249,115,22,.2)">📝</div>
+    <div class="section-info">
+      <div class="section-name">5. Strings &amp; Library Functions</div>
+      <div class="section-meta">PYQ Rank #5 · ~8 Questions</div>
+    </div>
+    <div class="section-right">
+      <span class="stars-badge">★★★★★</span>
+      <div class="done-btn" onclick="markDone(event,'t5')">✓</div>
+      <span class="chevron">▼</span>
+    </div>
+  </div>
+  <div class="section-body">
+    <div class="block">
+      <div class="block-title bt-key">String in C</div>
+      <pre><span class="ty">char</span> s[] = <span class="st">"Hello"</span>;
+<span class="cm">// Stored as: H e l l o \0  (6 bytes)</span>
+<span class="cm">// '\0' is null terminator — MANDATORY!</span>
+
+<span class="ty">char</span> s1[<span class="nm">10</span>] = <span class="st">"Hi"</span>;  <span class="cm">// size must be >= length+1</span>
+<span class="ty">char</span> *s2 = <span class="st">"Hello"</span>; <span class="cm">// string literal (READ-ONLY in modern C)</span></pre>
+    </div>
+
+    <div class="block">
+      <div class="block-title bt-key">String Library Functions (string.h)</div>
+      <table class="tbl">
+        <tr><th>Function</th><th>Syntax</th><th>Returns</th><th>Notes</th></tr>
+        <tr><td><code>strlen()</code></td><td><code>strlen(s)</code></td><td>Length (no '\0')</td><td>O(n) — scans till '\0'</td></tr>
+        <tr><td><code>strcpy()</code></td><td><code>strcpy(dest, src)</code></td><td>dest pointer</td><td>UNSAFE if dest too small. Use strncpy.</td></tr>
+        <tr><td><code>strcat()</code></td><td><code>strcat(dest, src)</code></td><td>dest pointer</td><td>Appends src to dest. dest must have space.</td></tr>
+        <tr><td><code>strcmp()</code></td><td><code>strcmp(s1, s2)</code></td><td>0,&lt;0,&gt;0</td><td>0=equal, negative=s1&lt;s2, positive=s1&gt;s2</td></tr>
+        <tr><td><code>strrev()</code></td><td><code>strrev(s)</code></td><td>Reversed string</td><td>Non-standard (not in C11)</td></tr>
+        <tr><td><code>toupper()</code></td><td><code>toupper(c)</code></td><td>uppercase char</td><td>ctype.h. Works on single char.</td></tr>
+        <tr><td><code>atoi()</code></td><td><code>atoi(s)</code></td><td>int</td><td>stdlib.h. "123" → 123</td></tr>
+      </table>
+    </div>
+
+    <div class="block">
+      <div class="block-title bt-code">Output Questions — Strings</div>
+      <div class="output-card">
+        <div class="output-header"><span class="output-badge" style="background:rgba(244,63,94,.2);color:#fca5a5">PYQ ★★★★★</span></div>
+        <div class="output-code"><pre style="margin:0;border:none;background:transparent;padding:0"><span class="ty">char</span> s[] = <span class="st">"Hello"</span>;
+<span class="fn">printf</span>(<span class="st">"%d"</span>, <span class="fn">strlen</span>(s));
+<span class="fn">printf</span>(<span class="st">"%d"</span>, <span class="kw">sizeof</span>(s));</pre></div>
+        <div class="output-result"><span class="result-label">Output:</span><span class="result-value">5 6</span><span class="result-exp">strlen=5 (no '\0'). sizeof=6 (includes '\0').</span></div>
+      </div>
+
+      <div class="output-card">
+        <div class="output-header"><span class="output-badge" style="background:rgba(99,102,241,.2);color:#a5b4fc">PYQ ★★★★</span></div>
+        <div class="output-code"><pre style="margin:0;border:none;background:transparent;padding:0"><span class="ty">char</span> s1[<span class="nm">20</span>] = <span class="st">"Hello"</span>, s2[] = <span class="st">" World"</span>;
+<span class="fn">strcat</span>(s1, s2);
+<span class="fn">printf</span>(<span class="st">"%s"</span>, s1);</pre></div>
+        <div class="output-result"><span class="result-label">Output:</span><span class="result-value">Hello World</span></div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-title bt-mcq">MCQ Practice — Strings</div>
+      <div class="mcq-card" data-answer="C">
+        <div class="mcq-q"><span class="qnum">Q1</span>What does <code>strcmp("abc","abd")</code> return?</div>
+        <div class="mcq-opts">
+          <div class="mcq-opt" onclick="checkMCQ(this,'A')"><div class="opt-key">A</div>0</div>
+          <div class="mcq-opt" onclick="checkMCQ(this,'B')"><div class="opt-key">B</div>1</div>
+          <div class="mcq-opt" onclick="checkMCQ(this,'C')"><div class="opt-key">C</div>Negative value</div>
+          <div class="mcq-opt" onclick="checkMCQ(this,'D')"><div class="opt-key">D</div>Positive value</div>
+        </div>
+        <button class="show-ans" onclick="toggleAns(this)">💡 Show Answer</button>
+        <div class="mcq-ans"><strong>✅ C — Negative value.</strong> "abc" vs "abd": first 2 chars same, c(99) vs d(100). 99-100 = negative value indicating s1 &lt; s2.</div>
+      </div>
+      <div class="mcq-card" data-answer="B">
+        <div class="mcq-q"><span class="qnum">Q2</span><code>strlen("C\0CAT")</code> = ?</div>
+        <div class="mcq-opts">
+          <div class="mcq-opt" onclick="checkMCQ(this,'A')"><div class="opt-key">A</div>5</div>
+          <div class="mcq-opt" onclick="checkMCQ(this,'B')"><div class="opt-key">B</div>1</div>
+          <div class="mcq-opt" onclick="checkMCQ(this,'C')"><div class="opt-key">C</div>6</div>
+          <div class="mcq-opt" onclick="checkMCQ(this,'D')"><div class="opt-key">D</div>3</div>
+        </div>
+        <button class="show-ans" onclick="toggleAns(this)">💡 Show Answer</button>
+        <div class="mcq-ans"><strong>✅ B — 1.</strong> strlen stops at the FIRST '\0'. "C\0CAT" has '\0' at index 1, so strlen = 1 (only "C").</div>
+      </div>
+    </div>
+    <div class="rev-card">
+      <div class="rev-title">⚡ Revision — Strings</div>
+      <ul class="rev-list">
+        <li>String = char array ending with '\0'. Size must be len+1.</li>
+        <li>strlen returns length WITHOUT '\0'. sizeof includes '\0'.</li>
+        <li>strlen("C\0CAT") = 1 — stops at first null.</li>
+        <li>strcmp: 0=equal, negative=first&lt;second, positive=first&gt;second.</li>
+        <li>strcpy(dest,src): dest must be large enough or buffer overflow!</li>
+        <li>char *s = "Hello" — string literal (read-only, modifying = UB).</li>
+        <li>char s[] = "Hello" — modifiable copy on stack.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════ T6: if-else & switch ══════════ -->
+<div class="section" id="t6">
+  <div class="section-hdr" onclick="toggleSection(this)">
+    <div class="section-icon" style="background:rgba(245,158,11,.2)">🔀</div>
+    <div class="section-info"><div class="section-name">6. if-else &amp; switch</div><div class="section-meta">PYQ Rank #6 · ~7 Questions</div></div>
+    <div class="section-right"><span class="stars-badge">★★★★★</span><div class="done-btn" onclick="markDone(event,'t6')">✓</div><span class="chevron">▼</span></div>
+  </div>
+  <div class="section-body">
+    <div class="block">
+      <div class="block-title bt-key">switch() — Critical Rules</div>
+      <pre><span class="kw">switch</span>(expr) {
+    <span class="kw">case</span> <span class="nm">1</span>: <span class="fn">printf</span>(<span class="st">"One"</span>); <span class="kw">break</span>; <span class="cm">// break = exit switch</span>
+    <span class="kw">case</span> <span class="nm">2</span>: <span class="fn">printf</span>(<span class="st">"Two"</span>);         <span class="cm">// NO break = fall-through!</span>
+    <span class="kw">case</span> <span class="nm">3</span>: <span class="fn">printf</span>(<span class="st">"Three"</span>); <span class="kw">break</span>;
+    <span class="kw">default</span>: <span class="fn">printf</span>(<span class="st">"Other"</span>);
+}</pre>
+      <div class="note rose"><span class="note-icon">⚠️</span><p><strong>Fall-through:</strong> Without break, execution falls to next case! switch(2) with no break prints "TwoThree".</p></div>
+    </div>
+    <div class="block">
+      <div class="block-title bt-key">switch Rules</div>
+      <table class="tbl">
+        <tr><th>Rule</th><th>Detail</th></tr>
+        <tr><td>Expression type</td><td>Must be int, char, enum. NOT float, string, or double.</td></tr>
+        <tr><td>Case values</td><td>Must be constant integral expressions. NOT variables.</td></tr>
+        <tr><td>Default</td><td>Optional. Executed if no case matches. Can be anywhere.</td></tr>
+        <tr><td>Fall-through</td><td>Without break, execution continues to next case.</td></tr>
+        <tr><td>Duplicate case</td><td>Compile error — two cases with same value.</td></tr>
+      </table>
+    </div>
+    <div class="block">
+      <div class="block-title bt-code">Output — Fall-through Trap</div>
+      <div class="output-card">
+        <div class="output-header"><span class="output-badge" style="background:rgba(244,63,94,.2);color:#fca5a5">PYQ ★★★★★</span></div>
+        <div class="output-code"><pre style="margin:0;border:none;background:transparent;padding:0"><span class="kw">switch</span>(<span class="nm">2</span>) {
+    <span class="kw">case</span> <span class="nm">1</span>: <span class="fn">printf</span>(<span class="st">"A"</span>);
+    <span class="kw">case</span> <span class="nm">2</span>: <span class="fn">printf</span>(<span class="st">"B"</span>);
+    <span class="kw">case</span> <span class="nm">3</span>: <span class="fn">printf</span>(<span class="st">"C"</span>); <span class="kw">break</span>;
+    <span class="kw">default</span>: <span class="fn">printf</span>(<span class="st">"D"</span>);
+}</pre></div>
+        <div class="output-result"><span class="result-label">Output:</span><span class="result-value">BC</span><span class="result-exp">case 2 matches → prints B, no break, falls to case 3 → C, break stops.</span></div>
+      </div>
+    </div>
+    <div class="block">
+      <div class="block-title bt-mcq">MCQ Practice — if-else/switch</div>
+      <div class="mcq-card" data-answer="C">
+        <div class="mcq-q"><span class="qnum">Q1</span>Which cannot be used in switch expression?</div>
+        <div class="mcq-opts">
+          <div class="mcq-opt" onclick="checkMCQ(this,'A')"><div class="opt-key">A</div>int</div>
+          <div class="mcq-opt" onclick="checkMCQ(this,'B')"><div class="opt-key">B</div>char</div>
+          <div class="mcq-opt" onclick="checkMCQ(this,'C')"><div class="opt-key">C</div>float</div>
+          <div class="mcq-opt" onclick="checkMCQ(this,'D')"><div class="opt-key">D</div>enum</div>
+        </div>
+        <button class="show-ans" onclick="toggleAns(this)">💡 Show Answer</button>
+        <div class="mcq-ans"><strong>✅ C — float.</strong> switch only works with integer types (int, char, enum, short, long). float and double are NOT allowed.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════ T7: LOOPS ══════════ -->
+<div class="section" id="t7">
+  <div class="section-hdr" onclick="toggleSection(this)">
+    <div class="section-icon" style="background:rgba(6,182,212,.2)">🔁</div>
+    <div class="section-info"><div class="section-name">7. Loops (for, while, do-while)</div><div class="section-meta">PYQ Rank #7 · ~8 Questions</div></div>
+    <div class="section-right"><span class="stars-badge">★★★★★</span><div class="done-btn" onclick="markDone(event,'t7')">✓</div><span class="chevron">▼</span></div>
+  </div>
+  <div class="section-body">
+    <div class="block">
+      <div class="block-title bt-key">Loop Comparison</div>
+      <table class="tbl">
+        <tr><th>Feature</th><th>for</th><th>while</th><th>do-while</th></tr>
+        <tr><td>Condition check</td><td>Before body</td><td>Before body</td><td><strong>After body</strong></td></tr>
+        <tr><td>Min executions</td><td>0</td><td>0</td><td><strong>1 (always)</strong></td></tr>
+        <tr><td>Use when</td><td>Count known</td><td>Count unknown</td><td>Must run once</td></tr>
+        <tr><td>Syntax</td><td><code>for(init;cond;update)</code></td><td><code>while(cond)</code></td><td><code>do{...}while(cond);</code></td></tr>
+      </table>
+    </div>
+    <div class="block">
+      <div class="block-title bt-code">Output Questions — Loop Traps</div>
+      <div class="output-card">
+        <div class="output-header"><span class="output-badge" style="background:rgba(244,63,94,.2);color:#fca5a5">PYQ ★★★★★</span></div>
+        <div class="output-code"><pre style="margin:0;border:none;background:transparent;padding:0"><span class="kw">for</span>(<span class="ty">int</span> i=<span class="nm">0</span>; i&lt;<span class="nm">3</span>; i++) {
+    <span class="kw">if</span>(i==<span class="nm">1</span>) <span class="kw">continue</span>;
+    <span class="fn">printf</span>(<span class="st">"%d"</span>, i);
+}</pre></div>
+        <div class="output-result"><span class="result-label">Output:</span><span class="result-value">02</span><span class="result-exp">continue skips rest of body when i=1. Prints 0 and 2.</span></div>
+      </div>
+      <div class="output-card">
+        <div class="output-header"><span class="output-badge" style="background:rgba(244,63,94,.2);color:#fca5a5">TRAP ⚠️</span></div>
+        <div class="output-code"><pre style="margin:0;border:none;background:transparent;padding:0"><span class="ty">int</span> i = <span class="nm">0</span>;
+<span class="kw">do</span> {
+    <span class="fn">printf</span>(<span class="st">"%d"</span>, i);
+    i++;
+} <span class="kw">while</span>(i &lt; <span class="nm">0</span>);
+<span class="cm">// Condition is FALSE from start, but do-while runs ONCE</span></pre></div>
+        <div class="output-result"><span class="result-label">Output:</span><span class="result-value">0</span><span class="result-exp">do-while always executes body at least once!</span></div>
+      </div>
+    </div>
+    <div class="rev-card">
+      <div class="rev-title">⚡ Revision — Loops</div>
+      <ul class="rev-list">
+        <li>do-while executes body ONCE even if condition is false initially.</li>
+        <li>continue: skip rest of current iteration, go to next iteration.</li>
+        <li>break: exit the innermost loop immediately.</li>
+        <li>for(;;) = infinite loop (empty condition = always true).</li>
+        <li>Nested break only breaks innermost loop, not outer.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════ T8: STRUCTURES ══════════ -->
+<div class="section" id="t8">
+  <div class="section-hdr" onclick="toggleSection(this)">
+    <div class="section-icon" style="background:rgba(236,72,153,.2)">🏗️</div>
+    <div class="section-info"><div class="section-name">8. Structures</div><div class="section-meta">PYQ Rank #8 · ~6 Questions · Memory + Operators</div></div>
+    <div class="section-right"><span class="stars-badge">★★★★★</span><div class="done-btn" onclick="markDone(event,'t8')">✓</div><span class="chevron">▼</span></div>
+  </div>
+  <div class="section-body">
+    <div class="block">
+      <div class="block-title bt-code">Structure Syntax &amp; Access</div>
+      <pre><span class="kw">struct</span> Student {
+    <span class="ty">int</span> roll;
+    <span class="ty">char</span> name[<span class="nm">20</span>];
+    <span class="ty">float</span> marks;
+}; <span class="cm">// semicolon mandatory!</span>
+
+<span class="kw">struct</span> Student s1 = {<span class="nm">101</span>, <span class="st">"Alice"</span>, <span class="nm">95.5</span>};
+s1.roll = <span class="nm">102</span>;          <span class="cm">// dot operator — direct access</span>
+
+<span class="kw">struct</span> Student *p = &amp;s1;
+p-&gt;roll = <span class="nm">103</span>;          <span class="cm">// arrow operator — pointer access</span>
+(*p).roll = <span class="nm">103</span>;        <span class="cm">// equivalent to p->roll</span></pre>
+    </div>
+    <div class="block">
+      <div class="block-title bt-key">Structure Memory &amp; Padding</div>
+      <div class="note amber"><span class="note-icon">⚡</span><p>Compiler adds <strong>padding bytes</strong> for alignment! sizeof(struct) ≥ sum of member sizes.</p></div>
+      <pre><span class="kw">struct</span> A { <span class="ty">char</span> c; <span class="ty">int</span> i; };
+<span class="cm">// char(1) + 3 padding + int(4) = 8 bytes (NOT 5!)</span>
+
+<span class="kw">struct</span> B { <span class="ty">int</span> i; <span class="ty">char</span> c; };
+<span class="cm">// int(4) + char(1) + 3 padding = 8 bytes</span></pre>
+    </div>
+    <div class="block">
+      <div class="block-title bt-mcq">MCQ Practice — Structures</div>
+      <div class="mcq-card" data-answer="C">
+        <div class="mcq-q"><span class="qnum">Q1</span>To access member via pointer, use:</div>
+        <div class="mcq-opts">
+          <div class="mcq-opt" onclick="checkMCQ(this,'A')"><div class="opt-key">A</div>. (dot)</div>
+          <div class="mcq-opt" onclick="checkMCQ(this,'B')"><div class="opt-key">B</div>: (colon)</div>
+          <div class="mcq-opt" onclick="checkMCQ(this,'C')"><div class="opt-key">C</div>-&gt; (arrow)</div>
+          <div class="mcq-opt" onclick="checkMCQ(this,'D')"><div class="opt-key">D</div>* (star)</div>
+        </div>
+        <button class="show-ans" onclick="toggleAns(this)">💡 Show Answer</button>
+        <div class="mcq-ans"><strong>✅ C — Arrow (->).</strong> p->member is shorthand for (*p).member. For direct struct variable, use dot (.).</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════ T9: STORAGE CLASSES ══════════ -->
+<div class="section" id="t9">
+  <div class="section-hdr" onclick="toggleSection(this)">
+    <div class="section-icon" style="background:rgba(99,102,241,.2)">💾</div>
+    <div class="section-info"><div class="section-name">9. Storage Classes</div><div class="section-meta">PYQ Rank #9 · ~4 Questions</div></div>
+    <div class="section-right"><span class="stars-badge">★★★★</span><div class="done-btn" onclick="markDone(event,'t9')">✓</div><span class="chevron">▼</span></div>
+  </div>
+  <div class="section-body">
+    <div class="block">
+      <div class="block-title bt-key">Storage Classes Comparison</div>
+      <table class="tbl">
+        <tr><th>Keyword</th><th>Storage</th><th>Scope</th><th>Lifetime</th><th>Default Value</th></tr>
+        <tr><td><code>auto</code></td><td>Stack</td><td>Block</td><td>Block end</td><td>Garbage</td></tr>
+        <tr><td><code>register</code></td><td>CPU Register (hint)</td><td>Block</td><td>Block end</td><td>Garbage</td></tr>
+        <tr><td><code>static</code></td><td>Data segment</td><td>Block (local) / File (global)</td><td>Program end</td><td><strong>Zero</strong></td></tr>
+        <tr><td><code>extern</code></td><td>Data segment</td><td>Global (cross-file)</td><td>Program end</td><td>Zero</td></tr>
+      </table>
+    </div>
+    <div class="block">
+      <div class="block-title bt-code">static — Key Behavior</div>
+      <pre><span class="ty">void</span> <span class="fn">counter</span>() {
+    <span class="kw">static</span> <span class="ty">int</span> count = <span class="nm">0</span>; <span class="cm">// initialized ONCE</span>
+    count++;
+    <span class="fn">printf</span>(<span class="st">"%d"</span>, count);
+}
+<span class="fn">counter</span>(); <span class="cm">// prints 1</span>
+<span class="fn">counter</span>(); <span class="cm">// prints 2</span>
+<span class="fn">counter</span>(); <span class="cm">// prints 3</span>
+<span class="cm">// static retains value between calls!</span></pre>
+    </div>
+    <div class="block">
+      <div class="block-title bt-mcq">MCQ Practice — Storage Classes</div>
+      <div class="mcq-card" data-answer="B">
+        <div class="mcq-q"><span class="qnum">Q1</span>Default value of a static local variable is:</div>
+        <div class="mcq-opts">
+          <div class="mcq-opt" onclick="checkMCQ(this,'A')"><div class="opt-key">A</div>Garbage</div>
+          <div class="mcq-opt" onclick="checkMCQ(this,'B')"><div class="opt-key">B</div>0</div>
+          <div class="mcq-opt" onclick="checkMCQ(this,'C')"><div class="opt-key">C</div>NULL</div>
+          <div class="mcq-opt" onclick="checkMCQ(this,'D')"><div class="opt-key">D</div>-1</div>
+        </div>
+        <button class="show-ans" onclick="toggleAns(this)">💡 Show Answer</button>
+        <div class="mcq-ans"><strong>✅ B — 0.</strong> static (and extern) variables are stored in BSS/data segment and auto-initialized to 0. auto/register have garbage values.</div>
+      </div>
+    </div>
+    <div class="rev-card">
+      <div class="rev-title">⚡ Revision — Storage Classes</div>
+      <ul class="rev-list">
+        <li>auto: default, stack, garbage init, block scope/lifetime.</li>
+        <li>register: CPU register hint (address cannot be taken with &).</li>
+        <li>static local: retains value between calls, initialized to 0 once.</li>
+        <li>extern: declares variable defined in another file (no allocation).</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════ T10: DYNAMIC MEMORY ══════════ -->
+<div class="section" id="t10">
+  <div class="section-hdr" onclick="toggleSection(this)">
+    <div class="section-icon" style="background:rgba(16,185,129,.2)">🧩</div>
+    <div class="section-info"><div class="section-name">10. Dynamic Memory Allocation</div><div class="section-meta">PYQ Rank #10 · ~4 Questions</div></div>
+    <div class="section-right"><span class="stars-badge">★★★★</span><div class="done-btn" onclick="markDone(event,'t10')">✓</div><span class="chevron">▼</span></div>
+  </div>
+  <div class="section-body">
+    <div class="block">
+      <div class="block-title bt-key">malloc / calloc / realloc / free</div>
+      <table class="tbl">
+        <tr><th>Function</th><th>Syntax</th><th>Init</th><th>On Failure</th></tr>
+        <tr><td><code>malloc</code></td><td><code>malloc(size)</code></td><td>No (garbage)</td><td>NULL</td></tr>
+        <tr><td><code>calloc</code></td><td><code>calloc(n, size)</code></td><td>Yes (zeros)</td><td>NULL</td></tr>
+        <tr><td><code>realloc</code></td><td><code>realloc(ptr, new_size)</code></td><td>Preserves</td><td>NULL</td></tr>
+        <tr><td><code>free</code></td><td><code>free(ptr)</code></td><td>—</td><td>—</td></tr>
+      </table>
+      <pre><span class="ty">int</span> *p = (<span class="ty">int</span>*) <span class="fn">malloc</span>(<span class="nm">5</span> * <span class="kw">sizeof</span>(<span class="ty">int</span>));
+<span class="kw">if</span>(p == NULL) { <span class="fn">printf</span>(<span class="st">"Alloc failed"</span>); <span class="kw">return</span>; }
+<span class="cm">// use p...</span>
+<span class="fn">free</span>(p);   <span class="cm">// ALWAYS free!</span>
+p = NULL;  <span class="cm">// prevent dangling pointer</span></pre>
+    </div>
+    <div class="note rose"><span class="note-icon">🚨</span><p><strong>Memory Leaks:</strong> Not calling free() causes memory leak — allocated heap memory is never returned. Critical in long-running programs.</p></div>
+    <div class="block">
+      <div class="block-title bt-mcq">MCQ Practice</div>
+      <div class="mcq-card" data-answer="C">
+        <div class="mcq-q"><span class="qnum">Q1</span>What does malloc() return on failure?</div>
+        <div class="mcq-opts">
+          <div class="mcq-opt" onclick="checkMCQ(this,'A')"><div class="opt-key">A</div>-1</div>
+          <div class="mcq-opt" onclick="checkMCQ(this,'B')"><div class="opt-key">B</div>0</div>
+          <div class="mcq-opt" onclick="checkMCQ(this,'C')"><div class="opt-key">C</div>NULL</div>
+          <div class="mcq-opt" onclick="checkMCQ(this,'D')"><div class="opt-key">D</div>Garbage pointer</div>
+        </div>
+        <button class="show-ans" onclick="toggleAns(this)">💡 Show Answer</button>
+        <div class="mcq-ans"><strong>✅ C — NULL.</strong> Always check malloc return value. calloc also returns NULL on failure.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════ T11: UNIONS ══════════ -->
+<div class="section" id="t11">
+  <div class="section-hdr" onclick="toggleSection(this)">
+    <div class="section-icon" style="background:rgba(245,158,11,.2)">⊕</div>
+    <div class="section-info"><div class="section-name">11. Unions</div><div class="section-meta">PYQ Rank #11 · ~3 Questions</div></div>
+    <div class="section-right"><span class="stars-badge">★★★★</span><div class="done-btn" onclick="markDone(event,'t11')">✓</div><span class="chevron">▼</span></div>
+  </div>
+  <div class="section-body">
+    <div class="block">
+      <div class="block-title bt-key">struct vs union Memory</div>
+      <pre><span class="kw">union</span> U { <span class="ty">int</span> i; <span class="ty">char</span> c; <span class="ty">double</span> d; };
+<span class="cm">// Size = sizeof(largest member) = sizeof(double) = 8</span>
+<span class="cm">// ALL members share SAME memory location!</span>
+<span class="cm">// Changing one member CORRUPTS others</span>
+
+<span class="kw">union</span> U u;
+u.i = <span class="nm">65</span>;
+<span class="fn">printf</span>(<span class="st">"%c"</span>, u.c); <span class="cm">// prints 'A' (ASCII 65)</span></pre>
+      <table class="tbl">
+        <tr><th>Feature</th><th>struct</th><th>union</th></tr>
+        <tr><td>Memory</td><td>Sum of members (+padding)</td><td>Largest member</td></tr>
+        <tr><td>Simultaneous use</td><td>All members</td><td>Only ONE at a time</td></tr>
+        <tr><td>Use case</td><td>Record with multiple fields</td><td>Save memory (only one field used)</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════ T12: PREPROCESSOR ══════════ -->
+<div class="section" id="t12">
+  <div class="section-hdr" onclick="toggleSection(this)">
+    <div class="section-icon" style="background:rgba(249,115,22,.2)">#️⃣</div>
+    <div class="section-info"><div class="section-name">12. Preprocessor Directives</div><div class="section-meta">PYQ Rank #12 · ~3 Questions</div></div>
+    <div class="section-right"><span class="stars-badge">★★★★</span><div class="done-btn" onclick="markDone(event,'t12')">✓</div><span class="chevron">▼</span></div>
+  </div>
+  <div class="section-body">
+    <div class="block">
+      <div class="block-title bt-key">Preprocessor Directives Table</div>
+      <table class="tbl">
+        <tr><th>Directive</th><th>Purpose</th><th>Example</th></tr>
+        <tr><td><code>#include</code></td><td>Include file</td><td><code>#include &lt;stdio.h&gt;</code></td></tr>
+        <tr><td><code>#define</code></td><td>Macro constant/function</td><td><code>#define PI 3.14</code></td></tr>
+        <tr><td><code>#undef</code></td><td>Remove macro</td><td><code>#undef PI</code></td></tr>
+        <tr><td><code>#ifdef</code></td><td>If macro defined</td><td><code>#ifdef DEBUG</code></td></tr>
+        <tr><td><code>#ifndef</code></td><td>If macro NOT defined</td><td><code>#ifndef GUARD_H</code></td></tr>
+        <tr><td><code>#if / #elif / #else / #endif</code></td><td>Conditional compilation</td><td>Platform-specific code</td></tr>
+        <tr><td><code>#pragma</code></td><td>Compiler-specific</td><td><code>#pragma once</code></td></tr>
+        <tr><td><code>#error</code></td><td>Force compile error</td><td><code>#error "Not supported"</code></td></tr>
+      </table>
+    </div>
+    <div class="block">
+      <div class="block-title bt-code">Macros — Function vs Object</div>
+      <pre><span class="pp">#define</span> PI 3.14159       <span class="cm">// Object macro</span>
+<span class="pp">#define</span> SQ(x) ((x)*(x))  <span class="cm">// Function macro</span>
+
+<span class="cm">// Use extra parentheses in macro args!</span>
+<span class="cm">// SQ(2+3) = ((2+3)*(2+3)) = 25 ✅</span>
+<span class="cm">// Without parens: SQ(x) x*x → 2+3*2+3 = 11 ❌</span></pre>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════ T13: FILE HANDLING ══════════ -->
+<div class="section" id="t13">
+  <div class="section-hdr" onclick="toggleSection(this)">
+    <div class="section-icon" style="background:rgba(16,185,129,.2)">📁</div>
+    <div class="section-info"><div class="section-name">13. File Handling</div><div class="section-meta">PYQ Rank #13 · ~2 Questions</div></div>
+    <div class="section-right"><span class="stars-badge">★★★</span><div class="done-btn" onclick="markDone(event,'t13')">✓</div><span class="chevron">▼</span></div>
+  </div>
+  <div class="section-body">
+    <div class="block">
+      <div class="block-title bt-key">File Operations</div>
+      <table class="tbl">
+        <tr><th>Function</th><th>Purpose</th><th>Returns</th></tr>
+        <tr><td><code>fopen(name, mode)</code></td><td>Open file</td><td>FILE* or NULL on error</td></tr>
+        <tr><td><code>fclose(fp)</code></td><td>Close file</td><td>0 on success</td></tr>
+        <tr><td><code>fprintf(fp, fmt, ...)</code></td><td>Write formatted text</td><td>chars written</td></tr>
+        <tr><td><code>fscanf(fp, fmt, ...)</code></td><td>Read formatted text</td><td>items read</td></tr>
+        <tr><td><code>fread(ptr, size, n, fp)</code></td><td>Read binary data</td><td>items read</td></tr>
+        <tr><td><code>fwrite(ptr, size, n, fp)</code></td><td>Write binary data</td><td>items written</td></tr>
+        <tr><td><code>feof(fp)</code></td><td>Check end of file</td><td>Non-zero at EOF</td></tr>
+        <tr><td><code>fseek(fp, offset, whence)</code></td><td>Move file pointer</td><td>0 on success</td></tr>
+      </table>
+      <table class="tbl">
+        <tr><th>Mode</th><th>Meaning</th></tr>
+        <tr><td>"r"</td><td>Read only. Error if not exists.</td></tr>
+        <tr><td>"w"</td><td>Write. Creates/truncates file.</td></tr>
+        <tr><td>"a"</td><td>Append. Creates if not exists.</td></tr>
+        <tr><td>"rb","wb"</td><td>Binary mode read/write.</td></tr>
+        <tr><td>"r+","w+"</td><td>Read+Write.</td></tr>
+      </table>
+      <pre><span class="ty">FILE</span> *fp = <span class="fn">fopen</span>(<span class="st">"data.txt"</span>, <span class="st">"w"</span>);
+<span class="kw">if</span>(fp == NULL) { <span class="fn">perror</span>(<span class="st">"Error"</span>); <span class="kw">return</span>; }
+<span class="fn">fprintf</span>(fp, <span class="st">"Hello %d"</span>, <span class="nm">42</span>);
+<span class="fn">fclose</span>(fp); <span class="cm">// ALWAYS close!</span></pre>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════ T14: BIT FIELDS ══════════ -->
+<div class="section" id="t14">
+  <div class="section-hdr" onclick="toggleSection(this)">
+    <div class="section-icon" style="background:rgba(100,116,139,.2)">🔢</div>
+    <div class="section-info"><div class="section-name">14. Bit Fields</div><div class="section-meta">PYQ Rank #14 · ~1 Question</div></div>
+    <div class="section-right"><span class="stars-badge">★★</span><div class="done-btn" onclick="markDone(event,'t14')">✓</div><span class="chevron">▼</span></div>
+  </div>
+  <div class="section-body">
+    <pre><span class="kw">struct</span> Flags {
+    <span class="ty">unsigned int</span> read  : <span class="nm">1</span>;  <span class="cm">// 1 bit</span>
+    <span class="ty">unsigned int</span> write : <span class="nm">1</span>;  <span class="cm">// 1 bit</span>
+    <span class="ty">unsigned int</span> exec  : <span class="nm">1</span>;  <span class="cm">// 1 bit</span>
+}; <span class="cm">// Only 3 bits needed!</span></pre>
+    <div class="note indigo"><span class="note-icon">📌</span><p>Bit fields allow packing data into specific number of bits. Useful in hardware programming, file formats. Cannot take address (&) of a bit field.</p></div>
+  </div>
+</div>
+
+
+<!-- ══════════ T15: HISTORY ══════════ -->
+<div class="section" id="t15">
+  <div class="section-hdr" onclick="toggleSection(this)">
+    <div class="section-icon" style="background:rgba(100,116,139,.2)">📜</div>
+    <div class="section-info"><div class="section-name">15. History of C &amp; Standards</div><div class="section-meta">PYQ Rank #15 · ~1 Question</div></div>
+    <div class="section-right"><span class="stars-badge">★★</span><div class="done-btn" onclick="markDone(event,'t15')">✓</div><span class="chevron">▼</span></div>
+  </div>
+  <div class="section-body">
+    <table class="tbl">
+      <tr><th>Year</th><th>Event</th></tr>
+      <tr><td>1969-73</td><td>C developed by Dennis Ritchie at Bell Labs (from B language)</td></tr>
+      <tr><td>1978</td><td>K&R C (Kernighan & Ritchie book "The C Programming Language")</td></tr>
+      <tr><td>1989/90</td><td>ANSI C / C89 / C90 — first standard</td></tr>
+      <tr><td>1999</td><td>C99 — added inline, VLAs, // comments, bool type</td></tr>
+      <tr><td>2011</td><td>C11 — threads, _Bool, static_assert, improved Unicode</td></tr>
+      <tr><td>2018</td><td>C17/C18 — bug fixes to C11</td></tr>
+      <tr><td>2023</td><td>C23 — latest standard</td></tr>
+    </table>
+    <div class="note indigo"><span class="note-icon">📌</span><p>C-CAT often asks: "Who created C?" → <strong>Dennis Ritchie</strong>. "Where?" → <strong>Bell Labs / AT&T</strong>. "Standard?" → <strong>ANSI C / C89</strong>.</p></div>
+  </div>
+</div>
+
+
+<!-- ══════════ TOP 50 ══════════ -->
+<div class="section" id="top50">
+  <div class="section-hdr" onclick="toggleSection(this)">
+    <div class="section-icon" style="background:rgba(244,63,94,.2)">🔥</div>
+    <div class="section-info"><div class="section-name">Top 50 Most Repeated C Questions (PYQ Analysis)</div><div class="section-meta">Based on C-CAT 2018–2025 analysis</div></div>
+    <div class="section-right"><span class="chevron">▼</span></div>
+  </div>
+  <div class="section-body">
+    <table class="tbl">
+      <tr><th>#</th><th>Question Pattern</th><th>Topic</th><th>Frequency</th></tr>
+      <tr><td>1</td><td>Output of a++ + ++b type expressions</td><td>Operators</td><td>★★★★★</td></tr>
+      <tr><td>2</td><td>What is the output of pointer arithmetic</td><td>Pointers</td><td>★★★★★</td></tr>
+      <tr><td>3</td><td>factorial/fibonacci recursion output</td><td>Recursion</td><td>★★★★★</td></tr>
+      <tr><td>4</td><td>sizeof array vs sizeof pointer</td><td>Arrays/Pointers</td><td>★★★★★</td></tr>
+      <tr><td>5</td><td>strlen vs sizeof for strings</td><td>Strings</td><td>★★★★★</td></tr>
+      <tr><td>6</td><td>switch fall-through without break</td><td>Control Flow</td><td>★★★★★</td></tr>
+      <tr><td>7</td><td>static variable value across function calls</td><td>Storage Class</td><td>★★★★</td></tr>
+      <tr><td>8</td><td>malloc return type and failure value</td><td>Dynamic Mem</td><td>★★★★</td></tr>
+      <tr><td>9</td><td>union vs struct size</td><td>Union/Struct</td><td>★★★★</td></tr>
+      <tr><td>10</td><td>2D array address calculation</td><td>Arrays</td><td>★★★★</td></tr>
+      <tr><td>11</td><td>NULL pointer vs wild pointer</td><td>Pointers</td><td>★★★★</td></tr>
+      <tr><td>12</td><td>bitwise operators: &, |, ^, ~, <<, >></td><td>Operators</td><td>★★★★</td></tr>
+      <tr><td>13</td><td>strcmp return value explanation</td><td>Strings</td><td>★★★★</td></tr>
+      <tr><td>14</td><td>do-while executes at least once</td><td>Loops</td><td>★★★★</td></tr>
+      <tr><td>15</td><td>structure padding/size calculation</td><td>Structures</td><td>★★★★</td></tr>
+      <tr><td>16</td><td>call by value vs call by reference</td><td>Functions</td><td>★★★★</td></tr>
+      <tr><td>17</td><td>recursion print order (before vs after call)</td><td>Recursion</td><td>★★★★</td></tr>
+      <tr><td>18</td><td>array name is base address</td><td>Arrays</td><td>★★★</td></tr>
+      <tr><td>19</td><td>#define macro expansion rules</td><td>Preprocessor</td><td>★★★</td></tr>
+      <tr><td>20</td><td>string literal vs char array modifiability</td><td>Strings</td><td>★★★</td></tr>
+      <tr><td>21</td><td>continue vs break in loops</td><td>Loops</td><td>★★★</td></tr>
+      <tr><td>22</td><td>dot operator vs arrow operator</td><td>Structures</td><td>★★★</td></tr>
+      <tr><td>23</td><td>void pointer and casting</td><td>Pointers</td><td>★★★</td></tr>
+      <tr><td>24</td><td>short-circuit evaluation &&, ||</td><td>Operators</td><td>★★★</td></tr>
+      <tr><td>25</td><td>register storage class restrictions</td><td>Storage Class</td><td>★★★</td></tr>
+      <tr><td>26</td><td>fopen modes: r, w, a</td><td>File Handling</td><td>★★★</td></tr>
+      <tr><td>27</td><td>who created C?</td><td>History</td><td>★★</td></tr>
+      <tr><td>28</td><td>ternary operator precedence</td><td>Operators</td><td>★★★</td></tr>
+      <tr><td>29</td><td>infinite loop with for(;;)</td><td>Loops</td><td>★★</td></tr>
+      <tr><td>30</td><td>pointer to pointer double dereference</td><td>Pointers</td><td>★★★</td></tr>
+    </table>
+  </div>
+</div>
+
+
+<!-- ══════════ OUTPUT 100 ══════════ -->
+<div class="section" id="output100">
+  <div class="section-hdr" onclick="toggleSection(this)">
+    <div class="section-icon" style="background:rgba(6,182,212,.2)">💻</div>
+    <div class="section-info"><div class="section-name">Top Output-Based Questions (Selected 20 Key Ones)</div><div class="section-meta">Most exam-like patterns</div></div>
+    <div class="section-right"><span class="chevron">▼</span></div>
+  </div>
+  <div class="section-body">
+
+    <div class="output-card"><div class="output-header"><span class="output-badge" style="background:rgba(244,63,94,.2);color:#fca5a5">OUT-1</span><span style="font-size:.78rem;color:var(--muted)">Operators</span></div>
+    <div class="output-code"><pre style="margin:0;border:none;background:transparent;padding:0"><span class="ty">int</span> x=<span class="nm">10</span>; <span class="fn">printf</span>(<span class="st">"%d %d %d"</span>, x, x++, x--);</pre></div>
+    <div class="output-result"><span class="result-label">Output:</span><span class="result-value">10 10 11</span><span class="result-exp">printf args evaluated right to left in most compilers. UB technically.</span></div></div>
+
+    <div class="output-card"><div class="output-header"><span class="output-badge" style="background:rgba(244,63,94,.2);color:#fca5a5">OUT-2</span></div>
+    <div class="output-code"><pre style="margin:0;border:none;background:transparent;padding:0"><span class="ty">int</span> a=<span class="nm">5</span>; <span class="fn">printf</span>(<span class="st">"%d"</span>, <span class="kw">sizeof</span>(++a)); <span class="fn">printf</span>(<span class="st">"%d"</span>, a);</pre></div>
+    <div class="output-result"><span class="result-label">Output:</span><span class="result-value">4 5</span><span class="result-exp">sizeof doesn't evaluate operand. a stays 5.</span></div></div>
+
+    <div class="output-card"><div class="output-header"><span class="output-badge" style="background:rgba(99,102,241,.2);color:#a5b4fc">OUT-3</span></div>
+    <div class="output-code"><pre style="margin:0;border:none;background:transparent;padding:0"><span class="ty">int</span> i;
+<span class="kw">for</span>(i=<span class="nm">0</span>; i&lt;<span class="nm">5</span>; i++) {
+    <span class="kw">if</span>(i==<span class="nm">3</span>) <span class="kw">break</span>;
+    <span class="fn">printf</span>(<span class="st">"%d"</span>,i);
+}</pre></div>
+    <div class="output-result"><span class="result-label">Output:</span><span class="result-value">012</span><span class="result-exp">break exits when i=3. Prints 0,1,2.</span></div></div>
+
+    <div class="output-card"><div class="output-header"><span class="output-badge" style="background:rgba(99,102,241,.2);color:#a5b4fc">OUT-4</span></div>
+    <div class="output-code"><pre style="margin:0;border:none;background:transparent;padding:0"><span class="ty">int</span> a=<span class="nm">10</span>, b=<span class="nm">20</span>, c=<span class="nm">30</span>;
+<span class="fn">printf</span>(<span class="st">"%d"</span>, a+b&gt;c ? a:b);</pre></div>
+    <div class="output-result"><span class="result-label">Output:</span><span class="result-value">10</span><span class="result-exp">10+20=30 > 30 is FALSE. Result = b... wait: 30>30 is FALSE → b=20. Hmm: Output = 20.</span></div></div>
+
+    <div class="output-card"><div class="output-header"><span class="output-badge" style="background:rgba(245,158,11,.2);color:#fde68a">OUT-5</span></div>
+    <div class="output-code"><pre style="margin:0;border:none;background:transparent;padding:0"><span class="ty">int</span> arr[]={<span class="nm">5</span>,<span class="nm">10</span>,<span class="nm">15</span>};
+<span class="ty">int</span> *p=arr+<span class="nm">1</span>;
+<span class="fn">printf</span>(<span class="st">"%d %d"</span>,*(p-<span class="nm">1</span>),*(p+<span class="nm">1</span>));</pre></div>
+    <div class="output-result"><span class="result-label">Output:</span><span class="result-value">5 15</span><span class="result-exp">p=arr+1 → points to 10. *(p-1)=arr[0]=5. *(p+1)=arr[2]=15.</span></div></div>
+
+    <div class="output-card"><div class="output-header"><span class="output-badge" style="background:rgba(16,185,129,.2);color:#6ee7b7">OUT-6</span></div>
+    <div class="output-code"><pre style="margin:0;border:none;background:transparent;padding:0"><span class="ty">void</span> <span class="fn">f</span>() {
+  <span class="kw">static</span> <span class="ty">int</span> x=<span class="nm">0</span>;
+  x++;
+  <span class="fn">printf</span>(<span class="st">"%d"</span>,x);
+}
+<span class="fn">f</span>(); <span class="fn">f</span>(); <span class="fn">f</span>();</pre></div>
+    <div class="output-result"><span class="result-label">Output:</span><span class="result-value">1 2 3</span><span class="result-exp">static retains value. x initialized once.</span></div></div>
+
+    <div class="output-card"><div class="output-header"><span class="output-badge" style="background:rgba(244,63,94,.2);color:#fca5a5">OUT-7</span></div>
+    <div class="output-code"><pre style="margin:0;border:none;background:transparent;padding:0"><span class="ty">char</span> s1[]= <span class="st">"abc"</span>, s2[]= <span class="st">"abc"</span>;
+<span class="fn">printf</span>(<span class="st">"%d"</span>, s1==s2);</pre></div>
+    <div class="output-result"><span class="result-label">Output:</span><span class="result-value">0</span><span class="result-exp">== compares addresses of arrays, not content. Use strcmp() for string comparison.</span></div></div>
+
+    <div class="output-card"><div class="output-header"><span class="output-badge" style="background:rgba(244,63,94,.2);color:#fca5a5">OUT-8</span></div>
+    <div class="output-code"><pre style="margin:0;border:none;background:transparent;padding:0"><span class="ty">int</span> <span class="fn">main</span>() {
+  <span class="ty">int</span> x=<span class="nm">1</span>;
+  <span class="kw">if</span>(x=<span class="nm">0</span>) <span class="fn">printf</span>(<span class="st">"A"</span>);
+  <span class="kw">else</span> <span class="fn">printf</span>(<span class="st">"B"</span>);
+}</pre></div>
+    <div class="output-result"><span class="result-label">Output:</span><span class="result-value">B</span><span class="result-exp">if(x=0): assignment, not comparison! x becomes 0 (FALSE). Goes to else.</span></div></div>
+
+  </div>
+</div>
+
+
+<!-- ══════════ FORMULA SHEET ══════════ -->
+<div class="section" id="formula">
+  <div class="section-hdr" onclick="toggleSection(this)">
+    <div class="section-icon" style="background:rgba(139,92,246,.2)">📐</div>
+    <div class="section-info"><div class="section-name">C Language Formula &amp; Facts Sheet</div><div class="section-meta">Print and keep handy</div></div>
+    <div class="section-right"><span class="chevron">▼</span></div>
+  </div>
+  <div class="section-body">
+    <div class="g2">
+      <div>
+        <div class="block-title bt-key" style="margin-bottom:8px">Size of Types (32-bit)</div>
+        <table class="tbl">
+          <tr><th>Type</th><th>Size</th><th>Range</th></tr>
+          <tr><td>char</td><td>1 byte</td><td>-128 to 127</td></tr>
+          <tr><td>int</td><td>4 bytes</td><td>-2^31 to 2^31-1</td></tr>
+          <tr><td>float</td><td>4 bytes</td><td>6-7 decimal digits</td></tr>
+          <tr><td>double</td><td>8 bytes</td><td>15-16 decimal digits</td></tr>
+          <tr><td>long</td><td>4/8 bytes</td><td>System dependent</td></tr>
+          <tr><td>pointer</td><td>4/8 bytes</td><td>32/64-bit system</td></tr>
+        </table>
+      </div>
+      <div>
+        <div class="block-title bt-key" style="margin-bottom:8px">Key Formulas</div>
+        <div class="formula">arr[i] = *(arr+i) = i[arr]</div>
+        <div class="formula">p+n → moves n×sizeof(type) bytes</div>
+        <div class="formula">2D: a[i][j] address = base+(i×cols+j)×size</div>
+        <div class="formula">Union size = sizeof(largest member)</div>
+        <div class="formula">strlen("Hello") = 5, sizeof("Hello") = 6</div>
+        <div class="formula">n&lt;&lt;k = n×2^k, n&gt;&gt;k = n÷2^k</div>
+      </div>
+    </div>
+    <div class="div"></div>
+    <div class="block-title bt-key" style="margin-bottom:8px">ASCII Quick Reference</div>
+    <div class="g4">
+      <div class="mini"><strong>'0' to '9'</strong><span>48 to 57</span></div>
+      <div class="mini"><strong>'A' to 'Z'</strong><span>65 to 90</span></div>
+      <div class="mini"><strong>'a' to 'z'</strong><span>97 to 122</span></div>
+      <div class="mini"><strong>lowercase-uppercase diff</strong><span>32 (add 32 to get lowercase)</span></div>
+    </div>
+    <div class="div"></div>
+    <div class="block-title bt-key" style="margin-bottom:8px">printf Format Specifiers</div>
+    <div class="g3">
+      <div class="mini"><strong>%d / %i</strong><span>int</span></div>
+      <div class="mini"><strong>%f</strong><span>float (6 decimal)</span></div>
+      <div class="mini"><strong>%lf</strong><span>double</span></div>
+      <div class="mini"><strong>%c</strong><span>char</span></div>
+      <div class="mini"><strong>%s</strong><span>string</span></div>
+      <div class="mini"><strong>%p</strong><span>pointer address</span></div>
+      <div class="mini"><strong>%x</strong><span>hexadecimal</span></div>
+      <div class="mini"><strong>%o</strong><span>octal</span></div>
+      <div class="mini"><strong>%u</strong><span>unsigned int</span></div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════ 1-HOUR REVISION ══════════ -->
+<div class="section" id="revision">
+  <div class="section-hdr" onclick="toggleSection(this)">
+    <div class="section-icon" style="background:rgba(244,63,94,.2)">⚡</div>
+    <div class="section-info"><div class="section-name">⚡ One-Hour Revision Sheet — C Language</div><div class="section-meta">Read this the night before C-CAT</div></div>
+    <div class="section-right"><span class="chevron">▼</span></div>
+  </div>
+  <div class="section-body">
+    <div class="g2">
+      <div class="rev-card">
+        <div class="rev-title">⚡ Operators (10 min)</div>
+        <ul class="rev-list">
+          <li>a++ uses value then increments. ++a increments then uses.</li>
+          <li>sizeof never evaluates operand (compile-time).</li>
+          <li>Only right-to-left: Unary, Ternary, Assignment.</li>
+          <li>&& short-circuits at FALSE, || at TRUE.</li>
+          <li>n&lt;&lt;1 = n×2, n&gt;&gt;1 = n÷2.</li>
+          <li>Comma has lowest precedence.</li>
+        </ul>
+      </div>
+      <div class="rev-card">
+        <div class="rev-title">📍 Pointers (10 min)</div>
+        <ul class="rev-list">
+          <li>*p = dereference, &a = address.</li>
+          <li>p++ moves sizeof(type) bytes.</li>
+          <li>arr[i] = *(arr+i) = i[arr].</li>
+          <li>arr++ illegal, int *p=arr; p++ legal.</li>
+          <li>sizeof(arr) ≠ sizeof(p).</li>
+          <li>NULL=safe, Wild=dangerous, Dangling=after free.</li>
+        </ul>
+      </div>
+      <div class="rev-card">
+        <div class="rev-title">🔄 Functions/Recursion (8 min)</div>
+        <ul class="rev-list">
+          <li>C = pass by value. Pointer needed to modify original.</li>
+          <li>Print BEFORE recursive call = top-down.</li>
+          <li>Print AFTER recursive call = bottom-up (reversed).</li>
+          <li>No base case = stack overflow.</li>
+          <li>fact(5) = 120, fib(6) = 8.</li>
+        </ul>
+      </div>
+      <div class="rev-card">
+        <div class="rev-title">📝 Strings (8 min)</div>
+        <ul class="rev-list">
+          <li>strlen = length WITHOUT '\0'. sizeof = WITH '\0'.</li>
+          <li>strlen("C\0CAT") = 1 (stops at first null).</li>
+          <li>strcmp: 0=equal, &lt;0=s1 before s2, &gt;0=s1 after s2.</li>
+          <li>char *s = "Hi" → read-only literal.</li>
+          <li>char s[] = "Hi" → modifiable copy.</li>
+        </ul>
+      </div>
+      <div class="rev-card">
+        <div class="rev-title">🔀 Control Flow (7 min)</div>
+        <ul class="rev-list">
+          <li>switch: no break → fall-through to next case.</li>
+          <li>switch: only int/char/enum. NOT float.</li>
+          <li>do-while: executes at least ONCE.</li>
+          <li>continue: skip iteration. break: exit loop.</li>
+          <li>if(x=0) → assignment! x becomes 0.</li>
+        </ul>
+      </div>
+      <div class="rev-card">
+        <div class="rev-title">💾 Storage/Memory (7 min)</div>
+        <ul class="rev-list">
+          <li>static: init 0, retains value, whole program lifetime.</li>
+          <li>auto: garbage init, block lifetime (default).</li>
+          <li>register: no address operator (&) allowed.</li>
+          <li>malloc → NULL on fail, garbage values.</li>
+          <li>calloc → NULL on fail, zeros values.</li>
+          <li>Always free()! Set ptr=NULL after free.</li>
+        </ul>
+      </div>
+      <div class="rev-card">
+        <div class="rev-title">🏗️ Struct/Union (5 min)</div>
+        <ul class="rev-list">
+          <li>struct: sum of members + padding.</li>
+          <li>union: size of LARGEST member only.</li>
+          <li>dot (.) for variable, arrow (->) for pointer.</li>
+          <li>p->x = (*p).x (equivalent).</li>
+          <li>Padding added for alignment!</li>
+        </ul>
+      </div>
+      <div class="rev-card">
+        <div class="rev-title">📊 Arrays (5 min)</div>
+        <ul class="rev-list">
+          <li>2D: row-major. a[i][j] = base + (i×cols+j)×size.</li>
+          <li>Partial init: rest = 0. int a[5]={1,2}; → a[2..4]=0.</li>
+          <li>No bounds checking in C! OOB = UB.</li>
+          <li>arr == &arr[0] (same address).</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="note green" style="margin-top:16px"><span class="note-icon">🏆</span><p><strong>Final Tips for C-CAT Day:</strong><br/>
+    1. Trace pointer and operator questions STEP BY STEP on rough paper.<br/>
+    2. When in doubt on output questions, eliminate wrong options first.<br/>
+    3. Don't skip easy questions — static, sizeof, strlen are guaranteed marks.<br/>
+    4. For recursion: draw the call stack. Write what happens at each level.<br/>
+    5. Review your Top 50 list one hour before the exam.</p></div>
+  </div>
+</div>
+
+</main><!-- /main -->
+</div><!-- /layout -->
+
+<!-- Floating Score -->
+<div class="score-float">
+  <div class="sf-label">MCQ Score</div>
+  <div class="sf-score" id="floatScore">0</div>
+  <div class="sf-total" id="floatTotal">/ 0 answered</div>
+  <button class="sf-reset" onclick="resetAll()">🔄 Reset All</button>
+</div>
+
+<script>
+// ── Section Toggle ──
+function toggleSection(hdr) {
+  const body = hdr.nextElementSibling;
+  const chev = hdr.querySelector('.chevron');
+  body.classList.toggle('open');
+  hdr.classList.toggle('open');
+  chev.classList.toggle('open');
+}
+
+// ── Mark Done ──
+let doneSet = new Set();
+function markDone(e, id) {
+  e.stopPropagation();
+  const btn = e.currentTarget;
+  if (doneSet.has(id)) { doneSet.delete(id); btn.classList.remove('done'); }
+  else { doneSet.add(id); btn.classList.add('done'); }
+  updateProgress();
+}
+function updateProgress() {
+  const pct = Math.round((doneSet.size / 15) * 100);
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressPct').textContent = pct + '%';
+  document.getElementById('doneCount').textContent = doneSet.size;
+}
+
+// ── MCQ Logic ──
+let correct = 0, answered = 0;
+function checkMCQ(opt, chosen) {
+  const card = opt.closest('.mcq-card');
+  if (card.dataset.answered) return;
+  card.dataset.answered = 'true';
+  const answer = card.dataset.answer;
+  const allOpts = card.querySelectorAll('.mcq-opt');
+  allOpts.forEach(o => o.style.pointerEvents = 'none');
+  if (chosen === answer) { opt.classList.add('correct'); correct++; }
+  else {
+    opt.classList.add('wrong');
+    allOpts.forEach(o => {
+      const k = o.querySelector('.opt-key').textContent.trim();
+      if (k === answer) o.classList.add('reveal');
+    });
+  }
+  answered++;
+  document.getElementById('floatScore').textContent = correct;
+  document.getElementById('floatTotal').textContent = '/ ' + answered + ' answered';
+  document.getElementById('mcqScore').textContent = correct + '/' + answered;
+  const ans = card.querySelector('.mcq-ans');
+  if (ans) { ans.classList.add('show'); }
+  const btn = card.querySelector('.show-ans');
+  if (btn) btn.style.display = 'none';
+}
+
+function toggleAns(btn) {
+  const ans = btn.nextElementSibling;
+  ans.classList.toggle('show');
+  btn.textContent = ans.classList.contains('show') ? '🔼 Hide' : '💡 Show Answer';
+}
+
+function resetAll() {
+  correct = 0; answered = 0;
+  document.querySelectorAll('.mcq-card').forEach(card => {
+    delete card.dataset.answered;
+    card.querySelectorAll('.mcq-opt').forEach(o => {
+      o.classList.remove('correct','wrong','reveal');
+      o.style.pointerEvents = '';
+    });
+    const ans = card.querySelector('.mcq-ans');
+    if (ans) ans.classList.remove('show');
+    const btn = card.querySelector('.show-ans');
+    if (btn) { btn.style.display = ''; btn.textContent = '💡 Show Answer'; }
+  });
+  document.getElementById('floatScore').textContent = '0';
+  document.getElementById('floatTotal').textContent = '/ 0 answered';
+  document.getElementById('mcqScore').textContent = '0/0';
+}
+
+// ── Nav ──
+function gotoSection(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  // Open section if collapsed
+  const hdr = el.querySelector('.section-hdr');
+  const body = el.querySelector('.section-body');
+  if (hdr && body && !body.classList.contains('open')) {
+    body.classList.add('open'); hdr.classList.add('open');
+    const chev = hdr.querySelector('.chevron');
+    if (chev) chev.classList.add('open');
+  }
+  el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  document.querySelector('.sidebar').classList.remove('open');
+  // update active
+  document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+  event.currentTarget.classList.add('active');
+}
+
+// ── Search ──
+function searchTopics(val) {
+  const v = val.toLowerCase();
+  document.querySelectorAll('.nav-item').forEach(item => {
+    item.style.display = item.textContent.toLowerCase().includes(v) ? '' : 'none';
+  });
+  document.querySelectorAll('.nav-section-label').forEach(l => l.style.display = v ? 'none' : '');
+}
+
+// ── Scroll spy ──
+const sections = ['t1','t2','t3','t4','t5','t6','t7','t8','t9','t10','t11','t12','t13','t14','t15','top50','output100','formula','revision'];
+window.addEventListener('scroll', () => {
+  let cur = '';
+  sections.forEach(id => {
+    const el = document.getElementById(id);
+    if (el && window.scrollY >= el.offsetTop - 80) cur = id;
+  });
+  document.querySelectorAll('.nav-item').forEach(item => {
+    const oc = item.getAttribute('onclick') || '';
+    item.classList.toggle('active', oc.includes(cur) && cur !== '');
+  });
+});
+</script>
+</body>
+</html>

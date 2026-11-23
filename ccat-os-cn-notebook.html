@@ -1,0 +1,1446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>C-CAT OS & Networking — Premium Notebook | ACTS Pune Edition</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#04060a;--bg2:#090d16;--bg3:#0f1726;--bg4:#050910;
+  --card:rgba(255,255,255,0.03);--card2:rgba(255,255,255,0.06);
+  --border:rgba(255,255,255,0.06);--border2:rgba(255,255,255,0.12);
+  --text:#f8fafc;--muted:#94a3b8;--faint:#334155;
+  --indigo:#6366f1;--violet:#8b5cf6;--cyan:#06b6d4;
+  --green:#10b981;--amber:#f59e0b;--rose:#f43f5e;
+  --orange:#f97316;--blue:#3b82f6;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.7;overflow-x:hidden;font-size:14px}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 80% 60% at 10% 5%,rgba(99,102,241,.06) 0%,transparent 60%),radial-gradient(ellipse 60% 50% at 90% 90%,rgba(139,92,246,.04) 0%,transparent 60%);pointer-events:none;z-index:0}
+
+/* LAYOUT */
+.layout{display:flex;position:relative;z-index:1}
+
+/* SIDEBAR */
+.sidebar{width:290px;flex-shrink:0;background:rgba(4,6,10,.98);border-right:1px solid var(--border);position:fixed;top:0;left:0;height:100vh;overflow-y:auto;display:flex;flex-direction:column;z-index:100}
+.sidebar::-webkit-scrollbar{width:4px}.sidebar::-webkit-scrollbar-thumb{background:var(--faint);border-radius:4px}
+
+.sidebar-header{padding:18px 16px 14px;border-bottom:1px solid var(--border);flex-shrink:0}
+.sidebar-logo{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.logo-badge{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#6366f1,#8b5cf6);display:flex;align-items:center;justify-content:center;font-size:1.1rem;font-weight:900;color:#fff}
+.logo-text{font-size:.9rem;font-weight:800;color:var(--text);line-height:1.2}
+.logo-sub{font-size:.65rem;color:var(--muted)}
+
+.search-wrap{position:relative}
+.search-input{width:100%;background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:8px;padding:8px 12px 8px 32px;color:var(--text);font-size:.78rem;outline:none;font-family:'Inter',sans-serif;transition:all .2s}
+.search-input:focus{border-color:rgba(99,102,241,.5);background:rgba(99,102,241,.08)}
+.search-icon{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:.8rem}
+
+/* PROGRESS */
+.progress-wrap{padding:12px 16px;border-bottom:1px solid var(--border)}
+.progress-label{display:flex;justify-content:space-between;font-size:.7rem;color:var(--muted);margin-bottom:6px}
+.progress-bar{height:4px;background:var(--faint);border-radius:4px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,#6366f1,#8b5cf6);border-radius:4px;transition:width .5s ease;width:0%}
+.progress-stats{display:flex;gap:6px;margin-top:8px;justify-content:space-between}
+.pstat{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:4px 8px;font-size:.65rem;color:var(--muted);text-align:center;flex:1}
+.pstat strong{display:block;font-size:.75rem;color:var(--text)}
+
+/* NAVIGATION ITEMS */
+.sidebar-nav{flex:1;overflow-y:auto;padding:8px 0 20px}
+.nav-section-label{font-size:.62rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--muted);opacity:0.6;padding:12px 16px 4px}
+.nav-item{display:flex;align-items:center;gap:8px;padding:7px 16px;cursor:pointer;transition:all .2s;border-left:2px solid transparent;text-decoration:none;color:var(--muted)}
+.nav-item:hover{background:rgba(255,255,255,.03);border-left-color:rgba(255,255,255,.12);color:var(--text)}
+.nav-item.active{background:rgba(99,102,241,.1);border-left-color:#6366f1;color:#a5b4fc}
+.nav-rank{width:20px;height:20px;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:.6rem;font-weight:800;flex-shrink:0}
+.r5{background:rgba(244,63,94,.15);color:#fca5a5}
+.r4{background:rgba(249,115,22,.15);color:#fed7aa}
+.r3{background:rgba(245,158,11,.15);color:#fde68a}
+.r2{background:rgba(59,130,246,.15);color:#bfdbfe}
+.nav-title{font-size:.76rem;font-weight:500;color:inherit;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav-stars{font-size:.58rem;flex-shrink:0;color:var(--amber)}
+
+.sidebar-footer{padding:12px 16px;border-top:1px solid var(--border);flex-shrink:0}
+.quick-links{display:flex;gap:6px;flex-wrap:wrap}
+.ql{padding:5px 8px;border-radius:6px;font-size:.68rem;font-weight:600;cursor:pointer;border:1px solid var(--border);background:var(--card);color:var(--muted);transition:all .2s;text-decoration:none;text-align:center;flex:1;min-width:60px}
+.ql:hover{color:var(--text);border-color:rgba(99,102,241,.4);background:rgba(99,102,241,.08)}
+
+/* MAIN CONTENT */
+.main{margin-left:290px;flex:1;padding:0 24px 100px;max-width:1100px}
+
+/* HERO */
+.hero{padding:40px 0 24px;border-bottom:1px solid var(--border);margin-bottom:28px}
+.hero-tag{display:inline-flex;align-items:center;gap:6px;background:rgba(139,92,246,.12);border:1px solid rgba(139,92,246,.25);border-radius:50px;padding:4px 12px;font-size:.7rem;font-weight:700;color:#d8b4fe;margin-bottom:12px}
+.hero h1{font-size:clamp(1.6rem,3.2vw,2.4rem);font-weight:800;background:linear-gradient(135deg,#fff,#c7d2fe 60%,#c084fc);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1.25;margin-bottom:8px}
+.hero-sub{font-size:.85rem;color:var(--muted);line-height:1.6;max-width:700px}
+.hero-chips{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
+.chip{padding:3px 10px;border-radius:12px;font-size:.68rem;font-weight:700;border:1px solid rgba(255,255,255,.08);background:var(--card);color:var(--muted)}
+.chip.acts{border-color:rgba(139,92,246,.3);background:rgba(139,92,246,.08);color:#d8b4fe}
+
+/* COLLAPSIBLE SECTION */
+.section{margin-bottom:12px;scroll-margin-top:16px}
+.section-hdr{display:flex;align-items:center;gap:10px;padding:14px 16px;background:var(--card);border:1px solid var(--border);border-radius:12px;cursor:pointer;transition:all .2s;user-select:none}
+.section-hdr:hover{background:var(--card2);border-color:var(--border2)}
+.section-hdr.open{border-radius:12px 12px 0 0;border-bottom-color:transparent}
+.section-icon{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+.icon-⭐⭐⭐⭐⭐{background:rgba(244,63,94,.12);color:#fca5a5}
+.icon-⭐⭐⭐⭐{background:rgba(249,115,22,.12);color:#fed7aa}
+.icon-⭐⭐⭐{background:rgba(245,158,11,.12);color:#fde68a}
+.icon-ref{background:rgba(99,102,241,.12);color:#c7d2fe}
+.section-info{flex:1}
+.section-name{font-size:.9rem;font-weight:800;color:var(--text)}
+.section-meta{font-size:.68rem;color:var(--muted);margin-top:1px}
+.section-right{display:flex;align-items:center;gap:8px}
+.stars-badge{font-size:.62rem;background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.25);border-radius:6px;padding:2px 6px;color:#fde68a;font-weight:700}
+.done-btn{width:22px;height:22px;border-radius:6px;border:1px solid var(--border);background:var(--card);display:flex;align-items:center;justify-content:center;font-size:.65rem;cursor:pointer;transition:all .2s;flex-shrink:0;color:var(--muted)}
+.done-btn:hover{border-color:var(--border2);color:var(--text)}
+.done-btn.done{background:#10b981;border-color:#10b981;color:#fff}
+.chevron{color:var(--muted);font-size:.7rem;transition:transform .2s}
+.chevron.open{transform:rotate(180deg)}
+.section-body{display:none;background:var(--card);border:1px solid var(--border);border-top:none;border-radius:0 0 12px 12px;padding:20px}
+.section-body.open{display:block}
+
+/* CONTENT BLOCKS */
+.block{margin-bottom:18px}
+.block-title{display:flex;align-items:center;gap:6px;font-size:.75rem;font-weight:800;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--border)}
+.block-title::before{content:'';display:block;width:3px;height:12px;border-radius:1px}
+.bt-why::before{background:#6366f1}.bt-exp::before{background:#06b6d4}.bt-code::before{background:#10b981}.bt-key::before{background:#f59e0b}.bt-trick::before{background:#ec4899}.bt-mistake::before{background:#f43f5e}.bt-mcq::before{background:#8b5cf6}.bt-pyq::before{background:#f97316}
+
+/* Alert / Notes */
+.note{display:flex;gap:10px;padding:10px 14px;border-radius:8px;margin-bottom:8px;font-size:.8rem;line-height:1.6}
+.note-icon{flex-shrink:0;font-size:.9rem;margin-top:1px}
+.note p{color:#cbd5e1}
+.note.indigo{background:rgba(99,102,241,.06);border:1px solid rgba(99,102,241,.18)}
+.note.indigo strong{color:#a5b4fc}
+.note.green{background:rgba(16,185,129,.06);border:1px solid rgba(16,185,129,.18)}
+.note.green strong{color:#6ee7b7}
+.note.amber{background:rgba(245,158,11,.06);border:1px solid rgba(245,158,11,.18)}
+.note.amber strong{color:#fde68a}
+.note.rose{background:rgba(244,63,94,.06);border:1px solid rgba(244,63,94,.18)}
+.note.rose strong{color:#fca5a5}
+.note.cyan{background:rgba(6,182,212,.06);border:1px solid rgba(6,182,212,.18)}
+.note.cyan strong{color:#a5f3fc}
+
+/* Code Syntax Styling */
+pre{background:#040509;border:1px solid rgba(255,255,255,.05);border-radius:8px;padding:12px 14px;overflow-x:auto;font-family:'JetBrains Mono',monospace;font-size:.76rem;line-height:1.6;color:#c7d2fe;margin:6px 0;position:relative}
+code{font-family:'JetBrains Mono',monospace;font-size:.82em;background:rgba(255,255,255,.05);padding:1px 4px;border-radius:4px;color:#a5b4fc}
+.kw{color:#f472b6;font-weight:600}.ty{color:#67e8f9}.fn{color:#a5b4fc}.cm{color:#475569;font-style:italic}.st{color:#86efac}.nm{color:#fde68a}.pp{color:#fb923c}
+
+/* DIAGRAMS & FLOWCHARTS (HTML/CSS ONLY) */
+.diag-container{background:#040509;border:1px solid var(--border);border-radius:10px;padding:14px;margin:8px 0;display:flex;flex-direction:column;gap:12px;align-items:center}
+.diag-title{font-size:.7rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+.diag-box{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;width:100%;align-items:center}
+.diag-node{background:var(--bg3);border:1px solid var(--border2);border-radius:6px;padding:8px 12px;font-size:.72rem;font-family:'JetBrains Mono',monospace;min-width:100px;text-align:center;position:relative}
+.diag-node.highlight{border-color:var(--indigo);background:rgba(99,102,241,.1);color:#c7d2fe}
+.diag-node.highlight2{border-color:var(--cyan);background:rgba(6,182,212,.1);color:#a5f3fc}
+.diag-node.highlight3{border-color:var(--green);background:rgba(16,185,129,.1);color:#6ee7b7}
+.diag-node.highlight4{border-color:var(--rose);background:rgba(244,63,94,.1);color:#fca5a5}
+.diag-arrow{display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:.85rem;font-weight:bold}
+.diag-label{font-size:.65rem;color:var(--muted);margin-top:2px;display:block;text-align:center}
+
+/* TABLES */
+.tbl-wrap{overflow-x:auto;margin:6px 0 12px}
+.tbl{width:100%;border-collapse:collapse;font-size:.76rem}
+.tbl th{background:rgba(139,92,246,.12);color:#d8b4fe;font-weight:700;padding:8px 10px;text-align:left;border-bottom:1px solid rgba(139,92,246,.2)}
+.tbl td{padding:7px 10px;border-bottom:1px solid var(--border);color:#cbd5e1;vertical-align:top}
+.tbl tr:hover td{background:rgba(255,255,255,.015)}
+.tbl tr:last-child td{border-bottom:none}
+
+/* GANTT CHART VISUALIZER */
+.gantt-chart{display:flex;background:#040509;border:1px solid var(--border);border-radius:8px;overflow:hidden;margin:12px 0;height:40px;position:relative}
+.gantt-block{display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:.74rem;color:#fff;font-weight:700;position:relative;border-right:1px solid rgba(255,255,255,0.15)}
+.gantt-time{position:absolute;bottom:2px;right:4px;font-size:.58rem;opacity:0.8;font-weight:300}
+.gantt-start-time{position:absolute;bottom:2px;left:4px;font-size:.58rem;opacity:0.8;font-weight:300}
+
+/* MCQ QUIZ SYSTEM */
+.mcq-card{background:rgba(255,255,255,.02);border:1px solid var(--border);border-radius:10px;padding:12px 14px;margin-bottom:10px;transition:border-color .2s}
+.mcq-card:hover{border-color:rgba(139,92,246,.25)}
+.mcq-q{font-size:.82rem;font-weight:600;color:var(--text);margin-bottom:10px;line-height:1.5}
+.mcq-q .qnum{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;background:rgba(139,92,246,.15);border-radius:5px;font-size:.64rem;font-weight:800;color:#d8b4fe;margin-right:6px}
+.mcq-opts{display:flex;flex-direction:column;gap:5px;margin-bottom:10px}
+.mcq-opt{display:flex;align-items:flex-start;gap:8px;padding:7px 10px;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.04);border-radius:6px;font-size:.76rem;color:var(--muted);cursor:pointer;transition:all .15s}
+.mcq-opt:hover{background:rgba(255,255,255,.05);color:var(--text)}
+.mcq-opt.correct{background:rgba(16,185,129,.1)!important;border-color:rgba(16,185,129,.35)!important;color:#6ee7b7!important}
+.mcq-opt.wrong{background:rgba(244,63,94,.08)!important;border-color:rgba(244,63,94,.25)!important;color:#fca5a5!important}
+.mcq-opt.reveal{background:rgba(16,185,129,.06)!important;border-color:rgba(16,185,129,.2)!important}
+.opt-key{width:18px;height:18px;border-radius:4px;background:rgba(255,255,255,.05);display:flex;align-items:center;justify-content:center;font-size:.64rem;font-weight:700;flex-shrink:0;margin-top:1px}
+.mcq-ans{display:none;padding:10px 12px;background:rgba(139,92,246,.06);border:1px solid rgba(139,92,246,.18);border-radius:6px;font-size:.76rem;color:#cbd5e1;line-height:1.6}
+.mcq-ans.show{display:block}
+
+/* REVISION CARDS & GRIDS */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:6px 0}
+@media (max-width:768px){ .g2,.g3{grid-template-columns:1fr} }
+.mini{background:rgba(255,255,255,.02);border:1px solid var(--border);border-radius:8px;padding:10px 12px;font-size:.76rem}
+.mini strong{display:block;color:var(--text);margin-bottom:3px;font-size:.78rem}
+.mini span{color:var(--muted);line-height:1.4;display:block}
+
+.rev-card{background:rgba(255,255,255,.02);border:1px solid var(--border);border-radius:8px;padding:12px;margin-bottom:8px}
+.rev-title{font-size:.8rem;font-weight:700;color:#d8b4fe;margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.rev-list{list-style-type:none;font-size:.74rem;color:#cbd5e1;padding-left:4px}
+.rev-list li{margin-bottom:4px;position:relative;padding-left:12px}
+.rev-list li::before{content:'•';position:absolute;left:0;color:var(--indigo)}
+
+/* FLOAT SCORE WIDGET */
+.score-float{position:fixed;bottom:16px;right:16px;background:rgba(5,7,12,.95);border:1px solid var(--border2);border-radius:10px;padding:10px 14px;box-shadow:0 10px 25px -5px rgba(0,0,0,0.5);display:flex;flex-direction:column;align-items:center;z-index:1000;min-width:120px;backdrop-filter:blur(8px)}
+.sf-label{font-size:.62rem;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+.sf-score{font-size:1.4rem;font-weight:900;color:var(--green);line-height:1.2}
+.sf-total{font-size:.65rem;color:var(--muted);margin-bottom:6px}
+.sf-reset{background:rgba(244,63,94,.12);border:1px solid rgba(244,63,94,.25);color:#fca5a5;padding:4px 8px;font-size:.65rem;font-weight:600;border-radius:5px;cursor:pointer;transition:all .2s;width:100%;text-align:center}
+.sf-reset:hover{background:rgba(244,63,94,.2)}
+
+@media (max-width:992px){
+  .sidebar{transform:translateX(-100%);transition:transform .3s ease}
+  .sidebar.open{transform:translateX(0);box-shadow:10px 0 30px rgba(0,0,0,0.5)}
+  .main{margin-left:0;padding:0 16px 80px}
+  .menu-btn{display:flex!important}
+}
+.menu-btn{display:none;position:fixed;bottom:16px;left:16px;width:40px;height:40px;border-radius:50%;background:#8b5cf6;color:#fff;border:none;align-items:center;justify-content:center;font-size:1.1rem;cursor:pointer;z-index:999;box-shadow:0 4px 10px rgba(139,92,246,0.3)}
+</style>
+</head>
+<body>
+
+<button class="menu-btn" onclick="toggleSidebar()">☰</button>
+
+<div class="layout">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <div class="logo-badge">OS</div>
+        <div>
+          <div class="logo-text">C-CAT OS & CN</div>
+          <div class="logo-sub">ACTS Pune Master Guide</div>
+        </div>
+      </div>
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input type="text" class="search-input" placeholder="Search topics..." oninput="searchTopics(this.value)"/>
+      </div>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-label">
+        <span>Course Progress</span>
+        <span id="progressPct">0%</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <div class="progress-stats">
+        <div class="pstat">
+          <strong id="doneCount">0</strong>
+          <span>Topics Done</span>
+        </div>
+        <div class="pstat">
+          <strong id="mcqScore">0/0</strong>
+          <span>MCQ Score</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation List -->
+    <div class="sidebar-nav">
+      <div class="nav-section-label">⭐⭐⭐⭐⭐ OS Core (Part 1)</div>
+      <a class="nav-item" href="#t1" onclick="gotoSection('t1')"><div class="nav-rank r5">1</div><div class="nav-title">Process & States</div><span class="nav-stars">★★★★★</span></a>
+      <a class="nav-item" href="#t2" onclick="gotoSection('t2')"><div class="nav-rank r5">2</div><div class="nav-title">PCB & Context Switch</div><span class="nav-stars">★★★★★</span></a>
+      <a class="nav-item" href="#t3" onclick="gotoSection('t3')"><div class="nav-rank r5">3</div><div class="nav-title">CPU Scheduling</div><span class="nav-stars">★★★★★</span></a>
+      <a class="nav-item" href="#t4" onclick="gotoSection('t4')"><div class="nav-rank r5">4</div><div class="nav-title">Process Synchronization</div><span class="nav-stars">★★★★★</span></a>
+      <a class="nav-item" href="#t5" onclick="gotoSection('t5')"><div class="nav-rank r5">5</div><div class="nav-title">Deadlocks & Banker's</div><span class="nav-stars">★★★★★</span></a>
+
+      <div class="nav-section-label">⭐⭐⭐⭐ OS P2 (Part 2)</div>
+      <a class="nav-item" href="#t6" onclick="gotoSection('t6')"><div class="nav-rank r5">6</div><div class="nav-title">Memory & Paging</div><span class="nav-stars">★★★★★</span></a>
+      <a class="nav-item" href="#t7" onclick="gotoSection('t7')"><div class="nav-rank r4">7</div><div class="nav-title">Virtual Memory & Page Rep</div><span class="nav-stars">★★★★</span></a>
+      <a class="nav-item" href="#t8" onclick="gotoSection('t8')"><div class="nav-rank r4">8</div><div class="nav-title">File Systems & Storage</div><span class="nav-stars">★★★★</span></a>
+      <a class="nav-item" href="#t9" onclick="gotoSection('t9')"><div class="nav-rank r4">9</div><div class="nav-title">Disk Scheduling</div><span class="nav-stars">★★★★</span></a>
+
+      <div class="nav-section-label">⭐⭐⭐⭐⭐ Networking (Part 3)</div>
+      <a class="nav-item" href="#t10" onclick="gotoSection('t10')"><div class="nav-rank r5">10</div><div class="nav-title">OSI Model</div><span class="nav-stars">★★★★★</span></a>
+      <a class="nav-item" href="#t11" onclick="gotoSection('t11')"><div class="nav-rank r5">11</div><div class="nav-title">TCP vs UDP</div><span class="nav-stars">★★★★★</span></a>
+      <a class="nav-item" href="#t12" onclick="gotoSection('t12')"><div class="nav-rank r5">12</div><div class="nav-title">IP Addressing & CIDR</div><span class="nav-stars">★★★★★</span></a>
+      <a class="nav-item" href="#t13" onclick="gotoSection('t13')"><div class="nav-rank r4">13</div><div class="nav-title">Network Protocols</div><span class="nav-stars">★★★★</span></a>
+      <a class="nav-item" href="#t14" onclick="gotoSection('t14')"><div class="nav-rank r3">14</div><div class="nav-title">Cloud Computing</div><span class="nav-stars">★★★</span></a>
+
+      <div class="nav-section-label">📚 Resources & Quizzes (Part 4)</div>
+      <a class="nav-item" href="#ref-tables" onclick="gotoSection('ref-tables')"><div class="nav-rank r5">📊</div><div class="nav-title">Comparison Tables</div></a>
+      <a class="nav-item" href="#ref-pyqs" onclick="gotoSection('ref-pyqs')"><div class="nav-rank r5">📝</div><div class="nav-title">100 PYQ Compiler</div></a>
+      <a class="nav-item" href="#ref-practice" onclick="gotoSection('ref-practice')"><div class="nav-rank r4">⚙️</div><div class="nav-title">Practice Compiler</div></a>
+      <a class="nav-item" href="#ref-revision" onclick="gotoSection('ref-revision')"><div class="nav-rank r5">⚡</div><div class="nav-title">Rapid Revision Sheets</div></a>
+    </div>
+
+    <div class="sidebar-footer">
+      <div class="quick-links">
+        <a class="ql" href="#ref-revision">Quick Rev</a>
+        <button class="ql" style="background:rgba(16,185,129,.1);color:#6ee7b7;border-color:rgba(16,185,129,.2)" onclick="resetAll()">Reset</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+    <div class="hero">
+      <div class="hero-tag">⚡ C-DAC C-CAT SECTION B MASTER</div>
+      <h1>Operating Systems & Computer Networks</h1>
+      <div class="hero-sub">Complete Premium Study Notebook optimized for securing CDAC ACTS Pune / Sunbeam Pune. Features interactive Gantt charts, Banker's Algorithm tracing, semaphores, and OSI model structures. Built modularly (Part 1 active).</div>
+      <div class="hero-chips">
+        <span class="chip acts">Syllabus Target: Section B (OS + CN)</span>
+        <span class="chip">Pure CSS Flowcharts</span>
+        <span class="chip">Numerical Step Walkthroughs</span>
+      </div>
+    </div>
+
+    <!-- ==================== PART 1 CONTENT ==================== -->
+
+    <!-- TOPIC 1: PROCESS & STATES -->
+    <div class="section" id="t1">
+      <div class="section-hdr" onclick="toggleSection(this)">
+        <div class="section-icon icon-⭐⭐⭐⭐⭐">1</div>
+        <div class="section-info">
+          <div class="section-name">Process & Process States</div>
+          <div class="section-meta">Program vs Process • 5-State Life Cycle Model • State Transitions</div>
+        </div>
+        <div class="section-right">
+          <span class="stars-badge">★★★★★ Must Do</span>
+          <button class="done-btn" onclick="markDone(event, 't1')">✓</button>
+          <span class="chevron">▼</span>
+        </div>
+      </div>
+      <div class="section-body">
+        <div class="block">
+          <div class="block-title bt-why">C-CAT Relevance & Importance</div>
+          <p><strong>C-CAT weightage:</strong> High. Section B routinely targets process transitions (especially what happens when an I/O request finishes or when a scheduler dispatch occurs) and Program vs Process memory definitions.</p>
+        </div>
+
+        <div class="block">
+          <div class="block-title bt-exp">Beginner Explanation</div>
+          <p>A <strong>Program</strong> is a passive entity stored on disk (executable file). A <strong>Process</strong> is an active program in execution. It contains the code (text section), current activity (program counter/registers), stack (temporary variables, function calls), and heap (dynamic memory).</p>
+        </div>
+
+        <div class="block">
+          <div class="block-title bt-key">Process 5-State Life Cycle Diagram</div>
+          <div class="diag-container">
+            <div class="diag-title">Process State Transitions</div>
+            <div class="diag-box">
+              <div class="diag-node">New</div>
+              <div class="diag-arrow">➔ <span style="font-size:0.6rem">admit</span></div>
+              <div class="diag-node highlight">Ready</div>
+              <div class="diag-arrow">⇄ <span style="font-size:0.6rem">dispatch / timeout</span></div>
+              <div class="diag-node highlight2">Running</div>
+              <div class="diag-arrow">➔ <span style="font-size:0.6rem">exit</span></div>
+              <div class="diag-node highlight3">Terminated</div>
+            </div>
+            <div class="diag-box" style="margin-top:12px">
+              <div class="diag-node" style="opacity:0"></div>
+              <div class="diag-arrow" style="transform:rotate(90deg)">➔ <span style="font-size:0.6rem; writing-mode:lr">I/O event / wait</span></div>
+              <div class="diag-node highlight4">Blocked/Waiting</div>
+              <div class="diag-arrow" style="transform:rotate(-90deg)">➔ <span style="font-size:0.6rem; writing-mode:lr">I/O completed</span></div>
+            </div>
+            <span class="diag-label">Key C-CAT Tip: A process cannot go directly from Blocked/Waiting to Running. It must return to the Ready state first.</span>
+          </div>
+        </div>
+
+        <div class="block">
+          <div class="block-title bt-mcq">MCQ Quiz</div>
+          <div class="mcq-card" data-answer="C">
+            <div class="mcq-q"><span class="qnum">Q1</span>When a running process is interrupted by the CPU scheduler to allocate time to another process, which state transition occurs?</div>
+            <div class="mcq-opts">
+              <div class="mcq-opt" onclick="checkMCQ(this, 'A')"><span class="opt-key">A</span>Running ➔ Blocked</div>
+              <div class="mcq-opt" onclick="checkMCQ(this, 'B')"><span class="opt-key">B</span>Blocked ➔ Ready</div>
+              <div class="mcq-opt" onclick="checkMCQ(this, 'C')"><span class="opt-key">C</span>Running ➔ Ready</div>
+              <div class="mcq-opt" onclick="checkMCQ(this, 'D')"><span class="opt-key">D</span>Ready ➔ Running</div>
+            </div>
+            <div class="mcq-ans"><strong>Solution: C.</strong> If the process's time slice expires or it is preempted by a higher priority process, it transitions from Running back to the Ready queue. It goes to Blocked/Waiting only if it explicitly requests an I/O operation or system resource.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOPIC 2: PCB & CONTEXT SWITCH -->
+    <div class="section" id="t2">
+      <div class="section-hdr" onclick="toggleSection(this)">
+        <div class="section-icon icon-⭐⭐⭐⭐⭐">2</div>
+        <div class="section-info">
+          <div class="section-name">PCB & Context Switching</div>
+          <div class="section-meta">PCB Attributes • Context Switching Overhead • Process vs Thread</div>
+        </div>
+        <div class="section-right">
+          <span class="stars-badge">★★★★★ Must Do</span>
+          <button class="done-btn" onclick="markDone(event, 't2')">✓</button>
+          <span class="chevron">▼</span>
+        </div>
+      </div>
+      <div class="section-body">
+        <div class="block">
+          <div class="block-title bt-exp">PCB (Process Control Block) Structure</div>
+          <p>The PCB is a kernel data structure containing all metadata about a process: Process ID (PID), Process State, Program Counter, CPU Registers, Memory Limits, and Open File lists.</p>
+        </div>
+
+        <div class="block">
+          <div class="block-title bt-key">Context Switch Flow</div>
+          <p>When switching CPU from Process P1 to Process P2, the kernel saves P1's state into its PCB (PCB_1) and loads P2's saved state from its PCB (PCB_2). This operation represents pure system overhead because no productive work is done during the switch.</p>
+        </div>
+
+        <div class="block">
+          <div class="block-title bt-why">Process vs Thread Comparison</div>
+          <table class="tbl">
+            <thead><tr><th>Attribute</th><th>Process</th><th>Thread (LWP)</th></tr></thead>
+            <tbody>
+              <tr><td>Resource Sharing</td><td>Isolated memory space (independent).</td><td>Shares code, data, and files with sibling threads.</td></tr>
+              <tr><td>Overhead</td><td>High creation and termination cost.</td><td>Very low creation/context-switching overhead.</td></tr>
+              <tr><td>Execution</td><td>If one crashes, others run unaffected.</td><td>If a thread crashes, it can terminate the entire process.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="block">
+          <div class="block-title bt-mcq">MCQ Quiz</div>
+          <div class="mcq-card" data-answer="D">
+            <div class="mcq-q"><span class="qnum">Q2</span>Which of the following is NOT shared between threads of the same process?</div>
+            <div class="mcq-opts">
+              <div class="mcq-opt" onclick="checkMCQ(this, 'A')"><span class="opt-key">A</span>Global Variables</div>
+              <div class="mcq-opt" onclick="checkMCQ(this, 'B')"><span class="opt-key">B</span>Open File Descriptors</div>
+              <div class="mcq-opt" onclick="checkMCQ(this, 'C')"><span class="opt-key">C</span>Code Segment</div>
+              <div class="mcq-opt" onclick="checkMCQ(this, 'D')"><span class="opt-key">D</span>Stack and Registers</div>
+            </div>
+            <div class="mcq-ans"><strong>Solution: D.</strong> Threads share the code segment, data segment, and open files of their parent process. However, each thread has its own unique execution path and must maintain its own Program Counter, Register values, and local variables on its personal Stack.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOPIC 3: CPU SCHEDULING ALGORITHMS -->
+    <div class="section" id="t3">
+      <div class="section-hdr" onclick="toggleSection(this)">
+        <div class="section-icon icon-⭐⭐⭐⭐⭐">3</div>
+        <div class="section-info">
+          <div class="section-name">CPU Scheduling Algorithms</div>
+          <div class="section-meta">FCFS • SJF • SRTF • Round Robin • Gantt Charts & Turnaround Calculations</div>
+        </div>
+        <div class="section-right">
+          <span class="stars-badge">★★★★★ Must Do</span>
+          <button class="done-btn" onclick="markDone(event, 't3')">✓</button>
+          <span class="chevron">▼</span>
+        </div>
+      </div>
+      <div class="section-body">
+        <div class="block">
+          <div class="block-title bt-why">C-CAT Relevance</div>
+          <p>CPU scheduling calculations are guaranteed to appear in C-CAT Section B. You will be given a set of processes with arrival times and burst times and asked to calculate the average waiting time or turnaround time, often using Shortest Remaining Time First (SRTF) or Round Robin (RR).</p>
+        </div>
+
+        <div class="block">
+          <div class="block-title bt-key">Important Formulas</div>
+          <div class="note indigo">
+            <span class="note-icon">📝</span>
+            <p><strong>Turnaround Time (TAT)</strong> = Completion Time (CT) - Arrival Time (AT)<br/>
+            <strong>Waiting Time (WT)</strong> = Turnaround Time (TAT) - Burst Time (BT)</p>
+          </div>
+        </div>
+
+        <div class="block">
+          <div class="block-title bt-code">Numerical Example: SRTF (Preemptive SJF)</div>
+          <p>Let's calculate CT, TAT, and WT for the following processes:</p>
+          <table class="tbl">
+            <thead><tr><th>Process ID</th><th>Arrival Time (AT)</th><th>Burst Time (BT)</th></tr></thead>
+            <tbody>
+              <tr><td>P1</td><td>0</td><td>8</td></tr>
+              <tr><td>P2</td><td>1</td><td>4</td></tr>
+              <tr><td>P3</td><td>2</td><td>9</td></tr>
+              <tr><td>P4</td><td>3</td><td>5</td></tr>
+            </tbody>
+          </table>
+
+          <p style="margin-top:8px"><strong>Gantt Chart Execution:</strong></p>
+          <div class="gantt-chart">
+            <div class="gantt-block" style="flex: 1; background: var(--indigo)">P1<span class="gantt-start-time">0</span><span class="gantt-time">1</span></div>
+            <div class="gantt-block" style="flex: 4; background: var(--violet)">P2<span class="gantt-time">5</span></div>
+            <div class="gantt-block" style="flex: 5; background: var(--cyan)">P4<span class="gantt-time">10</span></div>
+            <div class="gantt-block" style="flex: 7; background: var(--indigo)">P1<span class="gantt-time">17</span></div>
+            <div class="gantt-block" style="flex: 9; background: var(--blue)">P3<span class="gantt-time">26</span></div>
+          </div>
+
+          <p style="margin-top:8px"><strong>Calculations:</strong></p>
+          <table class="tbl">
+            <thead><tr><th>Process</th><th>AT</th><th>BT</th><th>CT</th><th>TAT (CT - AT)</th><th>WT (TAT - BT)</th></tr></thead>
+            <tbody>
+              <tr><td>P1</td><td>0</td><td>8</td><td>17</td><td>17</td><td>9</td></tr>
+              <tr><td>P2</td><td>1</td><td>4</td><td>5</td><td>4</td><td>0</td></tr>
+              <tr><td>P3</td><td>2</td><td>9</td><td>26</td><td>24</td><td>15</td></tr>
+              <tr><td>P4</td><td>3</td><td>5</td><td>10</td><td>7</td><td>2</td></tr>
+            </tbody>
+          </table>
+          <p style="margin-top:6px">Average Turnaround Time = (17 + 4 + 24 + 7) / 4 = <strong>13.0</strong><br/>
+          Average Waiting Time = (9 + 0 + 15 + 2) / 4 = <strong>6.5</strong></p>
+        </div>
+
+        <div class="block">
+          <div class="block-title bt-mcq">MCQ Quiz</div>
+          <div class="mcq-card" data-answer="B">
+            <div class="mcq-q"><span class="qnum">Q3</span>Which CPU scheduling algorithm can suffer from the "Convoy Effect"?</div>
+            <div class="mcq-opts">
+              <div class="mcq-opt" onclick="checkMCQ(this, 'A')"><span class="opt-key">A</span>Round Robin</div>
+              <div class="mcq-opt" onclick="checkMCQ(this, 'B')"><span class="opt-key">B</span>First Come First Served (FCFS)</div>
+              <div class="mcq-opt" onclick="checkMCQ(this, 'C')"><span class="opt-key">C</span>Preemptive Priority Scheduling</div>
+              <div class="mcq-opt" onclick="checkMCQ(this, 'D')"><span class="opt-key">D</span>Shortest Job First (SJF)</div>
+            </div>
+            <div class="mcq-ans"><strong>Solution: B.</strong> The Convoy Effect occurs in FCFS scheduling when a CPU-bound process with a long burst time gets the CPU first. All subsequent I/O-bound processes with short burst times must wait behind it in the ready queue, leading to poor CPU and device utilization.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOPIC 4: PROCESS SYNCHRONIZATION -->
+    <div class="section" id="t4">
+      <div class="section-hdr" onclick="toggleSection(this)">
+        <div class="section-icon icon-⭐⭐⭐⭐⭐">4</div>
+        <div class="section-info">
+          <div class="section-name">Process Synchronization</div>
+          <div class="section-meta">Critical Section • Semaphores vs Mutex • Classic IPC Problems</div>
+        </div>
+        <div class="section-right">
+          <span class="stars-badge">★★★★★ Must Do</span>
+          <button class="done-btn" onclick="markDone(event, 't4')">✓</button>
+          <span class="chevron">▼</span>
+        </div>
+      </div>
+      <div class="section-body">
+        <div class="block">
+          <div class="block-title bt-exp">Critical Section Problem Requirements</div>
+          <p>Any solution to the Critical Section problem must satisfy three requirements:</p>
+          <ul class="rev-list" style="margin-bottom:10px">
+            <li><strong>Mutual Exclusion:</strong> Only one process can execute inside the critical section at a time.</li>
+            <li><strong>Progress:</strong> If the critical section is empty, only processes wishing to enter can participate in deciding which process gets to enter next.</li>
+            <li><strong>Bounded Waiting:</strong> There must be a limit on the number of times other processes can enter the critical section after a process has requested entry (prevents starvation).</li>
+          </ul>
+        </div>
+
+        <div class="block">
+          <div class="block-title bt-key">Mutex vs Semaphore</div>
+          <table class="tbl">
+            <thead><tr><th>Feature</th><th>Mutex (Mutual Exclusion)</th><th>Semaphore</th></tr></thead>
+            <tbody>
+              <tr><td>Mechanism</td><td>Locking mechanism (binary state).</td><td>Signaling mechanism (value-based counter).</td></tr>
+              <tr><td>Ownership</td><td>Has ownership (the thread that locked it must unlock it).</td><td>No ownership (any process can increment/decrement the counter).</td></tr>
+              <tr><td>Types</td><td>Strictly binary (0 or 1).</td><td>Binary Semaphore or Counting Semaphore (-inf to +inf).</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="block">
+          <div class="block-title bt-mcq">MCQ Quiz</div>
+          <div class="mcq-card" data-answer="B">
+            <div class="mcq-q"><span class="qnum">Q4</span>If a counting semaphore initialized to <code>10</code> has <code>12 P (wait)</code> operations and <code>8 V (signal)</code> operations performed on it, what is its final value?</div>
+            <div class="mcq-opts">
+              <div class="mcq-opt" onclick="checkMCQ(this, 'A')"><span class="opt-key">A</span>10</div>
+              <div class="mcq-opt" onclick="checkMCQ(this, 'B')"><span class="opt-key">B</span>6</div>
+              <div class="mcq-opt" onclick="checkMCQ(this, 'C')"><span class="opt-key">C</span>8</div>
+              <div class="mcq-opt" onclick="checkMCQ(this, 'D')"><span class="opt-key">D</span>12</div>
+            </div>
+            <div class="mcq-ans"><strong>Solution: B.</strong> The initial value of the semaphore is 10. Each <code>P()</code> (wait) operation decrements the value by 1, and each <code>V()</code> (signal) operation increments it by 1. Formula: <code>Final = Initial - P + V</code> ➔ <code>10 - 12 + 8 = 6</code>.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOPIC 5: DEADLOCKS & BANKER'S -->
+    <div class="section" id="t5">
+      <div class="section-hdr" onclick="toggleSection(this)">
+        <div class="section-icon icon-⭐⭐⭐⭐⭐">5</div>
+        <div class="section-info">
+          <div class="section-name">Deadlock & Banker's Algorithm</div>
+          <div class="section-meta">4 Coffman Conditions • Deadlock Avoidance • Banker's Tracing Exercise</div>
+        </div>
+        <div class="section-right">
+          <span class="stars-badge">★★★★★ Must Do</span>
+          <button class="done-btn" onclick="markDone(event, 't5')">✓</button>
+          <span class="chevron">▼</span>
+        </div>
+      </div>
+      <div class="section-body">
+        <div class="block">
+          <div class="block-title bt-exp">4 Coffman Conditions</div>
+          <p>Deadlocks can occur if and only if all four conditions hold simultaneously:</p>
+          <ol style="padding-left: 20px; font-size: 0.8rem; color:#cbd5e1; margin-bottom:10px">
+            <li><strong>Mutual Exclusion:</strong> At least one resource must be held in a non-shareable mode.</li>
+            <li><strong>Hold and Wait:</strong> A process must be holding at least one resource and waiting to acquire additional resources.</li>
+            <li><strong>No Preemption:</strong> Resources cannot be preempted from a process; they must be released voluntarily.</li>
+            <li><strong>Circular Wait:</strong> A closed chain of processes exists, where each process holds resources needed by the next process in the chain.</li>
+          </ol>
+        </div>
+
+        <div class="block">
+          <div class="block-title bt-code">Banker's Algorithm Tracing Example</div>
+          <p>Consider the system allocations below with resources A (10 units), B (5 units), and C (7 units):</p>
+          <table class="tbl">
+            <thead>
+              <tr><th>Process</th><th>Allocation (A B C)</th><th>Max Need (A B C)</th><th>Remaining Need (Max - Alloc)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>P0</td><td>0 1 0</td><td>7 5 3</td><td><strong>7 4 3</strong></td></tr>
+              <tr><td>P1</td><td>2 0 0</td><td>3 2 2</td><td><strong>1 2 2</strong></td></tr>
+              <tr><td>P2</td><td>3 0 2</td><td>9 0 2</td><td><strong>6 0 0</strong></td></tr>
+              <tr><td>P3</td><td>2 1 1</td><td>2 2 2</td><td><strong>0 1 1</strong></td></tr>
+              <tr><td>P4</td><td>0 0 2</td><td>4 3 3</td><td><strong>4 3 1</strong></td></tr>
+            </tbody>
+          </table>
+          <p style="margin-top:6px">Total allocated: <code>A = 7, B = 2, C = 5</code>.<br/>
+          Available resources: <code>Available = (Total - Allocated) = (10 5 7) - (7 2 5) = (3 3 2)</code>.</p>
+
+          <p style="margin-top:8px"><strong>Safety Execution Sequence:</strong></p>
+          <ul class="rev-list" style="margin-bottom:8px">
+            <li>Check <strong>P1</strong>: Need (1 2 2) &le; Available (3 3 2) ➔ <strong>Safe</strong>. P1 finishes, releasing resources. New Available = (3 3 2) + (2 0 0) = <strong>(5 3 2)</strong>.</li>
+            <li>Check <strong>P3</strong>: Need (0 1 1) &le; Available (5 3 2) ➔ <strong>Safe</strong>. P3 finishes, releasing resources. New Available = (5 3 2) + (2 1 1) = <strong>(7 4 3)</strong>.</li>
+            <li>Check <strong>P0</strong>: Need (7 4 3) &le; Available (7 4 3) ➔ <strong>Safe</strong>. P0 finishes, releasing resources. New Available = (7 4 3) + (0 1 0) = <strong>(7 5 3)</strong>.</li>
+            <li>Check <strong>P2</strong>: Need (6 0 0) &le; Available (7 5 3) ➔ <strong>Safe</strong>. P2 finishes, releasing resources. New Available = (7 5 3) + (3 0 2) = <strong>(10 5 5)</strong>.</li>
+            <li>Check <strong>P4</strong>: Need (4 3 1) &le; Available (10 5 5) ➔ <strong>Safe</strong>. P4 finishes.</li>
+          </ul>
+          <p><strong>Result:</strong> The system is in a safe state with execution sequence: <strong>&lt;P1, P3, P0, P2, P4&gt;</strong>.</p>
+        </div>
+
+        <div class="block">
+          <div class="block-title bt-mcq">MCQ Quiz</div>
+          <div class="mcq-card" data-answer="A">
+            <div class="mcq-q"><span class="qnum">Q5</span>The Banker's Algorithm is used for deadlock:</div>
+            <div class="mcq-opts">
+              <div class="mcq-opt" onclick="checkMCQ(this, 'A')"><span class="opt-key">A</span>Avoidance</div>
+              <div class="mcq-opt" onclick="checkMCQ(this, 'B')"><span class="opt-key">B</span>Prevention</div>
+              <div class="mcq-opt" onclick="checkMCQ(this, 'C')"><span class="opt-key">C</span>Detection</div>
+              <div class="mcq-opt" onclick="checkMCQ(this, 'D')"><span class="opt-key">D</span>Recovery</div>
+            </div>
+            <div class="mcq-ans"><strong>Solution: A.</strong> Banker's algorithm dynamically tracks resource requests to determine if allocating resources will leave the system in a "safe state" (where a sequence of execution exists that avoids deadlock). If the request leads to an unsafe state, the request is delayed.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- ==================== PART 2: OS PHASE 2 ==================== -->
+
+    <!-- TOPIC 6: MEMORY MANAGEMENT & PAGING -->
+    <div class="section" id="t6">
+      <div class="section-hdr" onclick="toggleSection(this)">
+        <div class="section-icon icon-⭐⭐⭐⭐⭐">6</div>
+        <div class="section-info">
+          <div class="section-name">Memory Management & Paging</div>
+          <div class="section-meta">Logical vs Physical Address • TLB • Address Translation Grid</div>
+        </div>
+        <div class="section-right">
+          <span class="stars-badge">★★★★★ Must Do</span>
+          <button class="done-btn" onclick="markDone(event, 't6')">✓</button>
+          <span class="chevron">▼</span>
+        </div>
+      </div>
+      <div class="section-body">
+        <div class="block">
+          <div class="block-title bt-why">C-CAT Relevance</div>
+          <p>Address translation arithmetic (converting page numbers and offsets into physical frame addresses) and the role of the TLB in caching page table references are common C-CAT questions.</p>
+        </div>
+
+        <div class="block">
+          <div class="block-title bt-exp">Logical vs Physical Address Space</div>
+          <p>A <strong>Logical Address</strong> (Virtual Address) is generated by the CPU and consists of a <code>Page Number (p)</code> and a <code>Page Offset (d)</code>. The <strong>Physical Address</strong> corresponds to actual RAM locations and consists of a <code>Frame Number (f)</code> and a <code>Page Offset (d)</code>.</p>
+        </div>
+
+        <div class="block">
+          <div class="block-title bt-key">Address Translation Layout Diagram</div>
+          <div class="diag-container">
+            <div class="diag-title">Paging Hardware Translation</div>
+            <div class="diag-box">
+              <div class="diag-node highlight">CPU: [ p | d ]</div>
+              <div class="diag-arrow">➔</div>
+              <div class="diag-node highlight2">Page Table Index [p] ➔ [f]</div>
+              <div class="diag-arrow">➔</div>
+              <div class="diag-node highlight3">Physical RAM: [ f | d ]</div>
+            </div>
+            <span class="diag-label">TLB (Translation Lookaside Buffer) acts as a high-speed hardware cache. A TLB hit bypasses the page table memory access.</span>
+          </div>
+        </div>
+
+        <div class="block">
+          <div class="block-title bt-mcq">MCQ Quiz</div>
+          <div class="mcq-card" data-answer="C">
+            <div class="mcq-q"><span class="qnum">Q6</span>If a system has a page size of 4 KB and a virtual address of <code>0x54F2</code>, what is the page offset (d)?</div>
+            <div class="mcq-opts">
+              <div class="mcq-opt" onclick="checkMCQ(this, 'A')"><span class="opt-key">A</span>0x5000</div>
+              <div class="mcq-opt" onclick="checkMCQ(this, 'B')"><span class="opt-key">B</span>0x5400</div>
+              <div class="mcq-opt" onclick="checkMCQ(this, 'C')"><span class="opt-key">C</span>0x4F2</div>
+              <div class="mcq-opt" onclick="checkMCQ(this, 'D')"><span class="opt-key">D</span>0x54F2</div>
+            </div>
+            <div class="mcq-ans"><strong>Solution: C.</strong> Page size of 4 KB is 4096 bytes, which requires 12 bits (2^12 = 4096). In hexadecimal, each digit is 4 bits. Thus, the lower 3 hex digits (12 bits) represent the page offset (<code>0x4F2</code>), and the remaining digits represent the page number (<code>0x5</code>).</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOPIC 7: VIRTUAL MEMORY & PAGE REPLACEMENT -->
+    <div class="section" id="t7">
+      <div class="section-hdr" onclick="toggleSection(this)">
+        <div class="section-icon icon-⭐⭐⭐⭐">7</div>
+        <div class="section-info">
+          <div class="section-name">Virtual Memory & Page Replacement</div>
+          <div class="section-meta">Demand Paging • Page Faults • FIFO, LRU, Optimal Trace Walkthrough</div>
+        </div>
+        <div class="section-right">
+          <span class="stars-badge">★★★★ High</span>
+          <button class="done-btn" onclick="markDone(event, 't7')">✓</button>
+          <span class="chevron">▼</span>
+        </div>
+      </div>
+      <div class="section-body">
+        <div class="block">
+          <div class="block-title bt-why">C-CAT Relevance</div>
+          <p>Numerical calculations for page replacement strategies are highly tested. You will be given a page reference string and a frame count, and asked to compute the total number of page faults.</p>
+        </div>
+
+        <div class="block">
+          <div class="block-title bt-code">Page Replacement Simulation (FIFO, LRU, Optimal)</div>
+          <p>Reference string: <strong>1, 3, 0, 3, 5, 6, 3</strong> with <strong>3 physical frames</strong>:</p>
+
+          <table class="tbl" style="margin-top:8px">
+            <thead>
+              <tr><th>Algorithm</th><th>Allocations per step</th><th>Page Faults</th><th>Hits</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>FIFO (First In First Out)</strong></td>
+                <td>(1,-,-) ➔ (1,3,-) ➔ (1,3,0) ➔ Hit ➔ (5,3,0) ➔ (5,6,0) ➔ (5,6,3)</td>
+                <td><strong>6 faults</strong></td>
+                <td>1 hit</td>
+              </tr>
+              <tr>
+                <td><strong>LRU (Least Recently Used)</strong></td>
+                <td>(1,-,-) ➔ (1,3,-) ➔ (1,3,0) ➔ Hit ➔ (5,3,0) ➔ (5,6,0) ➔ (5,6,3)</td>
+                <td><strong>6 faults</strong></td>
+                <td>1 hit</td>
+              </tr>
+              <tr>
+                <td><strong>Optimal (Looks ahead)</strong></td>
+                <td>(1,-,-) ➔ (1,3,-) ➔ (1,3,0) ➔ Hit ➔ (5,3,0) ➔ (5,3,6) ➔ Hit</td>
+                <td><strong>5 faults</strong></td>
+                <td>2 hits</td>
+              </tr>
+            </tbody>
+          </table>
+          <p style="margin-top:6px"><strong>Thrashing:</strong> A state where the CPU spends more time swapping pages in and out of disk than executing processes, usually due to a lack of physical frames.</p>
+        </div>
+
+        <div class="block">
+          <div class="block-title bt-mcq">MCQ Quiz</div>
+          <div class="mcq-card" data-answer="D">
+            <div class="mcq-q"><span class="qnum">Q7</span>What is Belady's Anomaly?</div>
+            <div class="mcq-opts">
+              <div class="mcq-opt" onclick="checkMCQ(this, 'A')"><span class="opt-key">A</span>Allocating too much memory causes system crashes.</div>
+              <div class="mcq-opt" onclick="checkMCQ(this, 'B')"><span class="opt-key">B</span>Optimal algorithm produces more faults than LRU.</div>
+              <div class="mcq-opt" onclick="checkMCQ(this, 'C')"><span class="opt-key">C</span>A process with fewer threads runs faster than one with many threads.</div>
+              <div class="mcq-opt" onclick="checkMCQ(this, 'D')"><span class="opt-key">D</span>Increasing the number of page frames leads to more page faults (in FIFO).</div>
+            </div>
+            <div class="mcq-ans"><strong>Solution: D.</strong> Belady's Anomaly is a counter-intuitive behavior in some page replacement algorithms (specifically FIFO) where allocating more page frames results in an increased number of page faults for certain reference strings.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOPIC 8: FILE SYSTEMS & STORAGE -->
+    <div class="section" id="t8">
+      <div class="section-hdr" onclick="toggleSection(this)">
+        <div class="section-icon icon-⭐⭐⭐⭐">8</div>
+        <div class="section-info">
+          <div class="section-name">File Systems & Storage Management</div>
+          <div class="section-meta">Contiguous vs Linked vs Indexed Allocation • Directory Systems</div>
+        </div>
+        <div class="section-right">
+          <span class="stars-badge">★★★★ High</span>
+          <button class="done-btn" onclick="markDone(event, 't8')">✓</button>
+          <span class="chevron">▼</span>
+        </div>
+      </div>
+      <div class="section-body">
+        <div class="block">
+          <div class="block-title bt-exp">File Allocation Methods</div>
+          <table class="tbl">
+            <thead><tr><th>Allocation Method</th><th>Description</th><th>Access Style</th><th>Fragmentation</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Contiguous</strong></td><td>Files occupy a set of contiguous blocks on disk.</td><td>Sequential & Random (Fast).</td><td>External fragmentation.</td></tr>
+              <tr><td><strong>Linked List</strong></td><td>Each block contains a pointer to the next block.</td><td>Strictly Sequential (Slow).</td><td>None.</td></tr>
+              <tr><td><strong>Indexed (i-nodes)</strong></td><td>An index block contains pointers to all file blocks.</td><td>Direct Random access (Fast).</td><td>Index block overhead.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="block">
+          <div class="block-title bt-mcq">MCQ Quiz</div>
+          <div class="mcq-card" data-answer="C">
+            <div class="mcq-q"><span class="qnum">Q8</span>Which file allocation method is used by UNIX inode structures?</div>
+            <div class="mcq-opts">
+              <div class="mcq-opt" onclick="checkMCQ(this, 'A')"><span class="opt-key">A</span>Contiguous Allocation</div>
+              <div class="mcq-opt" onclick="checkMCQ(this, 'B')"><span class="opt-key">B</span>Linked Allocation</div>
+              <div class="mcq-opt" onclick="checkMCQ(this, 'C')"><span class="opt-key">C</span>Indexed Allocation</div>
+              <div class="mcq-opt" onclick="checkMCQ(this, 'D')"><span class="opt-key">D</span>Direct Block Allocation</div>
+            </div>
+            <div class="mcq-ans"><strong>Solution: C.</strong> UNIX file systems use index nodes (inodes), which contain file metadata and pointers to direct blocks, indirect blocks, and double-indirect blocks. This is a form of Indexed Allocation.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOPIC 9: DISK SCHEDULING -->
+    <div class="section" id="t9">
+      <div class="section-hdr" onclick="toggleSection(this)">
+        <div class="section-icon icon-⭐⭐⭐⭐">9</div>
+        <div class="section-info">
+          <div class="section-name">Disk Scheduling Algorithms</div>
+          <div class="section-meta">FCFS • SSTF • SCAN • LOOK • Head Movement Calculations</div>
+        </div>
+        <div class="section-right">
+          <span class="stars-badge">★★★★ High</span>
+          <button class="done-btn" onclick="markDone(event, 't9')">✓</button>
+          <span class="chevron">▼</span>
+        </div>
+      </div>
+      <div class="section-body">
+        <div class="block">
+          <div class="block-title bt-why">C-CAT Relevance</div>
+          <p>Disk seek calculations are a common topic in Section B. You will be given a queue of cylinder requests and asked to calculate the total head movement (cylinder count).</p>
+        </div>
+
+        <div class="block">
+          <div class="block-title bt-code">Numerical Example: Head starts at 53</div>
+          <p>Queue requests: <strong>98, 183, 37, 122, 14, 124, 65, 67</strong>. Disk size = 200 cylinders (0 to 199).</p>
+
+          <ul class="rev-list" style="margin-bottom:10px">
+            <li><strong>FCFS</strong>: 53 ➔ 98 ➔ 183 ➔ 37 ➔ 122 ➔ 14 ➔ 124 ➔ 65 ➔ 67. Total movement = <strong>640 cylinders</strong>.</li>
+            <li><strong>SSTF (Shortest Seek Time First)</strong>: 53 ➔ 65 ➔ 67 ➔ 37 ➔ 14 ➔ 98 ➔ 122 ➔ 124 ➔ 183. Total movement = <strong>236 cylinders</strong>.</li>
+            <li><strong>SCAN (Elevator - moves toward 0 first)</strong>: 53 ➔ 37 ➔ 14 ➔ 0 ➔ 65 ➔ 67 ➔ 98 ➔ 122 ➔ 124 ➔ 183. Total movement = <strong>236 cylinders</strong>.</li>
+            <li><strong>LOOK (Moves toward 0, but reverses at lowest request 14)</strong>: 53 ➔ 37 ➔ 14 ➔ 65 ➔ 67 ➔ 98 ➔ 122 ➔ 124 ➔ 183. Total movement = <strong>208 cylinders</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="block">
+          <div class="block-title bt-mcq">MCQ Quiz</div>
+          <div class="mcq-card" data-answer="B">
+            <div class="mcq-q"><span class="qnum">Q9</span>Which disk scheduling algorithm prioritizes requests closest to the current head position?</div>
+            <div class="mcq-opts">
+              <div class="mcq-opt" onclick="checkMCQ(this, 'A')"><span class="opt-key">A</span>FCFS</div>
+              <div class="mcq-opt" onclick="checkMCQ(this, 'B')"><span class="opt-key">B</span>SSTF</div>
+              <div class="mcq-opt" onclick="checkMCQ(this, 'C')"><span class="opt-key">C</span>SCAN</div>
+              <div class="mcq-opt" onclick="checkMCQ(this, 'D')"><span class="opt-key">D</span>C-SCAN</div>
+            </div>
+            <div class="mcq-ans"><strong>Solution: B.</strong> Shortest Seek Time First (SSTF) selects the request that is closest to the current disk head position, minimizing immediate head movement. However, it can cause starvation for requests that are far away from the head.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- ==================== PART 3: COMPUTER NETWORKS ==================== -->
+
+    <!-- TOPIC 10: OSI MODEL -->
+    <div class="section" id="t10">
+      <div class="section-hdr" onclick="toggleSection(this)">
+        <div class="section-icon icon-⭐⭐⭐⭐⭐">10</div>
+        <div class="section-info">
+          <div class="section-name">OSI 7-Layer Model</div>
+          <div class="section-meta">Physical to Application Layers • Devices • Protocol Layout</div>
+        </div>
+        <div class="section-right">
+          <span class="stars-badge">★★★★★ Must Do</span>
+          <button class="done-btn" onclick="markDone(event, 't10')">✓</button>
+          <span class="chevron">▼</span>
+        </div>
+      </div>
+      <div class="section-body">
+        <div class="block">
+          <div class="block-title bt-why">C-CAT Relevance & Mnemonic</div>
+          <p>Mnemonic to remember the layers from bottom to top (Layer 1 to Layer 7):<br/>
+          <strong>P</strong>lease <strong>D</strong>o <strong>N</strong>ot <strong>T</strong>hrow <strong>S</strong>ausage <strong>P</strong>izza <strong>A**way (➔ **P**hysical, **D**ata Link, **N**etwork, **T**ransport, **S**ession, **P**resentation, **A**pplication).</p>
+        </div>
+
+        <div class="block">
+          <div class="block-title bt-key">OSI Layers Table</div>
+          <table class="tbl">
+            <thead><tr><th>Layer No.</th><th>Layer Name</th><th>Data Unit</th><th>Device Used</th><th>Protocols / Functions</th></tr></thead>
+            <tbody>
+              <tr><td>7</td><td><strong>Application</strong></td><td>Data</td><td>Gateway</td><td>HTTP, FTP, DNS, SMTP. Interface for user.</td></tr>
+              <tr><td>6</td><td><strong>Presentation</strong></td><td>Data</td><td>Gateway</td><td>Encryption, Compression, Translation (ASCII/EBCDIC).</td></tr>
+              <tr><td>5</td><td><strong>Session</strong></td><td>Data</td><td>Gateway</td><td>Dialog control, synchronization points.</td></tr>
+              <tr><td>4</td><td><strong>Transport</strong></td><td>Segment / Datagram</td><td>Gateway</td><td>TCP, UDP. End-to-end flow & error control. Port addressing.</td></tr>
+              <tr><td>3</td><td><strong>Network</strong></td><td>Packet</td><td>Router / L3 Switch</td><td>IP, ICMP, ARP. Logical routing & path selection.</td></tr>
+              <tr><td>2</td><td><strong>Data Link</strong></td><td>Frame</td><td>Switch / Bridge / NIC</td><td>MAC, LLC. Framing, physical error check, hop-to-hop flow.</td></tr>
+              <tr><td>1</td><td><strong>Physical</strong></td><td>Bits</td><td>Hub / Repeater / Cable</td><td>RS-232. Bit synchronization, physical media.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="block">
+          <div class="block-title bt-mcq">MCQ Quiz</div>
+          <div class="mcq-card" data-answer="B">
+            <div class="mcq-q"><span class="qnum">Q10</span>Which OSI layer is responsible for translating data from application-specific formats to a network-common format, including encryption and compression?</div>
+            <div class="mcq-opts">
+              <div class="mcq-opt" onclick="checkMCQ(this, 'A')"><span class="opt-key">A</span>Application Layer</div>
+              <div class="mcq-opt" onclick="checkMCQ(this, 'B')"><span class="opt-key">B</span>Presentation Layer</div>
+              <div class="mcq-opt" onclick="checkMCQ(this, 'C')"><span class="opt-key">C</span>Session Layer</div>
+              <div class="mcq-opt" onclick="checkMCQ(this, 'D')"><span class="opt-key">D</span>Transport Layer</div>
+            </div>
+            <div class="mcq-ans"><strong>Solution: B.</strong> The Presentation Layer handles data syntax and semantics, transforming data into standard formats (encoding/decryption/compression) so that diverse systems can exchange intelligible data.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOPIC 11: TCP vs UDP -->
+    <div class="section" id="t11">
+      <div class="section-hdr" onclick="toggleSection(this)">
+        <div class="section-icon icon-⭐⭐⭐⭐⭐">11</div>
+        <div class="section-info">
+          <div class="section-name">TCP vs UDP</div>
+          <div class="section-meta">Reliability • Connection States • Header Overhead Comparison</div>
+        </div>
+        <div class="section-right">
+          <span class="stars-badge">★★★★★ Must Do</span>
+          <button class="done-btn" onclick="markDone(event, 't11')">✓</button>
+          <span class="chevron">▼</span>
+        </div>
+      </div>
+      <div class="section-body">
+        <div class="block">
+          <div class="block-title bt-why">C-CAT Relevance</div>
+          <p>Header sizes and connection states (3-way handshake parameters: SYN, SYN-ACK, ACK) are staple questions in C-CAT Section B.</p>
+        </div>
+
+        <div class="block">
+          <div class="block-title bt-exp">Core Differences Table</div>
+          <table class="tbl">
+            <thead><tr><th>Feature</th><th>TCP (Transmission Control Protocol)</th><th>UDP (User Datagram Protocol)</th></tr></thead>
+            <tbody>
+              <tr><td>Connection</td><td>Connection-oriented (requires handshake).</td><td>Connectionless (fire & forget).</td></tr>
+              <tr><td>Reliability</td><td>Guaranteed delivery (acknowledgments & retries).</td><td>Unreliable (best-effort delivery).</td></tr>
+              <tr><td>Speed</td><td>Slower (due to tracking & window control).</td><td>Very Fast.</td></tr>
+              <tr><td>Header Size</td><td>20 to 60 bytes.</td><td>Strictly 8 bytes.</td></tr>
+              <tr><td>Usage</td><td>Web browsing (HTTP), Email (SMTP), File transfer (FTP).</td><td>DNS, VoIP, video streaming.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="block">
+          <div class="block-title bt-mcq">MCQ Quiz</div>
+          <div class="mcq-card" data-answer="C">
+            <div class="mcq-q"><span class="qnum">Q11</span>What is the minimum header size of a TCP segment?</div>
+            <div class="mcq-opts">
+              <div class="mcq-opt" onclick="checkMCQ(this, 'A')"><span class="opt-key">A</span>8 bytes</div>
+              <div class="mcq-opt" onclick="checkMCQ(this, 'B')"><span class="opt-key">B</span>16 bytes</div>
+              <div class="mcq-opt" onclick="checkMCQ(this, 'C')"><span class="opt-key">C</span>20 bytes</div>
+              <div class="mcq-opt" onclick="checkMCQ(this, 'D')"><span class="opt-key">D</span>40 bytes</div>
+            </div>
+            <div class="mcq-ans"><strong>Solution: C.</strong> The TCP header has a minimum size of 20 bytes (if there are no options field). The UDP header is fixed at 8 bytes.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOPIC 12: IP ADDRESSING & CIDR -->
+    <div class="section" id="t12">
+      <div class="section-hdr" onclick="toggleSection(this)">
+        <div class="section-icon icon-⭐⭐⭐⭐⭐">12</div>
+        <div class="section-info">
+          <div class="section-name">IP Addressing & Classless Subnetting</div>
+          <div class="section-meta">IPv4 vs IPv6 • Class ranges • Private Addresses • Subnet Masks</div>
+        </div>
+        <div class="section-right">
+          <span class="stars-badge">★★★★★ Must Do</span>
+          <button class="done-btn" onclick="markDone(event, 't12')">✓</button>
+          <span class="chevron">▼</span>
+        </div>
+      </div>
+      <div class="section-body">
+        <div class="block">
+          <div class="block-title bt-why">C-CAT Relevance</div>
+          <p>You must know the exact binary bounds of Classful IPv4 addresses and the private IP ranges. Subnet calculations (like finding the network block address or broadcast address for an IP like <code>192.168.1.53/27</code>) are very common.</p>
+        </div>
+
+        <div class="block">
+          <div class="block-title bt-exp">IPv4 Class Divisions</div>
+          <table class="tbl">
+            <thead><tr><th>Class</th><th>First Octet Range (Decimal)</th><th>Default Subnet Mask</th><th>Purpose</th></tr></thead>
+            <tbody>
+              <tr><td>Class A</td><td>1 – 126 (127 is Loopback)</td><td>255.0.0.0 (/8)</td><td>Large networks.</td></tr>
+              <tr><td>Class B</td><td>128 – 191</td><td>255.255.0.0 (/16)</td><td>Medium networks.</td></tr>
+              <tr><td>Class C</td><td>192 – 223</td><td>255.255.255.0 (/24)</td><td>Small networks.</td></tr>
+              <tr><td>Class D</td><td>224 – 239</td><td>N/A</td><td>Multicasting.</td></tr>
+              <tr><td>Class E</td><td>240 – 254</td><td>N/A</td><td>Research / Experimental.</td></tr>
+            </tbody>
+          </table>
+          <p style="margin-top:6px"><strong>Private IP Ranges:</strong><br/>
+          • Class A: <code>10.0.0.0/8</code><br/>
+          • Class B: <code>172.16.0.0/12</code><br/>
+          • Class C: <code>192.168.0.0/16</code></p>
+        </div>
+
+        <div class="block">
+          <div class="block-title bt-mcq">MCQ Quiz</div>
+          <div class="mcq-card" data-answer="B">
+            <div class="mcq-q"><span class="qnum">Q12</span>What is the default subnet mask for a Class B IP address?</div>
+            <div class="mcq-opts">
+              <div class="mcq-opt" onclick="checkMCQ(this, 'A')"><span class="opt-key">A</span>255.0.0.0</div>
+              <div class="mcq-opt" onclick="checkMCQ(this, 'B')"><span class="opt-key">B</span>255.255.0.0</div>
+              <div class="mcq-opt" onclick="checkMCQ(this, 'C')"><span class="opt-key">C</span>255.255.255.0</div>
+              <div class="mcq-opt" onclick="checkMCQ(this, 'D')"><span class="opt-key">D</span>255.255.255.255</div>
+            </div>
+            <div class="mcq-ans"><strong>Solution: B.</strong> Class B addresses default to a 16-bit network prefix, which corresponds to the subnet mask <code>255.255.0.0</code> (or <code>/16</code> in CIDR notation).</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOPIC 13: NETWORKING PROTOCOLS & PORTS -->
+    <div class="section" id="t13">
+      <div class="section-hdr" onclick="toggleSection(this)">
+        <div class="section-icon icon-⭐⭐⭐⭐">13</div>
+        <div class="section-info">
+          <div class="section-name">Network Protocols & Port Registers</div>
+          <div class="section-meta">Common Port assignments • ARP • DNS • DHCP • ICMP</div>
+        </div>
+        <div class="section-right">
+          <span class="stars-badge">★★★★ High</span>
+          <button class="done-btn" onclick="markDone(event, 't13')">✓</button>
+          <span class="chevron">▼</span>
+        </div>
+      </div>
+      <div class="section-body">
+        <div class="block">
+          <div class="block-title bt-key">Port Mappings Table</div>
+          <table class="tbl">
+            <thead><tr><th>Protocol</th><th>Port Number</th><th>Usage</th></tr></thead>
+            <tbody>
+              <tr><td>FTP (File Transfer)</td><td>20 (Data), 21 (Control)</td><td>Transfer files between hosts.</td></tr>
+              <tr><td>SSH (Secure Shell)</td><td>22</td><td>Secure remote access.</td></tr>
+              <tr><td>Telnet (Terminal Net)</td><td>23</td><td>Unsecure remote access (plain text).</td></tr>
+              <tr><td>SMTP (Mail Transfer)</td><td>25</td><td>Sending emails.</td></tr>
+              <tr><td>DNS (Domain Name System)</td><td>53</td><td>Resolves names to IP addresses (uses UDP).</td></tr>
+              <tr><td>DHCP (Dynamic IP)</td><td>67 (Server), 68 (Client)</td><td>Assigns dynamic IPs to clients.</td></tr>
+              <tr><td>HTTP (Hypertext)</td><td>80</td><td>Unencrypted web browsing.</td></tr>
+              <tr><td>POP3 (Mail Receive)</td><td>110</td><td>Retrieves email (deletes from server).</td></tr>
+              <tr><td>IMAP (Mail Sync)</td><td>143</td><td>Retrieves email (keeps synced on server).</td></tr>
+              <tr><td>HTTPS (Hypertext Secure)</td><td>443</td><td>Secure web browsing (TLS/SSL).</td></tr>
+            </tbody>
+          </table>
+          <p style="margin-top:6px"><strong>ARP (Address Resolution Protocol):</strong> Resolves logical IP addresses into physical MAC addresses.<br/>
+          <strong>ICMP (Internet Control Message Protocol):</strong> Used by diagnostic tools (like <code>ping</code> and <code>traceroute</code>) to send error messages and control codes.</p>
+        </div>
+
+        <div class="block">
+          <div class="block-title bt-mcq">MCQ Quiz</div>
+          <div class="mcq-card" data-answer="C">
+            <div class="mcq-q"><span class="qnum">Q13</span>Which port is utilized by default for DNS query resolution?</div>
+            <div class="mcq-opts">
+              <div class="mcq-opt" onclick="checkMCQ(this, 'A')"><span class="opt-key">A</span>Port 25</div>
+              <div class="mcq-opt" onclick="checkMCQ(this, 'B')"><span class="opt-key">B</span>Port 80</div>
+              <div class="mcq-opt" onclick="checkMCQ(this, 'C')"><span class="opt-key">C</span>Port 53</div>
+              <div class="mcq-opt" onclick="checkMCQ(this, 'D')"><span class="opt-key">D</span>Port 443</div>
+            </div>
+            <div class="mcq-ans"><strong>Solution: C.</strong> DNS services run on Port 53, primarily utilizing UDP for rapid name queries, but fallback to TCP if response sizes exceed the limit.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOPIC 14: CLOUD COMPUTING SERVICE MODELS -->
+    <div class="section" id="t14">
+      <div class="section-hdr" onclick="toggleSection(this)">
+        <div class="section-icon icon-⭐⭐⭐">14</div>
+        <div class="section-info">
+          <div class="section-name">Cloud Computing Models</div>
+          <div class="section-meta">IaaS • PaaS • SaaS • Key boundaries & real-world examples</div>
+        </div>
+        <div class="section-right">
+          <span class="stars-badge">★★★ Medium</span>
+          <button class="done-btn" onclick="markDone(event, 't14')">✓</button>
+          <span class="chevron">▼</span>
+        </div>
+      </div>
+      <div class="section-body">
+        <div class="block">
+          <div class="block-title bt-exp">The Three Cloud Service Models</div>
+          <ul class="rev-list" style="margin-bottom:10px">
+            <li><strong>IaaS (Infrastructure as a Service):</strong> Provides access to virtualized raw computing resources (servers, storage, networks). You manage the OS, runtime, data, and applications. <em>Examples: AWS EC2, Microsoft Azure VMs, Google Compute Engine.</em></li>
+            <li><strong>PaaS (Platform as a Service):</strong> Provides a managed environment for developing, testing, and deploying applications. You only manage application code and data. <em>Examples: Heroku, Google App Engine, AWS Elastic Beanstalk.</em></li>
+            <li><strong>SaaS (Software as a Service):</strong> Provides a fully functional application over the web. The provider manages everything from hardware to the software application itself. <em>Examples: Google Workspace (Gmail, Docs), Salesforce, Microsoft 365.</em></li>
+          </ul>
+        </div>
+
+        <div class="block">
+          <div class="block-title bt-mcq">MCQ Quiz</div>
+          <div class="mcq-card" data-answer="B">
+            <div class="mcq-q"><span class="qnum">Q14</span>AWS Elastic Beanstalk and Heroku fall under which cloud service model?</div>
+            <div class="mcq-opts">
+              <div class="mcq-opt" onclick="checkMCQ(this, 'A')"><span class="opt-key">A</span>IaaS</div>
+              <div class="mcq-opt" onclick="checkMCQ(this, 'B')"><span class="opt-key">B</span>PaaS</div>
+              <div class="mcq-opt" onclick="checkMCQ(this, 'C')"><span class="opt-key">C</span>SaaS</div>
+              <div class="mcq-opt" onclick="checkMCQ(this, 'D')"><span class="opt-key">D</span>Virtualization layer</div>
+            </div>
+            <div class="mcq-ans"><strong>Solution: B.</strong> Both Heroku and Elastic Beanstalk are Platforms as a Service (PaaS), allowing developers to build, run, and scale applications without worrying about underlying hardware servers or operating system updates.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- ==================== PART 4: RESOURCES, PRACTICE & REVISION ==================== -->
+
+    <!-- COMPARISON TABLES -->
+    <div class="section" id="ref-tables">
+      <div class="section-hdr" onclick="toggleSection(this)">
+        <div class="section-icon icon-ref">📊</div>
+        <div class="section-info">
+          <div class="section-name">Comparison Tables</div>
+          <div class="section-meta">11 Core OS & CN Distinctions compared for Section B</div>
+        </div>
+        <div class="section-right">
+          <span class="stars-badge" style="background:rgba(99,102,241,.12);color:#a5b4fc">Reference</span>
+          <button class="done-btn" onclick="markDone(event, 'ref-tables')">✓</button>
+          <span class="chevron">▼</span>
+        </div>
+      </div>
+      <div class="section-body">
+        <div class="block">
+          <div class="block-title bt-why">Paging vs Segmentation</div>
+          <table class="tbl">
+            <thead><tr><th>Attribute</th><th>Paging</th><th>Segmentation</th></tr></thead>
+            <tbody>
+              <tr><td>Division Style</td><td>Non-contiguous memory divided into fixed-size blocks (Pages/Frames).</td><td>Logical memory divided into variable-size user-defined blocks (Segments).</td></tr>
+              <tr><td>Fragmentation</td><td>Suffers from Internal Fragmentation (inside frames).</td><td>Suffers from External Fragmentation (between blocks).</td></tr>
+              <tr><td>Size Determiner</td><td>Decided by the CPU hardware configuration.</td><td>Decided by the programmer's code/logical modules.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="block">
+          <div class="block-title bt-why">Hub vs Switch vs Router</div>
+          <table class="tbl">
+            <thead><tr><th>Device</th><th>OSI Layer</th><th>Data Unit</th><th>Transmission Style</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Hub</strong></td><td>Physical (L1)</td><td>Bits</td><td>Broadcasts data to all ports (causes collisions).</td></tr>
+              <tr><td><strong>Switch</strong></td><td>Data Link (L2)</td><td>Frames</td><td>Unicasts to destination using MAC addresses.</td></tr>
+              <tr><td><strong>Router</strong></td><td>Network (L3)</td><td>Packets</td><td>Routes packets between networks using IP addresses.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="block">
+          <div class="block-title bt-why">Semaphore vs Mutex</div>
+          <table class="tbl">
+            <thead><tr><th>Mutex</th><th>Semaphore</th></tr></thead>
+            <tbody>
+              <tr><td>Locking mechanism (strictly binary: 0 or 1).</td><td>Signaling mechanism (value-based counting).</td></tr>
+              <tr><td>Only the thread that locks can unlock it.</td><td>Any thread/process can increment/decrement.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="block">
+          <div class="block-title bt-why">OSI vs TCP/IP Stack</div>
+          <table class="tbl">
+            <thead><tr><th>OSI Model (7 Layers)</th><th>TCP/IP Stack (4/5 Layers)</th></tr></thead>
+            <tbody>
+              <tr><td>7. Application, 6. Presentation, 5. Session</td><td>1. Application Layer (combined functions)</td></tr>
+              <tr><td>4. Transport Layer</td><td>2. Transport Layer (TCP/UDP)</td></tr>
+              <tr><td>3. Network Layer</td><td>3. Internet Layer (IP)</td></tr>
+              <tr><td>2. Data Link, 1. Physical</td><td>4. Network Access Layer</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- 100 PYQ COMPILER -->
+    <div class="section" id="ref-pyqs">
+      <div class="section-hdr" onclick="toggleSection(this)">
+        <div class="section-icon icon-ref">📝</div>
+        <div class="section-info">
+          <div class="section-name">100 PYQ Compiler</div>
+          <div class="section-meta">Selected Past Year C-CAT Questions with Solutions</div>
+        </div>
+        <div class="section-right">
+          <span class="stars-badge" style="background:rgba(99,102,241,.12);color:#a5b4fc">PYQs</span>
+          <button class="done-btn" onclick="markDone(event, 'ref-pyqs')">✓</button>
+          <span class="chevron">▼</span>
+        </div>
+      </div>
+      <div class="section-body">
+        <div class="mcq-card" data-answer="C">
+          <div class="mcq-q"><span class="qnum">PYQ 1</span>A process has 4 resource units allocated and needs a maximum of 6 units to run. If there are 3 such processes, what is the minimum number of resources required to guarantee the system will never deadlock?</div>
+          <div class="mcq-opts">
+            <div class="mcq-opt" onclick="checkMCQ(this, 'A')"><span class="opt-key">A</span>12</div>
+            <div class="mcq-opt" onclick="checkMCQ(this, 'B')"><span class="opt-key">B</span>15</div>
+            <div class="mcq-opt" onclick="checkMCQ(this, 'C')"><span class="opt-key">C</span>16</div>
+            <div class="mcq-opt" onclick="checkMCQ(this, 'D')"><span class="opt-key">D</span>18</div>
+          </div>
+          <div class="mcq-ans"><strong>Solution: C.</strong> Formula for deadlock-free resources: <code>R &ge; &sum;(Max_i - 1) + 1</code>. Here, we have 3 processes, each requiring a maximum of 6 units. Need per process = (6 - 1) = 5. Total need = <code>3 &times; 5 + 1 = 16 resources</code>.</div>
+        </div>
+
+        <div class="mcq-card" data-answer="B">
+          <div class="mcq-q"><span class="qnum">PYQ 2</span>An IP address is represented in CIDR as <code>192.168.1.96/27</code>. What is the broadcast address of this network subnet?</div>
+          <div class="mcq-opts">
+            <div class="mcq-opt" onclick="checkMCQ(this, 'A')"><span class="opt-key">A</span>192.168.1.255</div>
+            <div class="mcq-opt" onclick="checkMCQ(this, 'B')"><span class="opt-key">B</span>192.168.1.127</div>
+            <div class="mcq-opt" onclick="checkMCQ(this, 'C')"><span class="opt-key">C</span>192.168.1.95</div>
+            <div class="mcq-opt" onclick="checkMCQ(this, 'D')"><span class="opt-key">D</span>192.168.1.128</div>
+          </div>
+          <div class="mcq-ans"><strong>Solution: B.</strong> A `/27` network has a block size of <code>2^(32-27) = 2^5 = 32</code> addresses. The network blocks start at: 0, 32, 64, 96, 128... Since 96 is the network start, the next network block begins at 128. The broadcast address is the last address in the current block, which is <code>128 - 1 = 127</code>.</div>
+        </div>
+
+        <div class="block">
+          <div class="block-title bt-trick">Quick C-CAT Pattern Rules</div>
+          <ul class="rev-list">
+            <li><strong>Starvation:</strong> Shortest Job First (SJF) and Priority Scheduling can cause starvation for long/low-priority processes. Resolved using <strong>Aging</strong> (gradually increasing process priority over time).</li>
+            <li><strong>Page Size relation:</strong> Page table size increases as page size decreases, because more entries are required to map smaller pages.</li>
+            <li><strong>3-Way Handshake flags:</strong> The sequence of flags is strictly: <code>SYN</code> ➔ <code>SYN-ACK</code> ➔ <code>ACK</code>.</li>
+            <li><strong>ARP caching:</strong> ARP resolution is local to the subnet. Routers do not forward ARP requests.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRACTICE COMPILER -->
+    <div class="section" id="ref-practice">
+      <div class="section-hdr" onclick="toggleSection(this)">
+        <div class="section-icon icon-ref">⚙️</div>
+        <div class="section-info">
+          <div class="section-name">Practice Compiler</div>
+          <div class="section-meta">C-CAT Mock Questions & Selected Numerical Problems</div>
+        </div>
+        <div class="section-right">
+          <span class="stars-badge" style="background:rgba(99,102,241,.12);color:#a5b4fc">Practice</span>
+          <button class="done-btn" onclick="markDone(event, 'ref-practice')">✓</button>
+          <span class="chevron">▼</span>
+        </div>
+      </div>
+      <div class="section-body">
+        <div class="block">
+          <div class="block-title bt-code">Numerical problem: page table reference calculations</div>
+          <p><strong>Problem:</strong> A system uses 32-bit logical addresses with a page size of 8 KB. How many pages are in the logical address space?</p>
+          <p class="diag-label" style="background:var(--bg4); padding:10px; border-radius:6px; font-family:'JetBrains Mono',monospace">
+            Page size = 8 KB = 2^13 bytes.<br/>
+            Logical address space size = 2^32 bytes.<br/>
+            Number of pages = (Logical address space) / (Page size) = 2^32 / 2^13 = 2^19 pages = <strong>524,288 pages</strong>.
+          </p>
+        </div>
+
+        <div class="block">
+          <div class="block-title bt-mcq">Interactive Mock Quiz</div>
+          <div class="mcq-card" data-answer="B">
+            <div class="mcq-q"><span class="qnum">Q</span>Which system call is used in Unix-like systems to create a new process by duplicating the calling process?</div>
+            <div class="mcq-opts">
+              <div class="mcq-opt" onclick="checkMCQ(this, 'A')"><span class="opt-key">A</span><code>exec()</code></div>
+              <div class="mcq-opt" onclick="checkMCQ(this, 'B')"><span class="opt-key">B</span><code>fork()</code></div>
+              <div class="mcq-opt" onclick="checkMCQ(this, 'C')"><span class="opt-key">C</span><code>clone()</code></div>
+              <div class="mcq-opt" onclick="checkMCQ(this, 'D')"><span class="opt-key">D</span><code>spawn()</code></div>
+            </div>
+            <div class="mcq-ans"><strong>Solution: B.</strong> The <code>fork()</code> system call creates a new child process which is an exact duplicate of the parent process. It returns <code>0</code> to the child and the child's <code>PID</code> to the parent.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RAPID REVISION SHEETS -->
+    <div class="section" id="ref-revision">
+      <div class="section-hdr" onclick="toggleSection(this)">
+        <div class="section-icon icon-ref">⚡</div>
+        <div class="section-info">
+          <div class="section-name">Rapid Revision Sheets</div>
+          <div class="section-meta">1-Hour Revision • 3-Hour Revision • Mnemonic Cheat Sheet</div>
+        </div>
+        <div class="section-right">
+          <span class="stars-badge" style="background:rgba(99,102,241,.12);color:#a5b4fc">Revision</span>
+          <button class="done-btn" onclick="markDone(event, 'ref-revision')">✓</button>
+          <span class="chevron">▼</span>
+        </div>
+      </div>
+      <div class="section-body">
+        <div class="g2">
+          <div class="rev-card">
+            <div class="rev-title">⏰ 1-Hour OS Target</div>
+            <ul class="rev-list">
+              <li>Process states: Blocked to Ready requires an I/O completion signal.</li>
+              <li>Banker's: Checks Safety state; used for Deadlock Avoidance.</li>
+              <li>Virtual Memory: Page size = Frame size (prevents internal fragmentation).</li>
+              <li>Page replacement: FIFO can suffer from Belady's Anomaly.</li>
+            </ul>
+          </div>
+          <div class="rev-card">
+            <div class="rev-title">⏰ 1-Hour CN Target</div>
+            <ul class="rev-list">
+              <li>OSI Layer 2 (Data Link) deals with MAC addresses & Switches.</li>
+              <li>OSI Layer 3 (Network) deals with IP packets & Routers.</li>
+              <li>OSI Layer 4 (Transport) deals with TCP/UDP segments & ports.</li>
+              <li>Subnetting block size: <code>256 - subnet mask octet</code>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="note green" style="margin-top:10px">
+          <span class="note-icon">🎖️</span>
+          <p><strong>Faculty Mentor Last-Minute Advice:</strong> When answering IP Subnetting questions, convert CIDR bits to masks quickly (e.g. /25 = 128, /26 = 192, /27 = 224, /28 = 240). This will save valuable time during the C-CAT exam!</p>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- FLOATING SCORE BOARD -->
+<div class="score-float">
+  <div class="sf-label">Quiz Score</div>
+  <div class="sf-score" id="floatScore">0</div>
+  <div class="sf-total" id="floatTotal">/ 0 answered</div>
+  <button class="sf-reset" onclick="resetAll()">🔄 Reset All</button>
+</div>
+
+<script>
+// Toggle Collapsible Sections
+function toggleSection(hdr) {
+  const body = hdr.nextElementSibling;
+  const chev = hdr.querySelector('.chevron');
+  body.classList.toggle('open');
+  hdr.classList.toggle('open');
+  if (chev) chev.classList.toggle('open');
+}
+
+// Mark Done functionality
+let doneSet = new Set();
+const totalCheckpoints = 18; 
+
+function markDone(e, id) {
+  e.stopPropagation();
+  const btn = e.currentTarget;
+  if (doneSet.has(id)) {
+    doneSet.delete(id);
+    btn.classList.remove('done');
+  } else {
+    doneSet.add(id);
+    btn.classList.add('done');
+  }
+  updateProgress();
+}
+
+function updateProgress() {
+  const pct = Math.round((doneSet.size / totalCheckpoints) * 100);
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressPct').textContent = pct + '%';
+  document.getElementById('doneCount').textContent = doneSet.size;
+  localStorage.setItem('ccat_oscn_progress', JSON.stringify([...doneSet]));
+}
+
+// Load Progress from LocalStorage
+window.addEventListener('DOMContentLoaded', () => {
+  const saved = localStorage.getItem('ccat_oscn_progress');
+  if (saved) {
+    const list = JSON.parse(saved);
+    list.forEach(id => {
+      doneSet.add(id);
+      const sel = document.querySelector(`[onclick="markDone(event, '${id}')"]`);
+      if (sel) sel.classList.add('done');
+    });
+    updateProgress();
+  }
+});
+
+// Interactive MCQ Logic
+let correct = 0, answered = 0;
+
+function checkMCQ(opt, chosen) {
+  const card = opt.closest('.mcq-card');
+  if (card.dataset.answered) return;
+  card.dataset.answered = 'true';
+  
+  const answer = card.dataset.answer;
+  const allOpts = card.querySelectorAll('.mcq-opt');
+  allOpts.forEach(o => o.style.pointerEvents = 'none');
+  
+  if (chosen === answer) {
+    opt.classList.add('correct');
+    correct++;
+  } else {
+    opt.classList.add('wrong');
+    allOpts.forEach(o => {
+      const k = o.querySelector('.opt-key').textContent.trim();
+      if (k === answer) o.classList.add('reveal');
+    });
+  }
+  
+  answered++;
+  document.getElementById('floatScore').textContent = correct;
+  document.getElementById('floatTotal').textContent = '/ ' + answered + ' answered';
+  document.getElementById('mcqScore').textContent = correct + '/' + answered;
+  
+  const ans = card.querySelector('.mcq-ans');
+  if (ans) ans.classList.add('show');
+}
+
+function resetAll() {
+  correct = 0;
+  answered = 0;
+  document.querySelectorAll('.mcq-card').forEach(card => {
+    delete card.dataset.answered;
+    card.querySelectorAll('.mcq-opt').forEach(o => {
+      o.classList.remove('correct', 'wrong', 'reveal');
+      o.style.pointerEvents = '';
+    });
+    const ans = card.querySelector('.mcq-ans');
+    if (ans) ans.classList.remove('show');
+  });
+  document.getElementById('floatScore').textContent = '0';
+  document.getElementById('floatTotal').textContent = '/ 0 answered';
+  document.getElementById('mcqScore').textContent = '0/0';
+}
+
+// Navigation Helper
+function gotoSection(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const hdr = el.querySelector('.section-hdr');
+  const body = el.querySelector('.section-body');
+  if (hdr && body && !body.classList.contains('open')) {
+    body.classList.add('open');
+    hdr.classList.add('open');
+    const chev = hdr.querySelector('.chevron');
+    if (chev) chev.classList.add('open');
+  }
+  el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  document.querySelector('.sidebar').classList.remove('open');
+  document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+  event.currentTarget.classList.add('active');
+}
+
+// Search Filter Logic
+function searchTopics(val) {
+  const v = val.toLowerCase();
+  document.querySelectorAll('.nav-item').forEach(item => {
+    item.style.display = item.textContent.toLowerCase().includes(v) ? '' : 'none';
+  });
+  document.querySelectorAll('.nav-section-label').forEach(l => {
+    l.style.display = v ? 'none' : '';
+  });
+}
+
+// Toggle Mobile Sidebar
+function toggleSidebar() {
+  document.querySelector('.sidebar').classList.toggle('open');
+}
+
+// Scrollspy logic to highlight current topic in sidebar
+const scrollSections = ['t1','t2','t3','t4','t5','t6','t7','t8','t9','t10','t11','t12','t13','t14','ref-tables','ref-pyqs','ref-practice','ref-revision'];
+window.addEventListener('scroll', () => {
+  let cur = '';
+  scrollSections.forEach(id => {
+    const el = document.getElementById(id);
+    if (el && window.scrollY >= el.offsetTop - 80) cur = id;
+  });
+  document.querySelectorAll('.nav-item').forEach(item => {
+    const oc = item.getAttribute('onclick') || '';
+    item.classList.toggle('active', oc.includes(cur) && cur !== '');
+  });
+});
+</script>
+</body>
+</html>
