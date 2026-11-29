@@ -107,7 +107,7 @@ const Calendar = ({ currentDate, selectedDate, onDateSelect }) => {
     <div className="flex flex-col h-full">
 
       {/* ── Day-name header row ── */}
-      <div className="grid grid-cols-7 border-b border-slate-700/50">
+      <div className="mt-3 sm:mt-4 grid grid-cols-7 border-b border-slate-700/50">
         {dayNames.map((name, i) => (
           <div
             key={name}
