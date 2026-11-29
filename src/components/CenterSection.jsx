@@ -1,4 +1,3 @@
-import React from 'react';
 import { motion } from 'framer-motion';
 import CalendarHeader from './CalendarHeader';
 import Calendar from './Calendar';

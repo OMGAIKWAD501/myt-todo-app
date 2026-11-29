@@ -1,4 +1,3 @@
-import React from 'react';
 import { motion } from 'framer-motion';
 import { useTaskContext } from '../hooks/useTaskContext';
 import { getMonthsInYear, getYear, getDaysInMonth, formatDate } from '../utils/dateUtils';
@@ -22,10 +21,10 @@ const YearView = ({ currentDate, onMonthSelect, onDateSelect }) => {
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      className="px-6 py-8"
+      className="flex-1 overflow-y-auto px-3 sm:px-6 py-5 sm:py-8"
     >
       <h3 className="text-xl font-bold text-white mb-6 text-center">{year}</h3>
-      <div className="grid grid-cols-3 md:grid-cols-4 gap-4 max-w-4xl mx-auto">
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2 sm:gap-4 max-w-4xl mx-auto pb-4">
         {months.map((monthDate) => {
           const taskCount = getTaskCountForMonth(monthDate);
           const isCurrentMonth =

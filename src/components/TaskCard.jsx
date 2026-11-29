@@ -1,17 +1,8 @@
-import React from 'react';
 import { motion } from 'framer-motion';
 import { Trash2, CheckCircle2, Circle } from 'lucide-react';
 
 const TaskCard = ({ task, onDelete, index, dateString, onToggle }) => {
   const isChecked = task.isCompletedForDate !== undefined ? task.isCompletedForDate : task.completed;
-
-  const categoryColors = {
-    personal: 'from-yellow-500 to-orange-500',
-    work: 'from-blue-500 to-cyan-500',
-    health: 'from-green-500 to-emerald-500',
-    learning: 'from-purple-500 to-pink-500',
-    shopping: 'from-pink-500 to-rose-500',
-  };
 
   const categoryBg = {
     personal: 'bg-yellow-500/10 border-yellow-500/20',

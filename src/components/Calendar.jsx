@@ -1,4 +1,4 @@
-import React, { useMemo, useState, useCallback } from 'react';
+import { useMemo, useState, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTaskContext } from '../hooks/useTaskContext';
 import { formatDate, isToday, isSameDay } from '../utils/dateUtils';

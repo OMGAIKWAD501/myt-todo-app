@@ -1,4 +1,3 @@
-import React from 'react';
 import { motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, Plus } from 'lucide-react';
 import { getMonthName, getYear } from '../utils/dateUtils';
@@ -37,9 +36,8 @@ const CalendarHeader = ({
       transition={{ duration: 0.3 }}
       className="px-3 sm:px-6 py-3 sm:py-4 border-b border-slate-700/30 bg-gradient-to-r from-slate-900/50 via-slate-900/30 to-navy/50 backdrop-blur-xl"
     >
-      {/* Row 1: nav + title + Add Task button */}
-      <div className="flex items-center justify-between gap-2 mb-3">
-        <div className="flex items-center gap-1 sm:gap-2">
+      <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <div className="flex items-center gap-1 sm:gap-2 min-w-0">
           {/* Prev */}
           <motion.button
             type="button"
@@ -87,37 +85,37 @@ const CalendarHeader = ({
           <h2 className="text-sm sm:text-lg font-bold text-white pl-1 whitespace-nowrap">{navLabel}</h2>
         </div>
 
-        {/* Add Task button - icon only on mobile, full label on desktop */}
-        <motion.button
-          type="button"
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
-          onClick={onAddTask}
-          className="flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 rounded-lg font-medium text-white shadow-lg shadow-purple-500/50 transition-all text-sm"
-        >
-          <Plus className="w-4 h-4 sm:w-5 sm:h-5 flex-shrink-0" />
-          <span className="hidden sm:inline">Add Task</span>
-        </motion.button>
-      </div>
+        <div className="flex items-center justify-between md:justify-end gap-2 sm:gap-3">
+          <div className="flex gap-1 bg-slate-800/50 p-1 rounded-lg overflow-x-auto no-scrollbar">
+            {viewModes.map((mode) => (
+              <motion.button
+                key={mode}
+                type="button"
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                onClick={() => onViewModeChange(mode)}
+                className={`px-2.5 sm:px-3 py-1.5 rounded-md text-xs sm:text-sm font-medium transition-all flex-shrink-0 ${
+                  viewMode === mode
+                    ? 'bg-gradient-to-r from-purple-500 to-blue-500 text-white shadow-lg shadow-purple-500/50'
+                    : 'text-slate-400 hover:text-slate-300'
+                }`}
+              >
+                {mode}
+              </motion.button>
+            ))}
+          </div>
 
-      {/* Row 2: View mode selector - scrollable on mobile */}
-      <div className="flex gap-1 bg-slate-800/50 p-1 rounded-lg overflow-x-auto no-scrollbar">
-        {viewModes.map((mode) => (
           <motion.button
-            key={mode}
             type="button"
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
-            onClick={() => onViewModeChange(mode)}
-            className={`px-3 py-1 rounded text-xs sm:text-sm font-medium transition-all flex-shrink-0 ${
-              viewMode === mode
-                ? 'bg-gradient-to-r from-purple-500 to-blue-500 text-white shadow-lg shadow-purple-500/50'
-                : 'text-slate-400 hover:text-slate-300'
-            }`}
+            onClick={onAddTask}
+            className="flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 rounded-lg font-medium text-white shadow-lg shadow-purple-500/50 transition-all text-sm flex-shrink-0"
           >
-            {mode}
+            <Plus className="w-4 h-4 sm:w-5 sm:h-5" />
+            <span className="hidden sm:inline">Add Task</span>
           </motion.button>
-        ))}
+        </div>
       </div>
     </motion.div>
   );

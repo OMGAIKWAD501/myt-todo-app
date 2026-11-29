@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTaskContext } from '../hooks/useTaskContext';
 import { formatDate } from '../utils/dateUtils';
@@ -29,7 +29,7 @@ const TaskPanel = ({ selectedDate, onAddTask, showAllTasks = false, isMobileShee
     getInProgressCount,
   } = useTaskContext();
 
-  const [filterMode, setFilterMode] = useState('all');
+  const [filterMode, setFilterMode] = useState('date');
   const [editingTask, setEditingTask] = useState(null);
 
   const dateString = formatDate(selectedDate);
@@ -253,6 +253,7 @@ const TaskPanel = ({ selectedDate, onAddTask, showAllTasks = false, isMobileShee
 
       {/* Edit Task Modal */}
       <EditTaskModal
+        key={editingTask?.id || 'closed-edit-modal'}
         isOpen={!!editingTask}
         task={editingTask}
         onClose={() => setEditingTask(null)}

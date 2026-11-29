@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, AlertCircle, Pencil } from 'lucide-react';
 import { useTaskContext } from '../hooks/useTaskContext';
@@ -6,30 +6,15 @@ import { useTaskContext } from '../hooks/useTaskContext';
 const EditTaskModal = ({ isOpen, onClose, task }) => {
   const { updateTask } = useTaskContext();
 
-  const [formData, setFormData] = useState({
-    title: '',
-    description: '',
-    category: 'personal',
-    priority: 'medium',
-    startDate: '',
-    endDate: '',
-  });
+  const [formData, setFormData] = useState(() => ({
+    title: task?.title || '',
+    description: task?.description || '',
+    category: task?.category || 'personal',
+    priority: task?.priority || 'medium',
+    startDate: task?.startDate || '',
+    endDate: task?.endDate || '',
+  }));
   const [errors, setErrors] = useState({});
-
-  // Pre-fill form whenever the task changes or modal opens
-  useEffect(() => {
-    if (isOpen && task) {
-      setFormData({
-        title:       task.title       || '',
-        description: task.description || '',
-        category:    task.category    || 'personal',
-        priority:    task.priority    || 'medium',
-        startDate:   task.startDate   || '',
-        endDate:     task.endDate     || '',
-      });
-      setErrors({});
-    }
-  }, [isOpen, task]);
 
   const categories = ['personal', 'work', 'health', 'learning', 'shopping'];
   const priorities  = ['low', 'medium', 'high'];

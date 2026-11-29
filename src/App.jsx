@@ -9,7 +9,7 @@ import AllTasksView from './components/AllTasksView';
 import StatsView from './components/StatsView';
 import SimpleListView from './components/SimpleListView';
 import { useTaskContext } from './hooks/useTaskContext';
-import { isSameMonth } from './utils/dateUtils';
+import { formatDate, isSameMonth } from './utils/dateUtils';
 import {
   Calendar,
   CheckSquare,
@@ -272,6 +272,7 @@ function App() {
       </nav>
 
       <AddTaskModal
+        key={`${isAddModalOpen}-${formatDate(selectedDate)}`}
         isOpen={isAddModalOpen}
         onClose={() => setIsAddModalOpen(false)}
         selectedDate={selectedDate}

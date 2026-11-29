@@ -1,10 +1,10 @@
-import React, { useMemo } from 'react';
+import { useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { useTaskContext } from '../hooks/useTaskContext';
 import { formatDate, isToday } from '../utils/dateUtils';
 import TaskCard from './TaskCard';
 
-const DayView = ({ selectedDate, onDateSelect }) => {
+const DayView = ({ selectedDate }) => {
   const { getTasksForDate, deleteTask, toggleTaskCompletion } = useTaskContext();
   const dateString = formatDate(selectedDate);
   const tasks = useMemo(
